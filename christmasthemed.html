@@ -265,7 +265,7 @@
       transition: width 0.08s linear;
     }
 
-    /* Cleanly removes light off-white box behind logo.jpg */
+    /* Cleanly removes light off-white box behind logo.jpeg */
     .logo-no-bg {
       mix-blend-mode: multiply;
       filter: brightness(1.06) contrast(1.12);
@@ -289,10 +289,10 @@
   <header class="sticky top-0 z-40 w-full bg-paper/95 backdrop-blur border-b-2 border-pitch">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-4">
 
-      <!-- Real Logo Image (place your file as logo.jpg beside index.html) -->
+      <!-- Real Logo Image (place your file as logo.jpeg beside index.html) -->
       <a href="#home" class="flex items-center shrink-0 focus:outline-none" aria-label="KRAXED Home">
         <img
-          src="logo.jpg"
+          src="logo.jpeg"
           alt="KRAXED"
           class="h-9 sm:h-11 w-auto object-contain logo-no-bg"
           onerror="this.onerror=null;this.src='https://placehold.co/180x54/0E0E11/F7F6F2?text=KRAXED';"
@@ -393,7 +393,7 @@
           <!-- Big Logo Placement (background removed via .logo-no-bg) -->
           <div class="flex items-center justify-center lg:justify-end w-full">
             <img
-              src="logo.jpg"
+              src="logo.jpeg"
               alt="KRAXED"
               class="w-full max-w-[320px] sm:max-w-[400px] lg:max-w-[460px] h-auto object-contain logo-no-bg select-none"
               onerror="this.onerror=null;this.src='https://placehold.co/420x130/0E0E11/F7F6F2?text=KRAXED';"
@@ -467,6 +467,34 @@
         <span class="text-crimson mx-2">/</span>
       </div>
     </div>
+
+    <!-- ==================== AUTOPLAY SHOWREEL ==================== -->
+    <section id="reel" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-2">
+      <div class="relative rounded-2xl border-2 border-pitch overflow-hidden bg-pitch hard-shadow-red">
+        <video
+          id="kraxed-reel"
+          class="w-full aspect-video object-cover block"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+        >
+          <source src="video.mp4" type="video/mp4" />
+        </video>
+
+        <!-- Sound Toggle Overlay -->
+        <button
+          id="reel-sound-btn"
+          type="button"
+          class="absolute bottom-3 right-3 sm:bottom-5 sm:right-5 inline-flex items-center gap-2 bg-pitch/90 hover:bg-crimson text-paper font-mono text-[11px] font-bold uppercase px-3.5 py-2 rounded-lg border-2 border-paper/80 backdrop-blur transition-colors"
+          aria-label="Toggle reel sound"
+        >
+          <span id="reel-sound-dot" class="w-2 h-2 rounded-full bg-crimson"></span>
+          <span id="reel-sound-label">Unmute</span>
+        </button>
+      </div>
+    </section>
 
     <!-- ==================== 01 / ABOUT ==================== -->
     <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 scroll-mt-20">
@@ -712,6 +740,308 @@
             </ul>
           </div>
           <a href="#book" class="mt-7 block text-center bg-paper text-pitch hover:bg-pitch hover:text-paper transition-colors font-mono text-xs font-bold uppercase py-3 rounded-xl border-2 border-pitch">
+            Start A Riot
+          </a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ==================== 04 / CLIENT WORK ==================== -->
+    <section id="work" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 scroll-mt-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+        <div class="relative inline-block">
+          <p class="font-mono text-xs font-bold uppercase tracking-widest text-crimson mb-2">04 / Client Work</p>
+          <div class="flex items-end gap-4">
+            <h2 class="font-display text-4xl sm:text-6xl uppercase leading-[0.95] text-pitch">
+              Work That Paid<br />For Itself.
+            </h2>
+
+            <!-- Character 2: Reindeer Side-Eye Sticker (Christmas Mode only) -->
+            <div class="xmas-character anim-wiggle hidden sm:block w-16 h-16 -mb-1 shrink-0" aria-hidden="true">
+              <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M30 34 L20 12 M24 22 L12 20 M24 22 L32 14" stroke="#0F2D1E" stroke-width="5" stroke-linecap="round" />
+                <path d="M70 34 L80 12 M76 22 L88 20 M76 22 L68 14" stroke="#0F2D1E" stroke-width="5" stroke-linecap="round" />
+                <ellipse cx="22" cy="44" rx="10" ry="6" transform="rotate(-25 22 44)" fill="#8E5B3A" stroke="#0F2D1E" stroke-width="3.5" />
+                <ellipse cx="78" cy="44" rx="10" ry="6" transform="rotate(25 78 44)" fill="#8E5B3A" stroke="#0F2D1E" stroke-width="3.5" />
+                <circle cx="50" cy="58" r="28" fill="#A66D46" stroke="#0F2D1E" stroke-width="4" />
+                <circle cx="39" cy="52" r="7" fill="#FBF8F1" stroke="#0F2D1E" stroke-width="3" />
+                <circle cx="61" cy="52" r="7" fill="#FBF8F1" stroke="#0F2D1E" stroke-width="3" />
+                <circle cx="42" cy="52" r="3" fill="#0F2D1E" />
+                <circle cx="64" cy="52" r="3" fill="#0F2D1E" />
+                <circle cx="50" cy="67" r="8" fill="#D11F2D" stroke="#0F2D1E" stroke-width="3.5" />
+                <circle cx="47.5" cy="64.5" r="2" fill="#FBF8F1" />
+                <path d="M40 78 Q50 83 60 76" stroke="#0F2D1E" stroke-width="3" stroke-linecap="round" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter case studies">
+          <button type="button" data-filter="all" class="filter-btn active px-3.5 py-2 rounded-lg border-2 border-pitch font-mono text-xs font-bold uppercase bg-pitch text-paper transition-colors">
+            All
+          </button>
+          <button type="button" data-filter="launch" class="filter-btn px-3.5 py-2 rounded-lg border-2 border-pitch font-mono text-xs font-bold uppercase bg-paper text-pitch hover:bg-crimson hover:text-paper transition-colors">
+            Launches
+          </button>
+          <button type="button" data-filter="brand" class="filter-btn px-3.5 py-2 rounded-lg border-2 border-pitch font-mono text-xs font-bold uppercase bg-paper text-pitch hover:bg-crimson hover:text-paper transition-colors">
+            Brand
+          </button>
+          <button type="button" data-filter="social" class="filter-btn px-3.5 py-2 rounded-lg border-2 border-pitch font-mono text-xs font-bold uppercase bg-paper text-pitch hover:bg-crimson hover:text-paper transition-colors">
+            Social
+          </button>
+        </div>
+      </div>
+
+      <!-- 6 Compact Case Study Cards (Details open in modal) -->
+      <div id="work-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+        <article
+          class="case-card bg-paper border-2 border-pitch rounded-2xl p-6 flex flex-col justify-between hard-shadow hard-shadow-hover cursor-pointer"
+          data-category="launch"
+          data-client="Oops, Sold Out (Kilo Coffee)"
+          data-tag="Launch Campaign"
+          data-stat="+312% First-Month Orders"
+          data-summary="Street taste-test reels replaced glossy latte shots. First batch sold out in 11 days."
+          data-deliverables="Launch Strategy, 18 Short-Form Ads, Packaging Copy, Checkout Page"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-crimson text-paper">Launch</span>
+              <span class="font-mono text-xs font-bold text-pitch">+312% Orders</span>
+            </div>
+            <h3 class="font-display text-3xl uppercase leading-tight text-pitch">Oops, Sold Out</h3>
+            <p class="font-mono text-[11px] uppercase font-bold text-slateink/70 mt-1">Kilo Coffee</p>
+          </div>
+          <div class="mt-6 pt-3 border-t border-pitch/15 flex items-center justify-between font-mono text-[11px] font-bold uppercase">
+            <span>View Case</span>
+            <span class="text-crimson">-&gt;</span>
+          </div>
+        </article>
+
+        <article
+          class="case-card bg-pitch text-paper border-2 border-pitch rounded-2xl p-6 flex flex-col justify-between hard-shadow hard-shadow-hover cursor-pointer"
+          data-category="brand"
+          data-client="Main Character Mode (BoltGrid EV)"
+          data-tag="Brand Repositioning"
+          data-stat="2.4x Qualified Demos"
+          data-summary="Rewrote site copy in plain English with hard uptime proof right above the fold."
+          data-deliverables="Messaging Playbook, Web Copy, Deck Rewrite, Visual Direction"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-paper text-pitch">Brand</span>
+              <span class="font-mono text-xs font-bold text-crimson">2.4x Demos</span>
+            </div>
+            <h3 class="font-display text-3xl uppercase leading-tight text-paper">Main Character Mode</h3>
+            <p class="font-mono text-[11px] uppercase font-bold text-paper/65 mt-1">BoltGrid EV</p>
+          </div>
+          <div class="mt-6 pt-3 border-t border-paper/20 flex items-center justify-between font-mono text-[11px] font-bold uppercase">
+            <span>View Case</span>
+            <span class="text-crimson">-&gt;</span>
+          </div>
+        </article>
+
+        <article
+          class="case-card bg-paper border-2 border-pitch rounded-2xl p-6 flex flex-col justify-between hard-shadow hard-shadow-hover cursor-pointer"
+          data-category="social"
+          data-client="Rent Free Feed (Rova Activewear)"
+          data-tag="Paid Social Engine"
+          data-stat="5.1x Meta ROAS"
+          data-summary="Weekly creator wear-tests cut cost per purchase by 38% while scaling ad spend."
+          data-deliverables="Creative Testing Matrix, 30+ Video Hooks, Landing Page Split Tests"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-pitch text-paper">Social</span>
+              <span class="font-mono text-xs font-bold text-crimson">5.1x ROAS</span>
+            </div>
+            <h3 class="font-display text-3xl uppercase leading-tight text-pitch">Rent Free Feed</h3>
+            <p class="font-mono text-[11px] uppercase font-bold text-slateink/70 mt-1">Rova Activewear</p>
+          </div>
+          <div class="mt-6 pt-3 border-t border-pitch/15 flex items-center justify-between font-mono text-[11px] font-bold uppercase">
+            <span>View Case</span>
+            <span class="text-crimson">-&gt;</span>
+          </div>
+        </article>
+
+        <article
+          class="case-card bg-paper border-2 border-pitch rounded-2xl p-6 flex flex-col justify-between hard-shadow hard-shadow-hover cursor-pointer"
+          data-category="launch"
+          data-client="Sugar Punch Drop (Noor Skincare)"
+          data-tag="Retail Drop"
+          data-stat="1,840 Waitlist Signups"
+          data-summary="40 unbranded kits sent to honest reviewers turned raw reactions into launch ads."
+          data-deliverables="Seeding Campaign, Waitlist Funnel, Paid Launch Creative, Email Sequence"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-crimson text-paper">Launch</span>
+              <span class="font-mono text-xs font-bold text-pitch">1,840 Waitlist</span>
+            </div>
+            <h3 class="font-display text-3xl uppercase leading-tight text-pitch">Sugar Punch Drop</h3>
+            <p class="font-mono text-[11px] uppercase font-bold text-slateink/70 mt-1">Noor Skincare</p>
+          </div>
+          <div class="mt-6 pt-3 border-t border-pitch/15 flex items-center justify-between font-mono text-[11px] font-bold uppercase">
+            <span>View Case</span>
+            <span class="text-crimson">-&gt;</span>
+          </div>
+        </article>
+
+        <article
+          class="case-card bg-paper border-2 border-pitch rounded-2xl p-6 flex flex-col justify-between hard-shadow hard-shadow-hover cursor-pointer"
+          data-category="brand"
+          data-client="Zero Whisper (Trench Studio)"
+          data-tag="Identity Overhaul"
+          data-stat="+64% Inbound Retainers"
+          data-summary="Cut 70% of site copy, put work full-bleed, and raised average project fees."
+          data-deliverables="Brand Identity, Portfolio Structure, Pitch Deck, Copywriting"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-pitch text-paper">Brand</span>
+              <span class="font-mono text-xs font-bold text-crimson">+64% Inbound</span>
+            </div>
+            <h3 class="font-display text-3xl uppercase leading-tight text-pitch">Zero Whisper</h3>
+            <p class="font-mono text-[11px] uppercase font-bold text-slateink/70 mt-1">Trench Studio</p>
+          </div>
+          <div class="mt-6 pt-3 border-t border-pitch/15 flex items-center justify-between font-mono text-[11px] font-bold uppercase">
+            <span>View Case</span>
+            <span class="text-crimson">-&gt;</span>
+          </div>
+        </article>
+
+        <article
+          class="case-card bg-pitch text-paper border-2 border-pitch rounded-2xl p-6 flex flex-col justify-between hard-shadow hard-shadow-hover cursor-pointer"
+          data-category="social"
+          data-client="Plot Twist Series (Marrow Hot Sauce)"
+          data-tag="Always-On Social"
+          data-stat="4.2M Organic Views"
+          data-summary="Weekly deadpan food ratings drove steady grocery sell-through without ad begging."
+          data-deliverables="Content Series, Editing System, Retail Promo Ads, Creator Briefs"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-crimson text-paper">Social</span>
+              <span class="font-mono text-xs font-bold text-paper">4.2M Views</span>
+            </div>
+            <h3 class="font-display text-3xl uppercase leading-tight text-paper">Plot Twist Series</h3>
+            <p class="font-mono text-[11px] uppercase font-bold text-paper/65 mt-1">Marrow Hot Sauce</p>
+          </div>
+          <div class="mt-6 pt-3 border-t border-paper/20 flex items-center justify-between font-mono text-[11px] font-bold uppercase">
+            <span>View Case</span>
+            <span class="text-crimson">-&gt;</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ==================== 05 / BOOK (CAL.COM) ==================== -->
+    <section id="book" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 scroll-mt-20 border-t-2 border-pitch/15">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Left Copy -->
+        <div class="lg:col-span-4 relative">
+          <p class="font-mono text-xs font-bold uppercase tracking-widest text-crimson mb-2">05 / Book A Call</p>
+          <h2 class="font-display text-4xl sm:text-6xl uppercase leading-[0.95] text-pitch">
+            Let&apos;s Talk<br />15 Min.
+          </h2>
+          <p class="mt-4 text-sm sm:text-base text-slateink">
+            Pick a slot. Zero pitch fluff.
+          </p>
+
+          <div class="mt-6 space-y-2.5 font-mono text-xs font-bold">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-crimson"></span>
+              <span>hello@kraxed.com</span>
+            </div>
+          </div>
+
+          <a
+            href="https://cal.com/kraxed/15min"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-6 inline-flex items-center justify-center bg-crimson text-paper font-mono text-xs font-bold uppercase px-5 py-3 rounded-xl border-2 border-pitch hard-shadow hard-shadow-hover"
+          >
+            Direct Link -&gt;
+          </a>
+        </article>
+
+        <!-- Package 2: Full Voltage (Most Popular) -->
+        <article class="bg-pitch text-paper border-2 border-pitch rounded-2xl p-6 sm:p-8 flex flex-col justify-between hard-shadow-red relative lg:-translate-y-2">
+          <!-- Character 3: Gift-Box Spark Buddy perched on top corner (Christmas Mode only) -->
+          <div class="xmas-character anim-float absolute -top-9 -right-3 w-16 h-16 z-10" aria-hidden="true">
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Bow -->
+              <path d="M50 30 C34 10, 18 22, 34 32 Z" fill="#D9A441" stroke="#0F2D1E" stroke-width="3.5" stroke-linejoin="round" />
+              <path d="M50 30 C66 10, 82 22, 66 32 Z" fill="#D9A441" stroke="#0F2D1E" stroke-width="3.5" stroke-linejoin="round" />
+              <!-- Gift Body -->
+              <rect x="20" y="34" width="60" height="52" rx="10" fill="#D11F2D" stroke="#0F2D1E" stroke-width="4" />
+              <!-- Gold Ribbon -->
+              <rect x="44" y="34" width="12" height="52" fill="#D9A441" stroke="#0F2D1E" stroke-width="3" />
+              <!-- Lid -->
+              <rect x="14" y="28" width="72" height="14" rx="5" fill="#D11F2D" stroke="#0F2D1E" stroke-width="4" />
+              <!-- Happy Eyes -->
+              <circle cx="33" cy="60" r="4" fill="#FBF8F1" />
+              <circle cx="67" cy="60" r="4" fill="#FBF8F1" />
+              <circle cx="34" cy="60" r="2" fill="#0F2D1E" />
+              <circle cx="68" cy="60" r="2" fill="#0F2D1E" />
+              <!-- Smile -->
+              <path d="M40 72 Q50 80 60 72" stroke="#FBF8F1" stroke-width="3.5" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded bg-crimson text-paper">Most Picked</span>
+              <span class="font-mono text-xs font-bold text-paper/75">Monthly</span>
+            </div>
+            <h3 class="font-display text-4xl uppercase text-paper">Full Voltage</h3>
+            <p class="text-sm text-paper/80 mt-2 leading-relaxed">
+              Our full creative and paid social engine. Weekly testing, sharper ads, and steady revenue growth.
+            </p>
+            <div class="mt-6 pb-6 border-b border-paper/20 flex items-baseline gap-2">
+              <span class="font-display text-5xl text-paper">$3,900</span>
+              <span class="font-mono text-xs uppercase text-paper/70">/ month</span>
+            </div>
+            <ul class="mt-6 space-y-3 text-sm text-paper/90 font-medium">
+              <li class="flex items-start gap-2.5"><span class="text-crimson font-bold">+</span><span>Weekly ad creative &amp; video script drops</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-crimson font-bold">+</span><span>Meta, TikTok &amp; YouTube campaign management</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-crimson font-bold">+</span><span>Monthly landing page split tests</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-crimson font-bold">+</span><span>Direct Slack line with the actual team</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-crimson font-bold">+</span><span>Bi-weekly plain-English numbers review</span></li>
+            </ul>
+          </div>
+          <a href="#book" class="mt-8 block text-center bg-crimson text-paper hover:bg-paper hover:text-pitch transition-colors font-mono text-xs font-bold uppercase py-3.5 rounded-xl border-2 border-paper">
+            Book Full Voltage
+          </a>
+        </article>
+
+        <!-- Package 3: Market Riot -->
+        <article class="bg-paper border-2 border-pitch rounded-2xl p-6 sm:p-8 flex flex-col justify-between hard-shadow hard-shadow-hover">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded bg-pitch text-paper">All-In Partner</span>
+              <span class="font-mono text-xs font-bold text-slateink">Quarterly</span>
+            </div>
+            <h3 class="font-display text-4xl uppercase text-pitch">Market Riot</h3>
+            <p class="text-sm text-slateink mt-2 leading-relaxed">
+              Full brand takeover for companies launching loud, entering new markets, or replacing a slow agency.
+            </p>
+            <div class="mt-6 pb-6 border-b-2 border-pitch/15 flex items-baseline gap-2">
+              <span class="font-display text-5xl text-pitch">$7,500</span>
+              <span class="font-mono text-xs uppercase text-slateink">/ month</span>
+            </div>
+            <ul class="mt-6 space-y-3 text-sm text-slateink font-medium">
+              <li class="flex items-start gap-2.5"><span class="text-crimson font-bold">+</span><span>Everything inside Full Voltage</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-crimson font-bold">+</span><span>Full brand identity &amp; campaign art direction</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-crimson font-bold">+</span><span>Creator seeding &amp; street stunt execution</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-crimson font-bold">+</span><span>Custom conversion site &amp; funnel builds</span></li>
+            </ul>
+          </div>
+          <a href="#book" class="mt-8 block text-center bg-paper text-pitch hover:bg-pitch hover:text-paper transition-colors font-mono text-xs font-bold uppercase py-3.5 rounded-xl border-2 border-pitch">
             Start A Riot
           </a>
         </article>
@@ -1033,7 +1363,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
       <div class="flex items-center gap-4">
         <img
-          src="logo.jpg"
+          src="logo.jpeg"
           alt="KRAXED"
           class="h-9 w-auto object-contain bg-paper rounded px-2 py-1"
           onerror="this.onerror=null;this.src='https://placehold.co/150x42/F7F6F2/0E0E11?text=KRAXED';"
@@ -1326,6 +1656,27 @@
     const progressBar = document.getElementById('scroll-progress');
     const navLinks = document.querySelectorAll('.nav-link');
     const trackedSections = ['about', 'services', 'packages', 'work', 'book'];
+
+    // Showreel mute/unmute toggle
+    const reelVideo = document.getElementById('kraxed-reel');
+    const reelSoundBtn = document.getElementById('reel-sound-btn');
+    const reelSoundLabel = document.getElementById('reel-sound-label');
+    const reelSoundDot = document.getElementById('reel-sound-dot');
+
+    if (reelVideo && reelSoundBtn && reelSoundLabel && reelSoundDot) {
+      reelSoundBtn.addEventListener('click', () => {
+        reelVideo.muted = !reelVideo.muted;
+        if (reelVideo.muted) {
+          reelSoundLabel.textContent = 'Unmute';
+          reelSoundDot.classList.remove('bg-[#D9A441]');
+          reelSoundDot.classList.add('bg-crimson');
+        } else {
+          reelSoundLabel.textContent = 'Mute';
+          reelSoundDot.classList.remove('bg-crimson');
+          reelSoundDot.classList.add('bg-[#D9A441]');
+        }
+      });
+    }
 
     window.addEventListener('scroll', () => {
       const scrollTop = window.scrollY;
