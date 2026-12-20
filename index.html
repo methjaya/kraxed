@@ -264,10 +264,10 @@
 
       <!-- Desktop Anchor Navigation -->
       <nav class="hidden md:flex items-center gap-5 lg:gap-7 font-mono text-xs font-bold uppercase tracking-wide" aria-label="Primary">
-        <a href="#work" class="hover:text-crimson transition-colors">Work</a>
+        <a href="#about" class="hover:text-crimson transition-colors">About</a>
         <a href="#services" class="hover:text-crimson transition-colors">Services</a>
         <a href="#packages" class="hover:text-crimson transition-colors">Packages</a>
-        <a href="#about" class="hover:text-crimson transition-colors">About</a>
+        <a href="#work" class="hover:text-crimson transition-colors">Work</a>
 
         <!-- Christmas Theme Toggle Button -->
         <button
@@ -308,10 +308,10 @@
 
     <!-- Mobile Dropdown -->
     <div id="mobile-menu" class="hidden md:hidden border-t-2 border-pitch bg-paper px-4 py-4 space-y-3 font-mono text-xs font-bold uppercase">
-      <a href="#work" class="mobile-nav-link block py-2 border-b border-pitch/15">Work</a>
+      <a href="#about" class="mobile-nav-link block py-2 border-b border-pitch/15">About</a>
       <a href="#services" class="mobile-nav-link block py-2 border-b border-pitch/15">Services</a>
       <a href="#packages" class="mobile-nav-link block py-2 border-b border-pitch/15">Packages</a>
-      <a href="#about" class="mobile-nav-link block py-2 border-b border-pitch/15">About</a>
+      <a href="#work" class="mobile-nav-link block py-2 border-b border-pitch/15">Work</a>
       <a href="#book" class="mobile-nav-link block text-center bg-crimson text-paper py-3 rounded-lg border-2 border-pitch">Book 15 Min</a>
     </div>
   </header>
@@ -429,11 +429,284 @@
       </div>
     </div>
 
-    <!-- ==================== 01 / CLIENT WORK ==================== -->
+    <!-- ==================== 01 / ABOUT ==================== -->
+    <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 scroll-mt-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-7">
+          <p class="font-mono text-xs font-bold uppercase tracking-widest text-crimson mb-2">01 / About KRAXED</p>
+          <h2 class="font-display text-4xl sm:text-6xl uppercase leading-[0.95] text-pitch">
+            Built To Break<br />Boring Habits.
+          </h2>
+          <p class="mt-6 text-lg text-slateink leading-relaxed max-w-2xl font-medium">
+            We started KRAXED because too many good products were getting buried under forgettable marketing. Slow approvals, safe adjectives, and ads nobody remembers five seconds later.
+          </p>
+          <p class="mt-4 text-base text-slateink/85 leading-relaxed max-w-2xl">
+            We keep the team tight, skip bloated account-manager layers, and talk directly to founders and marketing leads who want clear creative decisions and measurable revenue.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-paper text-pitch border-2 border-pitch rounded-2xl p-6 hard-shadow">
+            <p class="font-mono text-xs font-bold uppercase text-crimson mb-2">Rule 01</p>
+            <h3 class="font-display text-2xl uppercase text-pitch">Cut The Fluff</h3>
+            <p class="text-sm text-slateink mt-1">If a sentence sounds like a press release, it gets deleted.</p>
+          </div>
+          <div class="bg-crimson text-paper border-2 border-pitch rounded-2xl p-6 hard-shadow">
+            <p class="font-mono text-xs font-bold uppercase text-pitch mb-2">Rule 02</p>
+            <h3 class="font-display text-2xl uppercase text-paper">Test Fast</h3>
+            <p class="text-sm text-paper/90 mt-1">Real buyers decide what works, not a two-hour meeting room vote.</p>
+          </div>
+          <div class="bg-pitch text-paper border-2 border-pitch rounded-2xl p-6 hard-shadow-red">
+            <p class="font-mono text-xs font-bold uppercase text-crimson mb-2">Rule 03</p>
+            <h3 class="font-display text-2xl uppercase text-paper">Own The Outcome</h3>
+            <p class="text-sm text-paper/80 mt-1">Pretty work is table stakes. Revenue and recall are the scorecard.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FIT CHECK SLIDER ==================== -->
+    <section id="fit-check" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24 scroll-mt-20">
+      <div class="bg-paper border-2 border-pitch rounded-2xl p-6 sm:p-10 lg:p-12 hard-shadow">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6">
+            <p class="font-mono text-xs font-bold uppercase tracking-widest text-crimson mb-2">Fit Check</p>
+            <h2 class="font-display text-4xl sm:text-5xl uppercase leading-[0.95] text-pitch">
+              How Loud Can<br />We Go?
+            </h2>
+            <p class="mt-4 text-sm sm:text-base text-slateink leading-relaxed">
+              Slide to where your brand wants to sit. We will tell you straight whether we are the right crew for the job.
+            </p>
+
+            <div class="mt-8">
+              <div class="flex items-center justify-between font-mono text-xs font-bold uppercase mb-3">
+                <span>Safe</span>
+                <span id="boldness-label" class="text-crimson">Level 7 / Sharp</span>
+                <span>Chaos</span>
+              </div>
+              <input id="boldness-slider" type="range" min="1" max="10" value="7" aria-label="Brand boldness level" />
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="bg-pitch text-paper rounded-xl p-6 sm:p-8 border-2 border-pitch">
+              <div class="font-mono text-xs uppercase tracking-widest text-crimson font-bold mb-2">
+                Our Take
+              </div>
+              <h3 id="verdict-title" class="font-display text-3xl sm:text-4xl uppercase text-paper mb-3">
+                Now We Are Talking.
+              </h3>
+              <p id="verdict-copy" class="text-sm sm:text-base text-paper/80 leading-relaxed">
+                This is our sweet spot. Confident claims, fast creative hooks, and zero awkward filler. You will stand out cleanly in a feed full of lookalikes.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 02 / SERVICES ==================== -->
+    <section id="services" class="bg-pitch text-paper border-y-2 border-pitch scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div class="mb-10">
+          <p class="font-mono text-xs font-bold uppercase tracking-widest text-crimson mb-2">02 / What We Do</p>
+          <h2 class="font-display text-4xl sm:text-6xl uppercase leading-[0.95] text-paper">
+            Four Things.<br />Done Properly.
+          </h2>
+        </div>
+
+        <div class="divide-y divide-paper/20 border-y border-paper/20">
+          <div class="accordion-item open">
+            <button type="button" class="accordion-trigger w-full py-6 flex items-center justify-between gap-4 text-left focus:outline-none">
+              <div class="flex items-baseline gap-4">
+                <span class="font-mono text-xs font-bold text-crimson">01</span>
+                <span class="font-display text-2xl sm:text-4xl uppercase">Launch &amp; Campaign Strategy</span>
+              </div>
+              <span class="accordion-icon font-mono text-2xl font-bold text-crimson transition-transform duration-200">+</span>
+            </button>
+            <div class="accordion-content">
+              <p class="pb-6 pl-8 sm:pl-10 text-sm sm:text-base text-paper/80 max-w-2xl leading-relaxed">
+                Clear positioning, sharp offer framing, and a rollout plan built to move buyers fast instead of sitting inside a 90-slide presentation.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger w-full py-6 flex items-center justify-between gap-4 text-left focus:outline-none">
+              <div class="flex items-baseline gap-4">
+                <span class="font-mono text-xs font-bold text-crimson">02</span>
+                <span class="font-display text-2xl sm:text-4xl uppercase">Paid Social &amp; Creative Testing</span>
+              </div>
+              <span class="accordion-icon font-mono text-2xl font-bold text-crimson transition-transform duration-200">+</span>
+            </button>
+            <div class="accordion-content">
+              <p class="pb-6 pl-8 sm:pl-10 text-sm sm:text-base text-paper/80 max-w-2xl leading-relaxed">
+                Weekly ad concepts, short-form scripts, static hooks, and landing page tests across Meta, TikTok, and YouTube. We kill weak ads early and scale what converts.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger w-full py-6 flex items-center justify-between gap-4 text-left focus:outline-none">
+              <div class="flex items-baseline gap-4">
+                <span class="font-mono text-xs font-bold text-crimson">03</span>
+                <span class="font-display text-2xl sm:text-4xl uppercase">Brand Identity &amp; Voice</span>
+              </div>
+              <span class="accordion-icon font-mono text-2xl font-bold text-crimson transition-transform duration-200">+</span>
+            </button>
+            <div class="accordion-content">
+              <p class="pb-6 pl-8 sm:pl-10 text-sm sm:text-base text-paper/80 max-w-2xl leading-relaxed">
+                Logos, color systems, typography, and copy guidelines that sound like a real team talking to real buyers. No stiff corporate fluff.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger w-full py-6 flex items-center justify-between gap-4 text-left focus:outline-none">
+              <div class="flex items-baseline gap-4">
+                <span class="font-mono text-xs font-bold text-crimson">04</span>
+                <span class="font-display text-2xl sm:text-4xl uppercase">Web &amp; Conversion Pages</span>
+              </div>
+              <span class="accordion-icon font-mono text-2xl font-bold text-crimson transition-transform duration-200">+</span>
+            </button>
+            <div class="accordion-content">
+              <p class="pb-6 pl-8 sm:pl-10 text-sm sm:text-base text-paper/80 max-w-2xl leading-relaxed">
+                Fast, mobile-first campaign pages and agency sites built with one job: get the right prospect to click, book, or buy.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 03 / PACKAGES & PRICING ==================== -->
+    <section id="packages" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 scroll-mt-20 border-b-2 border-pitch/15">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <p class="font-mono text-xs font-bold uppercase tracking-widest text-crimson mb-2">03 / Pricing Packages</p>
+          <h2 class="font-display text-4xl sm:text-6xl uppercase leading-[0.95] text-pitch">
+            Pick Your<br />Noise Level.
+          </h2>
+        </div>
+        <p class="text-sm sm:text-base text-slateink max-w-md leading-relaxed">
+          Transparent monthly retainers and one-off launch sprints. No hidden account fees, no surprise hourly invoices.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+
+        <!-- Package 1: The Spark -->
+        <article class="bg-paper border-2 border-pitch rounded-2xl p-6 sm:p-8 flex flex-col justify-between hard-shadow hard-shadow-hover">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded bg-pitch text-paper">One-Off Sprint</span>
+              <span class="font-mono text-xs font-bold text-slateink">2 Weeks</span>
+            </div>
+            <h3 class="font-display text-4xl uppercase text-pitch">The Spark</h3>
+            <p class="text-sm text-slateink mt-2 leading-relaxed">
+              For brands that need a sharper message, fresh ad hooks, and a fast punch to test the market.
+            </p>
+            <div class="mt-6 pb-6 border-b-2 border-pitch/15 flex items-baseline gap-2">
+              <span class="font-display text-5xl text-pitch">$1,800</span>
+              <span class="font-mono text-xs uppercase text-slateink">/ project</span>
+            </div>
+            <ul class="mt-6 space-y-3 text-sm text-slateink font-medium">
+              <li class="flex items-start gap-2.5"><span class="text-crimson font-bold">+</span><span>Offer &amp; messaging tear-down</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-crimson font-bold">+</span><span>8 ready-to-run ad concepts &amp; copy</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-crimson font-bold">+</span><span>1 high-converting landing page wireframe</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-crimson font-bold">+</span><span>30-minute launch handoff call</span></li>
+            </ul>
+          </div>
+          <a href="#book" class="mt-8 block text-center bg-paper text-pitch hover:bg-pitch hover:text-paper transition-colors font-mono text-xs font-bold uppercase py-3.5 rounded-xl border-2 border-pitch">
+            Grab The Spark
+          </a>
+        </article>
+
+        <!-- Package 2: Full Voltage (Most Popular) -->
+        <article class="bg-pitch text-paper border-2 border-pitch rounded-2xl p-6 sm:p-8 flex flex-col justify-between hard-shadow-red relative lg:-translate-y-2">
+          <!-- Character 3: Gift-Box Spark Buddy perched on top corner (Christmas Mode only) -->
+          <div class="xmas-character anim-float absolute -top-9 -right-3 w-16 h-16 z-10" aria-hidden="true">
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Bow -->
+              <path d="M50 30 C34 10, 18 22, 34 32 Z" fill="#D9A441" stroke="#0F2D1E" stroke-width="3.5" stroke-linejoin="round" />
+              <path d="M50 30 C66 10, 82 22, 66 32 Z" fill="#D9A441" stroke="#0F2D1E" stroke-width="3.5" stroke-linejoin="round" />
+              <!-- Gift Body -->
+              <rect x="20" y="34" width="60" height="52" rx="10" fill="#D11F2D" stroke="#0F2D1E" stroke-width="4" />
+              <!-- Gold Ribbon -->
+              <rect x="44" y="34" width="12" height="52" fill="#D9A441" stroke="#0F2D1E" stroke-width="3" />
+              <!-- Lid -->
+              <rect x="14" y="28" width="72" height="14" rx="5" fill="#D11F2D" stroke="#0F2D1E" stroke-width="4" />
+              <!-- Happy Eyes -->
+              <circle cx="33" cy="60" r="4" fill="#FBF8F1" />
+              <circle cx="67" cy="60" r="4" fill="#FBF8F1" />
+              <circle cx="34" cy="60" r="2" fill="#0F2D1E" />
+              <circle cx="68" cy="60" r="2" fill="#0F2D1E" />
+              <!-- Smile -->
+              <path d="M40 72 Q50 80 60 72" stroke="#FBF8F1" stroke-width="3.5" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded bg-crimson text-paper">Most Picked</span>
+              <span class="font-mono text-xs font-bold text-paper/75">Monthly</span>
+            </div>
+            <h3 class="font-display text-4xl uppercase text-paper">Full Voltage</h3>
+            <p class="text-sm text-paper/80 mt-2 leading-relaxed">
+              Our full creative and paid social engine. Weekly testing, sharper ads, and steady revenue growth.
+            </p>
+            <div class="mt-6 pb-6 border-b border-paper/20 flex items-baseline gap-2">
+              <span class="font-display text-5xl text-paper">$3,900</span>
+              <span class="font-mono text-xs uppercase text-paper/70">/ month</span>
+            </div>
+            <ul class="mt-6 space-y-3 text-sm text-paper/90 font-medium">
+              <li class="flex items-start gap-2.5"><span class="text-crimson font-bold">+</span><span>Weekly ad creative &amp; video script drops</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-crimson font-bold">+</span><span>Meta, TikTok &amp; YouTube campaign management</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-crimson font-bold">+</span><span>Monthly landing page split tests</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-crimson font-bold">+</span><span>Direct Slack line with the actual team</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-crimson font-bold">+</span><span>Bi-weekly plain-English numbers review</span></li>
+            </ul>
+          </div>
+          <a href="#book" class="mt-8 block text-center bg-crimson text-paper hover:bg-paper hover:text-pitch transition-colors font-mono text-xs font-bold uppercase py-3.5 rounded-xl border-2 border-paper">
+            Book Full Voltage
+          </a>
+        </article>
+
+        <!-- Package 3: Market Riot -->
+        <article class="bg-paper border-2 border-pitch rounded-2xl p-6 sm:p-8 flex flex-col justify-between hard-shadow hard-shadow-hover">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded bg-pitch text-paper">All-In Partner</span>
+              <span class="font-mono text-xs font-bold text-slateink">Quarterly</span>
+            </div>
+            <h3 class="font-display text-4xl uppercase text-pitch">Market Riot</h3>
+            <p class="text-sm text-slateink mt-2 leading-relaxed">
+              Full brand takeover for companies launching loud, entering new markets, or replacing a slow agency.
+            </p>
+            <div class="mt-6 pb-6 border-b-2 border-pitch/15 flex items-baseline gap-2">
+              <span class="font-display text-5xl text-pitch">$7,500</span>
+              <span class="font-mono text-xs uppercase text-slateink">/ month</span>
+            </div>
+            <ul class="mt-6 space-y-3 text-sm text-slateink font-medium">
+              <li class="flex items-start gap-2.5"><span class="text-crimson font-bold">+</span><span>Everything inside Full Voltage</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-crimson font-bold">+</span><span>Full brand identity &amp; campaign art direction</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-crimson font-bold">+</span><span>Creator seeding &amp; street stunt execution</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-crimson font-bold">+</span><span>Custom conversion site &amp; funnel builds</span></li>
+            </ul>
+          </div>
+          <a href="#book" class="mt-8 block text-center bg-paper text-pitch hover:bg-pitch hover:text-paper transition-colors font-mono text-xs font-bold uppercase py-3.5 rounded-xl border-2 border-pitch">
+            Start A Riot
+          </a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ==================== 04 / CLIENT WORK ==================== -->
     <section id="work" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 scroll-mt-20">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
         <div class="relative inline-block">
-          <p class="font-mono text-xs font-bold uppercase tracking-widest text-crimson mb-2">01 / Client Work</p>
+          <p class="font-mono text-xs font-bold uppercase tracking-widest text-crimson mb-2">04 / Client Work</p>
           <div class="flex items-end gap-4">
             <h2 class="font-display text-4xl sm:text-6xl uppercase leading-[0.95] text-pitch">
               Work That Paid<br />For Itself.
@@ -662,283 +935,8 @@
       </div>
     </section>
 
-    <!-- ==================== 02 / SERVICES ==================== -->
-    <section id="services" class="bg-pitch text-paper border-y-2 border-pitch scroll-mt-20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-        <div class="mb-10">
-          <p class="font-mono text-xs font-bold uppercase tracking-widest text-crimson mb-2">02 / What We Do</p>
-          <h2 class="font-display text-4xl sm:text-6xl uppercase leading-[0.95] text-paper">
-            Four Things.<br />Done Properly.
-          </h2>
-        </div>
-
-        <div class="divide-y divide-paper/20 border-y border-paper/20">
-          <div class="accordion-item open">
-            <button type="button" class="accordion-trigger w-full py-6 flex items-center justify-between gap-4 text-left focus:outline-none">
-              <div class="flex items-baseline gap-4">
-                <span class="font-mono text-xs font-bold text-crimson">01</span>
-                <span class="font-display text-2xl sm:text-4xl uppercase">Launch &amp; Campaign Strategy</span>
-              </div>
-              <span class="accordion-icon font-mono text-2xl font-bold text-crimson transition-transform duration-200">+</span>
-            </button>
-            <div class="accordion-content">
-              <p class="pb-6 pl-8 sm:pl-10 text-sm sm:text-base text-paper/80 max-w-2xl leading-relaxed">
-                Clear positioning, sharp offer framing, and a rollout plan built to move buyers fast instead of sitting inside a 90-slide presentation.
-              </p>
-            </div>
-          </div>
-
-          <div class="accordion-item">
-            <button type="button" class="accordion-trigger w-full py-6 flex items-center justify-between gap-4 text-left focus:outline-none">
-              <div class="flex items-baseline gap-4">
-                <span class="font-mono text-xs font-bold text-crimson">02</span>
-                <span class="font-display text-2xl sm:text-4xl uppercase">Paid Social &amp; Creative Testing</span>
-              </div>
-              <span class="accordion-icon font-mono text-2xl font-bold text-crimson transition-transform duration-200">+</span>
-            </button>
-            <div class="accordion-content">
-              <p class="pb-6 pl-8 sm:pl-10 text-sm sm:text-base text-paper/80 max-w-2xl leading-relaxed">
-                Weekly ad concepts, short-form scripts, static hooks, and landing page tests across Meta, TikTok, and YouTube. We kill weak ads early and scale what converts.
-              </p>
-            </div>
-          </div>
-
-          <div class="accordion-item">
-            <button type="button" class="accordion-trigger w-full py-6 flex items-center justify-between gap-4 text-left focus:outline-none">
-              <div class="flex items-baseline gap-4">
-                <span class="font-mono text-xs font-bold text-crimson">03</span>
-                <span class="font-display text-2xl sm:text-4xl uppercase">Brand Identity &amp; Voice</span>
-              </div>
-              <span class="accordion-icon font-mono text-2xl font-bold text-crimson transition-transform duration-200">+</span>
-            </button>
-            <div class="accordion-content">
-              <p class="pb-6 pl-8 sm:pl-10 text-sm sm:text-base text-paper/80 max-w-2xl leading-relaxed">
-                Logos, color systems, typography, and copy guidelines that sound like a real team talking to real buyers. No stiff corporate fluff.
-              </p>
-            </div>
-          </div>
-
-          <div class="accordion-item">
-            <button type="button" class="accordion-trigger w-full py-6 flex items-center justify-between gap-4 text-left focus:outline-none">
-              <div class="flex items-baseline gap-4">
-                <span class="font-mono text-xs font-bold text-crimson">04</span>
-                <span class="font-display text-2xl sm:text-4xl uppercase">Web &amp; Conversion Pages</span>
-              </div>
-              <span class="accordion-icon font-mono text-2xl font-bold text-crimson transition-transform duration-200">+</span>
-            </button>
-            <div class="accordion-content">
-              <p class="pb-6 pl-8 sm:pl-10 text-sm sm:text-base text-paper/80 max-w-2xl leading-relaxed">
-                Fast, mobile-first campaign pages and agency sites built with one job: get the right prospect to click, book, or buy.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 03 / PACKAGES & PRICING ==================== -->
-    <section id="packages" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 scroll-mt-20">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-        <div>
-          <p class="font-mono text-xs font-bold uppercase tracking-widest text-crimson mb-2">03 / Pricing Packages</p>
-          <h2 class="font-display text-4xl sm:text-6xl uppercase leading-[0.95] text-pitch">
-            Pick Your<br />Noise Level.
-          </h2>
-        </div>
-        <p class="text-sm sm:text-base text-slateink max-w-md leading-relaxed">
-          Transparent monthly retainers and one-off launch sprints. No hidden account fees, no surprise hourly invoices.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
-
-        <!-- Package 1: The Spark -->
-        <article class="bg-paper border-2 border-pitch rounded-2xl p-6 sm:p-8 flex flex-col justify-between hard-shadow hard-shadow-hover">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-5">
-              <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded bg-pitch text-paper">One-Off Sprint</span>
-              <span class="font-mono text-xs font-bold text-slateink">2 Weeks</span>
-            </div>
-            <h3 class="font-display text-4xl uppercase text-pitch">The Spark</h3>
-            <p class="text-sm text-slateink mt-2 leading-relaxed">
-              For brands that need a sharper message, fresh ad hooks, and a fast punch to test the market.
-            </p>
-            <div class="mt-6 pb-6 border-b-2 border-pitch/15 flex items-baseline gap-2">
-              <span class="font-display text-5xl text-pitch">$1,800</span>
-              <span class="font-mono text-xs uppercase text-slateink">/ project</span>
-            </div>
-            <ul class="mt-6 space-y-3 text-sm text-slateink font-medium">
-              <li class="flex items-start gap-2.5"><span class="text-crimson font-bold">+</span><span>Offer &amp; messaging tear-down</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-crimson font-bold">+</span><span>8 ready-to-run ad concepts &amp; copy</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-crimson font-bold">+</span><span>1 high-converting landing page wireframe</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-crimson font-bold">+</span><span>30-minute launch handoff call</span></li>
-            </ul>
-          </div>
-          <a href="#book" class="mt-8 block text-center bg-paper text-pitch hover:bg-pitch hover:text-paper transition-colors font-mono text-xs font-bold uppercase py-3.5 rounded-xl border-2 border-pitch">
-            Grab The Spark
-          </a>
-        </article>
-
-        <!-- Package 2: Full Voltage (Most Popular) -->
-        <article class="bg-pitch text-paper border-2 border-pitch rounded-2xl p-6 sm:p-8 flex flex-col justify-between hard-shadow-red relative lg:-translate-y-2">
-          <!-- Character 3: Gift-Box Spark Buddy perched on top corner (Christmas Mode only) -->
-          <div class="xmas-character anim-float absolute -top-9 -right-3 w-16 h-16 z-10" aria-hidden="true">
-            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Bow -->
-              <path d="M50 30 C34 10, 18 22, 34 32 Z" fill="#D9A441" stroke="#0F2D1E" stroke-width="3.5" stroke-linejoin="round" />
-              <path d="M50 30 C66 10, 82 22, 66 32 Z" fill="#D9A441" stroke="#0F2D1E" stroke-width="3.5" stroke-linejoin="round" />
-              <!-- Gift Body -->
-              <rect x="20" y="34" width="60" height="52" rx="10" fill="#D11F2D" stroke="#0F2D1E" stroke-width="4" />
-              <!-- Gold Ribbon -->
-              <rect x="44" y="34" width="12" height="52" fill="#D9A441" stroke="#0F2D1E" stroke-width="3" />
-              <!-- Lid -->
-              <rect x="14" y="28" width="72" height="14" rx="5" fill="#D11F2D" stroke="#0F2D1E" stroke-width="4" />
-              <!-- Happy Eyes -->
-              <circle cx="33" cy="60" r="4" fill="#FBF8F1" />
-              <circle cx="67" cy="60" r="4" fill="#FBF8F1" />
-              <circle cx="34" cy="60" r="2" fill="#0F2D1E" />
-              <circle cx="68" cy="60" r="2" fill="#0F2D1E" />
-              <!-- Smile -->
-              <path d="M40 72 Q50 80 60 72" stroke="#FBF8F1" stroke-width="3.5" stroke-linecap="round" />
-            </svg>
-          </div>
-
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-5">
-              <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded bg-crimson text-paper">Most Picked</span>
-              <span class="font-mono text-xs font-bold text-paper/75">Monthly</span>
-            </div>
-            <h3 class="font-display text-4xl uppercase text-paper">Full Voltage</h3>
-            <p class="text-sm text-paper/80 mt-2 leading-relaxed">
-              Our full creative and paid social engine. Weekly testing, sharper ads, and steady revenue growth.
-            </p>
-            <div class="mt-6 pb-6 border-b border-paper/20 flex items-baseline gap-2">
-              <span class="font-display text-5xl text-paper">$3,900</span>
-              <span class="font-mono text-xs uppercase text-paper/70">/ month</span>
-            </div>
-            <ul class="mt-6 space-y-3 text-sm text-paper/90 font-medium">
-              <li class="flex items-start gap-2.5"><span class="text-crimson font-bold">+</span><span>Weekly ad creative &amp; video script drops</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-crimson font-bold">+</span><span>Meta, TikTok &amp; YouTube campaign management</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-crimson font-bold">+</span><span>Monthly landing page split tests</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-crimson font-bold">+</span><span>Direct Slack line with the actual team</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-crimson font-bold">+</span><span>Bi-weekly plain-English numbers review</span></li>
-            </ul>
-          </div>
-          <a href="#book" class="mt-8 block text-center bg-crimson text-paper hover:bg-paper hover:text-pitch transition-colors font-mono text-xs font-bold uppercase py-3.5 rounded-xl border-2 border-paper">
-            Book Full Voltage
-          </a>
-        </article>
-
-        <!-- Package 3: Market Riot -->
-        <article class="bg-paper border-2 border-pitch rounded-2xl p-6 sm:p-8 flex flex-col justify-between hard-shadow hard-shadow-hover">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-5">
-              <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded bg-pitch text-paper">All-In Partner</span>
-              <span class="font-mono text-xs font-bold text-slateink">Quarterly</span>
-            </div>
-            <h3 class="font-display text-4xl uppercase text-pitch">Market Riot</h3>
-            <p class="text-sm text-slateink mt-2 leading-relaxed">
-              Full brand takeover for companies launching loud, entering new markets, or replacing a slow agency.
-            </p>
-            <div class="mt-6 pb-6 border-b-2 border-pitch/15 flex items-baseline gap-2">
-              <span class="font-display text-5xl text-pitch">$7,500</span>
-              <span class="font-mono text-xs uppercase text-slateink">/ month</span>
-            </div>
-            <ul class="mt-6 space-y-3 text-sm text-slateink font-medium">
-              <li class="flex items-start gap-2.5"><span class="text-crimson font-bold">+</span><span>Everything inside Full Voltage</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-crimson font-bold">+</span><span>Full brand identity &amp; campaign art direction</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-crimson font-bold">+</span><span>Creator seeding &amp; street stunt execution</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-crimson font-bold">+</span><span>Custom conversion site &amp; funnel builds</span></li>
-            </ul>
-          </div>
-          <a href="#book" class="mt-8 block text-center bg-paper text-pitch hover:bg-pitch hover:text-paper transition-colors font-mono text-xs font-bold uppercase py-3.5 rounded-xl border-2 border-pitch">
-            Start A Riot
-          </a>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- ==================== 04 / FIT CHECK SLIDER ==================== -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24">
-      <div class="bg-paper border-2 border-pitch rounded-2xl p-6 sm:p-10 lg:p-12 hard-shadow">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div class="lg:col-span-6">
-            <p class="font-mono text-xs font-bold uppercase tracking-widest text-crimson mb-2">Fit Check</p>
-            <h2 class="font-display text-4xl sm:text-5xl uppercase leading-[0.95] text-pitch">
-              How Loud Can<br />We Go?
-            </h2>
-            <p class="mt-4 text-sm sm:text-base text-slateink leading-relaxed">
-              Slide to where your brand wants to sit. We will tell you straight whether we are the right crew for the job.
-            </p>
-
-            <div class="mt-8">
-              <div class="flex items-center justify-between font-mono text-xs font-bold uppercase mb-3">
-                <span>Safe</span>
-                <span id="boldness-label" class="text-crimson">Level 7 / Sharp</span>
-                <span>Chaos</span>
-              </div>
-              <input id="boldness-slider" type="range" min="1" max="10" value="7" aria-label="Brand boldness level" />
-            </div>
-          </div>
-
-          <div class="lg:col-span-6">
-            <div class="bg-pitch text-paper rounded-xl p-6 sm:p-8 border-2 border-pitch">
-              <div class="font-mono text-xs uppercase tracking-widest text-crimson font-bold mb-2">
-                Our Take
-              </div>
-              <h3 id="verdict-title" class="font-display text-3xl sm:text-4xl uppercase text-paper mb-3">
-                Now We Are Talking.
-              </h3>
-              <p id="verdict-copy" class="text-sm sm:text-base text-paper/80 leading-relaxed">
-                This is our sweet spot. Confident claims, fast creative hooks, and zero awkward filler. You will stand out cleanly in a feed full of lookalikes.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 05 / ABOUT ==================== -->
-    <section id="about" class="bg-pitch text-paper border-y-2 border-pitch scroll-mt-20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <div class="lg:col-span-7">
-            <p class="font-mono text-xs font-bold uppercase tracking-widest text-crimson mb-2">04 / About KRAXED</p>
-            <h2 class="font-display text-4xl sm:text-6xl uppercase leading-[0.95] text-paper">
-              Built To Break<br />Boring Habits.
-            </h2>
-            <p class="mt-6 text-lg text-paper/85 leading-relaxed max-w-2xl">
-              We started KRAXED because too many good products were getting buried under forgettable marketing. Slow approvals, safe adjectives, and ads nobody remembers five seconds later.
-            </p>
-            <p class="mt-4 text-base text-paper/75 leading-relaxed max-w-2xl">
-              We keep the team tight, skip bloated account-manager layers, and talk directly to founders and marketing leads who want clear creative decisions and measurable revenue.
-            </p>
-          </div>
-
-          <div class="lg:col-span-5 space-y-4">
-            <div class="bg-paper text-pitch border-2 border-paper rounded-2xl p-6">
-              <p class="font-mono text-xs font-bold uppercase text-crimson mb-2">Rule 01</p>
-              <h3 class="font-display text-2xl uppercase text-pitch">Cut The Fluff</h3>
-              <p class="text-sm text-slateink mt-1">If a sentence sounds like a press release, it gets deleted.</p>
-            </div>
-            <div class="bg-crimson text-paper border-2 border-paper rounded-2xl p-6">
-              <p class="font-mono text-xs font-bold uppercase text-pitch mb-2">Rule 02</p>
-              <h3 class="font-display text-2xl uppercase text-paper">Test Fast</h3>
-              <p class="text-sm text-paper/90 mt-1">Real buyers decide what works, not a two-hour meeting room vote.</p>
-            </div>
-            <div class="bg-paper text-pitch border-2 border-paper rounded-2xl p-6">
-              <p class="font-mono text-xs font-bold uppercase text-crimson mb-2">Rule 03</p>
-              <h3 class="font-display text-2xl uppercase text-pitch">Own The Outcome</h3>
-              <p class="text-sm text-slateink mt-1">Pretty work is table stakes. Revenue and recall are the scorecard.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 06 / BOOK (CAL.COM) ==================== -->
-    <section id="book" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 scroll-mt-20">
+    <!-- ==================== 05 / BOOK (CAL.COM) ==================== -->
+    <section id="book" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 scroll-mt-20 border-t-2 border-pitch/15">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
         <!-- Left Copy -->
@@ -1029,10 +1027,10 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-6 font-mono text-xs font-bold uppercase">
-        <a href="#work" class="hover:text-crimson transition-colors">Work</a>
+        <a href="#about" class="hover:text-crimson transition-colors">About</a>
         <a href="#services" class="hover:text-crimson transition-colors">Services</a>
         <a href="#packages" class="hover:text-crimson transition-colors">Packages</a>
-        <a href="#about" class="hover:text-crimson transition-colors">About</a>
+        <a href="#work" class="hover:text-crimson transition-colors">Work</a>
         <a href="#book" class="text-crimson hover:underline">Book 15 Min</a>
       </div>
     </div>
