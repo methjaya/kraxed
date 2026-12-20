@@ -45,7 +45,7 @@
       --xmas-gold: #D9A441;
     }
 
-    /* Christmas Mode Palette */
+    /* Christmas Mode Palette (Hidden by default, kept in code) */
     body.christmas-mode {
       --pitch: #0F2D1E;
       --crimson: #D11F2D;
@@ -273,15 +273,15 @@
     }
   </style>
 </head>
-<body class="christmas-mode font-sans antialiased selection:bg-crimson selection:text-paper min-h-screen flex flex-col">
+<body class="font-sans antialiased selection:bg-crimson selection:text-paper min-h-screen flex flex-col">
 
   <!-- Top Scroll Progress Bar -->
   <div id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Falling Snow Overlay (Active when Christmas Mode is ON) -->
+  <!-- Falling Snow Overlay (Active only when Christmas Mode is ON) -->
   <canvas id="snow-canvas" aria-hidden="true"></canvas>
 
-  <!-- Holiday Banner (Visible when Christmas Mode is ON) -->
+  <!-- Holiday Banner (Hidden unless Christmas Mode is ON) -->
   <div class="xmas-banner text-paper py-1.5 px-4 text-center font-mono text-[11px] font-bold uppercase tracking-widest">
     Holiday Slots Open &nbsp;*&nbsp; Book Before New Year
   </div>
@@ -307,15 +307,15 @@
         <a href="#packages" class="nav-link hover:text-crimson transition-colors">Pricing</a>
         <a href="#work" class="nav-link hover:text-crimson transition-colors">Work</a>
 
-        <!-- Christmas Theme Toggle Button -->
+        <!-- Christmas Theme Toggle Button (Hidden from UI, kept in code) -->
         <button
           id="xmas-toggle-desktop"
           type="button"
-          class="xmas-toggle-btn inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border-2 border-pitch bg-crimson text-paper hover:opacity-90 transition-all"
-          aria-pressed="true"
+          class="xmas-toggle-btn hidden items-center gap-2 px-3 py-1.5 rounded-lg border-2 border-pitch bg-paper text-pitch hover:opacity-90 transition-all"
+          aria-pressed="false"
         >
           <span class="w-2 h-2 rounded-full bg-[#D9A441]"></span>
-          <span class="xmas-btn-label">Christmas: On</span>
+          <span class="xmas-btn-label">Christmas: Off</span>
         </button>
 
         <a href="#book" class="bg-pitch text-paper hover:bg-crimson transition-colors px-4 py-2 rounded-lg border-2 border-pitch">
@@ -325,13 +325,14 @@
 
       <!-- Mobile Controls -->
       <div class="flex items-center gap-2 md:hidden">
+        <!-- Christmas Mobile Toggle (Hidden from UI, kept in code) -->
         <button
           id="xmas-toggle-mobile"
           type="button"
-          class="xmas-toggle-btn p-2.5 rounded-lg border-2 border-pitch bg-crimson text-paper font-mono text-[11px] font-bold uppercase"
-          aria-pressed="true"
+          class="xmas-toggle-btn hidden p-2.5 rounded-lg border-2 border-pitch bg-paper text-pitch font-mono text-[11px] font-bold uppercase"
+          aria-pressed="false"
         >
-          <span class="xmas-btn-label-short">Xmas: On</span>
+          <span class="xmas-btn-label-short">Xmas: Off</span>
         </button>
         <button
           id="mobile-menu-btn"
@@ -389,7 +390,7 @@
           </div>
         </div>
 
-        <!-- Hero Right Column: Autoplay Showreel Video -->
+        <!-- Hero Right Column: Video 1 (video.mp4) -->
         <div class="lg:col-span-6 relative pt-6 lg:pt-0">
           <!-- Character 1: Peeking Santa Spark Mascot (Christmas Mode only) -->
           <div class="xmas-character anim-float absolute -top-12 right-5 z-10 w-24 h-24" aria-hidden="true">
@@ -407,11 +408,10 @@
             </svg>
           </div>
 
-          <div class="relative bg-pitch rounded-2xl border-2 border-pitch hard-shadow-red overflow-hidden">
+          <div class="relative bg-pitch rounded-2xl border-2 border-pitch hard-shadow-red overflow-hidden" data-video-card>
             <video
               id="kraxed-reel"
-              class="w-full aspect-video object-cover block"
-              autoplay
+              class="managed-video w-full aspect-video object-cover block"
               loop
               playsinline
               preload="auto"
@@ -420,23 +420,21 @@
             </video>
 
             <!-- Video Controls: Pause/Play + Mute/Unmute -->
-            <div class="absolute bottom-3 right-3 flex items-center gap-2">
+            <div class="absolute bottom-3 right-3 flex items-center gap-2 z-10">
               <button
-                id="reel-play-btn"
                 type="button"
-                class="inline-flex items-center gap-1.5 bg-pitch/90 hover:bg-crimson text-paper font-mono text-[11px] font-bold uppercase px-3 py-2 rounded-lg border-2 border-paper/80 backdrop-blur transition-colors"
-                aria-label="Pause or play reel"
+                class="video-play-btn inline-flex items-center gap-1.5 bg-pitch/90 hover:bg-crimson text-paper font-mono text-[11px] font-bold uppercase px-3 py-2 rounded-lg border-2 border-paper/80 backdrop-blur transition-colors"
+                aria-label="Pause or play video"
               >
-                <span id="reel-play-label">Pause</span>
+                <span class="video-play-label">Pause</span>
               </button>
               <button
-                id="reel-sound-btn"
                 type="button"
-                class="inline-flex items-center gap-2 bg-pitch/90 hover:bg-crimson text-paper font-mono text-[11px] font-bold uppercase px-3 py-2 rounded-lg border-2 border-paper/80 backdrop-blur transition-colors"
-                aria-label="Toggle reel sound"
+                class="video-sound-btn inline-flex items-center gap-2 bg-pitch/90 hover:bg-crimson text-paper font-mono text-[11px] font-bold uppercase px-3 py-2 rounded-lg border-2 border-paper/80 backdrop-blur transition-colors"
+                aria-label="Toggle video sound"
               >
-                <span id="reel-sound-dot" class="w-2 h-2 rounded-full bg-[#D9A441]"></span>
-                <span id="reel-sound-label">Mute</span>
+                <span class="video-sound-dot w-2 h-2 rounded-full bg-crimson"></span>
+                <span class="video-sound-label">Unmute</span>
               </button>
             </div>
           </div>
@@ -504,6 +502,36 @@
           <p class="font-mono text-[11px] font-bold uppercase text-crimson mb-2">03</p>
           <h3 class="font-display text-2xl uppercase text-paper">Own Results</h3>
           <p class="text-sm text-paper/80 mt-1.5">Revenue over vanity likes.</p>
+        </div>
+      </div>
+
+      <!-- Video 3 (3.mp4): Break The Noise -->
+      <div class="mt-10 relative bg-pitch rounded-2xl border-2 border-pitch hard-shadow-red overflow-hidden" data-video-card>
+        <video
+          id="kraxed-video-3"
+          class="managed-video w-full aspect-video object-cover block"
+          loop
+          playsinline
+          preload="metadata"
+        >
+          <source src="3.mp4" type="video/mp4" />
+        </video>
+        <div class="absolute bottom-3 right-3 flex items-center gap-2 z-10">
+          <button
+            type="button"
+            class="video-play-btn inline-flex items-center gap-1.5 bg-pitch/90 hover:bg-crimson text-paper font-mono text-[11px] font-bold uppercase px-3 py-2 rounded-lg border-2 border-paper/80 backdrop-blur transition-colors"
+            aria-label="Pause or play video"
+          >
+            <span class="video-play-label">Play</span>
+          </button>
+          <button
+            type="button"
+            class="video-sound-btn inline-flex items-center gap-2 bg-pitch/90 hover:bg-crimson text-paper font-mono text-[11px] font-bold uppercase px-3 py-2 rounded-lg border-2 border-paper/80 backdrop-blur transition-colors"
+            aria-label="Toggle video sound"
+          >
+            <span class="video-sound-dot w-2 h-2 rounded-full bg-crimson"></span>
+            <span class="video-sound-label">Unmute</span>
+          </button>
         </div>
       </div>
     </section>
@@ -616,6 +644,37 @@
             </div>
           </div>
         </div>
+
+        <!-- Video 4 (4.mov): 3D Team Breaking Through Nothing -->
+        <div class="mt-10 relative bg-pitch rounded-2xl border-2 border-paper/25 hard-shadow-red overflow-hidden" data-video-card>
+          <video
+            id="kraxed-video-4"
+            class="managed-video w-full aspect-video object-cover block"
+            loop
+            playsinline
+            preload="metadata"
+          >
+            <source src="4.mov" type="video/quicktime" />
+            <source src="4.mov" type="video/mp4" />
+          </video>
+          <div class="absolute bottom-3 right-3 flex items-center gap-2 z-10">
+            <button
+              type="button"
+              class="video-play-btn inline-flex items-center gap-1.5 bg-pitch/90 hover:bg-crimson text-paper font-mono text-[11px] font-bold uppercase px-3 py-2 rounded-lg border-2 border-paper/80 backdrop-blur transition-colors"
+              aria-label="Pause or play video"
+            >
+              <span class="video-play-label">Play</span>
+            </button>
+            <button
+              type="button"
+              class="video-sound-btn inline-flex items-center gap-2 bg-pitch/90 hover:bg-crimson text-paper font-mono text-[11px] font-bold uppercase px-3 py-2 rounded-lg border-2 border-paper/80 backdrop-blur transition-colors"
+              aria-label="Toggle video sound"
+            >
+              <span class="video-sound-dot w-2 h-2 rounded-full bg-crimson"></span>
+              <span class="video-sound-label">Unmute</span>
+            </button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -723,6 +782,37 @@
           </a>
         </article>
 
+      </div>
+
+      <!-- Video 5 (5.mov): Agency Showcase Reel -->
+      <div class="mt-12 relative bg-pitch rounded-2xl border-2 border-pitch hard-shadow-red overflow-hidden" data-video-card>
+        <video
+          id="kraxed-video-5"
+          class="managed-video w-full aspect-video object-cover block"
+          loop
+          playsinline
+          preload="metadata"
+        >
+          <source src="5.mov" type="video/quicktime" />
+          <source src="5.mov" type="video/mp4" />
+        </video>
+        <div class="absolute bottom-3 right-3 flex items-center gap-2 z-10">
+          <button
+            type="button"
+            class="video-play-btn inline-flex items-center gap-1.5 bg-pitch/90 hover:bg-crimson text-paper font-mono text-[11px] font-bold uppercase px-3 py-2 rounded-lg border-2 border-paper/80 backdrop-blur transition-colors"
+            aria-label="Pause or play video"
+          >
+            <span class="video-play-label">Play</span>
+          </button>
+          <button
+            type="button"
+            class="video-sound-btn inline-flex items-center gap-2 bg-pitch/90 hover:bg-crimson text-paper font-mono text-[11px] font-bold uppercase px-3 py-2 rounded-lg border-2 border-paper/80 backdrop-blur transition-colors"
+            aria-label="Toggle video sound"
+          >
+            <span class="video-sound-dot w-2 h-2 rounded-full bg-crimson"></span>
+            <span class="video-sound-label">Unmute</span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -1081,7 +1171,7 @@
       });
     }
 
-    // Christmas Mode Toggle + Snowfall Canvas
+    // Christmas Mode Toggle + Snowfall Canvas (Kept in code, turned OFF by default)
     const snowCanvas = document.getElementById('snow-canvas');
     const snowCtx = snowCanvas ? snowCanvas.getContext('2d') : null;
     let snowFlakes = [];
@@ -1178,102 +1268,157 @@
       }
     });
 
-    // Showreel mute/unmute + pause/play controls & autoplay with sound (with browser fallback)
-    const reelVideo = document.getElementById('kraxed-reel');
-    const reelPlayBtn = document.getElementById('reel-play-btn');
-    const reelPlayLabel = document.getElementById('reel-play-label');
-    const reelSoundBtn = document.getElementById('reel-sound-btn');
-    const reelSoundLabel = document.getElementById('reel-sound-label');
-    const reelSoundDot = document.getElementById('reel-sound-dot');
+    // Multi-video scroll-aware autoplay manager (with sound + auto-pause/mute out of view)
+    const videoCards = Array.from(document.querySelectorAll('[data-video-card]'));
+    let userUnlockedAudio = false;
+    let activeVideo = null;
 
-    function syncReelPlayUI() {
-      if (!reelVideo || !reelPlayLabel) return;
-      reelPlayLabel.textContent = reelVideo.paused ? 'Play' : 'Pause';
-    }
+    function syncVideoCardUI(card) {
+      const video = card.querySelector('video');
+      const playLabel = card.querySelector('.video-play-label');
+      const soundLabel = card.querySelector('.video-sound-label');
+      const soundDot = card.querySelector('.video-sound-dot');
+      if (!video) return;
 
-    function syncReelSoundUI() {
-      if (!reelVideo || !reelSoundLabel || !reelSoundDot) return;
-      if (reelVideo.muted) {
-        reelSoundLabel.textContent = 'Unmute';
-        reelSoundDot.classList.remove('bg-[#D9A441]');
-        reelSoundDot.classList.add('bg-crimson');
-      } else {
-        reelSoundLabel.textContent = 'Mute';
-        reelSoundDot.classList.remove('bg-crimson');
-        reelSoundDot.classList.add('bg-[#D9A441]');
+      if (playLabel) {
+        playLabel.textContent = video.paused ? 'Play' : 'Pause';
       }
-    }
-
-    if (reelVideo) {
-      reelVideo.addEventListener('play', syncReelPlayUI);
-      reelVideo.addEventListener('pause', syncReelPlayUI);
-
-      // Force full volume and unmuted state before attempting autoplay
-      reelVideo.volume = 1.0;
-      reelVideo.defaultMuted = false;
-      reelVideo.muted = false;
-
-      const tryAutoplayWithSound = () => {
-        const playPromise = reelVideo.play();
-        if (playPromise !== undefined) {
-          playPromise
-            .then(() => {
-              syncReelPlayUI();
-              syncReelSoundUI();
-            })
-            .catch(() => {
-              // Modern browsers block unmuted autoplay before a user gesture
-              reelVideo.muted = true;
-              syncReelSoundUI();
-              reelVideo.play().then(syncReelPlayUI).catch(syncReelPlayUI);
-
-              // Automatically unmute at full volume on the first interaction
-              const unlockSound = () => {
-                reelVideo.volume = 1.0;
-                reelVideo.muted = false;
-                if (reelVideo.paused) {
-                  reelVideo.play().catch(() => {});
-                }
-                syncReelSoundUI();
-                syncReelPlayUI();
-                window.removeEventListener('pointerdown', unlockSound);
-                window.removeEventListener('click', unlockSound);
-                window.removeEventListener('touchstart', unlockSound);
-                window.removeEventListener('keydown', unlockSound);
-              };
-              window.addEventListener('pointerdown', unlockSound, { once: true });
-              window.addEventListener('click', unlockSound, { once: true });
-              window.addEventListener('touchstart', unlockSound, { once: true });
-              window.addEventListener('keydown', unlockSound, { once: true });
-            });
+      if (soundLabel && soundDot) {
+        if (video.muted) {
+          soundLabel.textContent = 'Unmute';
+          soundDot.classList.remove('bg-[#D9A441]');
+          soundDot.classList.add('bg-crimson');
+        } else {
+          soundLabel.textContent = 'Mute';
+          soundDot.classList.remove('bg-crimson');
+          soundDot.classList.add('bg-[#D9A441]');
         }
-      };
+      }
+    }
 
-      tryAutoplayWithSound();
+    function pauseAndMuteVideo(card) {
+      const video = card.querySelector('video');
+      if (!video) return;
+      video.muted = true;
+      video.pause();
+      syncVideoCardUI(card);
+    }
 
-      if (reelPlayBtn) {
-        reelPlayBtn.addEventListener('click', (e) => {
+    function playVideoInView(card) {
+      const video = card.querySelector('video');
+      if (!video || video.dataset.userPaused === 'true') return;
+
+      // Pause & mute all other videos so only one plays with sound at a time
+      videoCards.forEach((otherCard) => {
+        if (otherCard !== card) pauseAndMuteVideo(otherCard);
+      });
+
+      activeVideo = video;
+      video.volume = 1.0;
+      video.defaultMuted = false;
+      video.muted = false;
+
+      const playPromise = video.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => {
+            userUnlockedAudio = true;
+            syncVideoCardUI(card);
+          })
+          .catch(() => {
+            // Browser blocked unmuted autoplay before gesture: play muted and unlock on first gesture
+            video.muted = true;
+            video.play().catch(() => {});
+            syncVideoCardUI(card);
+          });
+      }
+    }
+
+    // Unlock audio on the visitor's first interaction for whichever video is currently active
+    const unlockAudioOnFirstGesture = () => {
+      userUnlockedAudio = true;
+      if (activeVideo && activeVideo.dataset.userPaused !== 'true') {
+        activeVideo.volume = 1.0;
+        activeVideo.muted = false;
+        if (activeVideo.paused) {
+          activeVideo.play().catch(() => {});
+        }
+        const card = activeVideo.closest('[data-video-card]');
+        if (card) syncVideoCardUI(card);
+      }
+      window.removeEventListener('pointerdown', unlockAudioOnFirstGesture);
+      window.removeEventListener('click', unlockAudioOnFirstGesture);
+      window.removeEventListener('touchstart', unlockAudioOnFirstGesture);
+      window.removeEventListener('keydown', unlockAudioOnFirstGesture);
+    };
+    window.addEventListener('pointerdown', unlockAudioOnFirstGesture, { once: true });
+    window.addEventListener('click', unlockAudioOnFirstGesture, { once: true });
+    window.addEventListener('touchstart', unlockAudioOnFirstGesture, { once: true });
+    window.addEventListener('keydown', unlockAudioOnFirstGesture, { once: true });
+
+    // Wire individual play/pause & mute/unmute buttons
+    videoCards.forEach((card) => {
+      const video = card.querySelector('video');
+      const playBtn = card.querySelector('.video-play-btn');
+      const soundBtn = card.querySelector('.video-sound-btn');
+      if (!video) return;
+
+      video.addEventListener('play', () => syncVideoCardUI(card));
+      video.addEventListener('pause', () => syncVideoCardUI(card));
+
+      if (playBtn) {
+        playBtn.addEventListener('click', (e) => {
           e.stopPropagation();
-          if (reelVideo.paused) {
-            reelVideo.play().catch(() => {});
+          if (video.paused) {
+            video.dataset.userPaused = 'false';
+            playVideoInView(card);
           } else {
-            reelVideo.pause();
+            video.dataset.userPaused = 'true';
+            video.pause();
+            syncVideoCardUI(card);
           }
-          syncReelPlayUI();
         });
       }
 
-      if (reelSoundBtn) {
-        reelSoundBtn.addEventListener('click', (e) => {
+      if (soundBtn) {
+        soundBtn.addEventListener('click', (e) => {
           e.stopPropagation();
-          reelVideo.muted = !reelVideo.muted;
-          if (!reelVideo.muted && reelVideo.paused) {
-            reelVideo.play().catch(() => {});
+          video.muted = !video.muted;
+          if (!video.muted) {
+            userUnlockedAudio = true;
+            video.dataset.userPaused = 'false';
+            video.volume = 1.0;
+            videoCards.forEach((otherCard) => {
+              if (otherCard !== card) pauseAndMuteVideo(otherCard);
+            });
+            activeVideo = video;
+            if (video.paused) video.play().catch(() => {});
           }
-          syncReelSoundUI();
-          syncReelPlayUI();
+          syncVideoCardUI(card);
         });
       }
+
+      syncVideoCardUI(card);
+    });
+
+    // IntersectionObserver: autoplay with sound when in view, pause & mute when scrolled away
+    if ('IntersectionObserver' in window && videoCards.length > 0) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const card = entry.target;
+            if (entry.isIntersecting && entry.intersectionRatio >= 0.45) {
+              playVideoInView(card);
+            } else {
+              pauseAndMuteVideo(card);
+              const vid = card.querySelector('video');
+              if (vid && activeVideo === vid) activeVideo = null;
+            }
+          });
+        },
+        { threshold: [0, 0.45, 0.75] }
+      );
+      videoCards.forEach((card) => observer.observe(card));
     }
 
     // Work category filter + Show More toggle
@@ -1444,13 +1589,13 @@
       });
     });
 
-    // Boot footer year, default Christmas Mode, work cards state, and Cal.com inline embed on load
+    // Boot footer year, keep Christmas Mode OFF (hidden), init work cards, and load Cal.com embed
     window.addEventListener('load', () => {
       const yearEl = document.getElementById('year');
       if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-      // Start with Christmas Mode ON by default
-      setChristmasMode(true);
+      // Christmas theme kept in code but turned OFF by default
+      setChristmasMode(false);
 
       // Initialize Client Work to show first 3 cards
       renderWorkCards();
