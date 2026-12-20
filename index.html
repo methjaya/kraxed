@@ -475,63 +475,64 @@
 
     <!-- ==================== 01 / ABOUT ==================== -->
     <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 scroll-mt-20">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-        <div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <!-- Left: About Heading, Copy & Rules -->
+        <div class="lg:col-span-6">
           <p class="font-mono text-xs font-bold uppercase tracking-widest text-crimson mb-2">01 / About KRAXED</p>
           <h2 class="font-display text-4xl sm:text-6xl uppercase leading-[0.95] text-pitch">
             Built To Break<br />Boring Habits.
           </h2>
-        </div>
-        <p class="text-base sm:text-lg text-slateink max-w-md leading-relaxed font-medium">
-          No bloat. No safe filler. Direct creative that actually sells.
-        </p>
-      </div>
+          <p class="mt-4 text-base sm:text-lg text-slateink max-w-md leading-relaxed font-medium">
+            No bloat. No safe filler. Direct creative that actually sells.
+          </p>
 
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-        <div class="bg-paper text-pitch border-2 border-pitch rounded-2xl p-6 hard-shadow hard-shadow-hover">
-          <p class="font-mono text-[11px] font-bold uppercase text-crimson mb-2">01</p>
-          <h3 class="font-display text-2xl uppercase text-pitch">Cut Fluff</h3>
-          <p class="text-sm text-slateink mt-1.5">Short words. Strong hooks.</p>
+          <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-paper text-pitch border-2 border-pitch rounded-2xl p-5 hard-shadow hard-shadow-hover">
+              <p class="font-mono text-[11px] font-bold uppercase text-crimson mb-1.5">01</p>
+              <h3 class="font-display text-xl uppercase text-pitch">Cut Fluff</h3>
+              <p class="text-xs text-slateink mt-1">Short words. Strong hooks.</p>
+            </div>
+            <div class="bg-crimson text-paper border-2 border-pitch rounded-2xl p-5 hard-shadow hard-shadow-hover">
+              <p class="font-mono text-[11px] font-bold uppercase text-pitch mb-1.5">02</p>
+              <h3 class="font-display text-xl uppercase text-paper">Test Fast</h3>
+              <p class="text-xs text-paper/90 mt-1">Buyers vote, not meetings.</p>
+            </div>
+            <div class="bg-pitch text-paper border-2 border-pitch rounded-2xl p-5 hard-shadow-red hard-shadow-hover">
+              <p class="font-mono text-[11px] font-bold uppercase text-crimson mb-1.5">03</p>
+              <h3 class="font-display text-xl uppercase text-paper">Own Results</h3>
+              <p class="text-xs text-paper/80 mt-1">Revenue over vanity likes.</p>
+            </div>
+          </div>
         </div>
-        <div class="bg-crimson text-paper border-2 border-pitch rounded-2xl p-6 hard-shadow hard-shadow-hover">
-          <p class="font-mono text-[11px] font-bold uppercase text-pitch mb-2">02</p>
-          <h3 class="font-display text-2xl uppercase text-paper">Test Fast</h3>
-          <p class="text-sm text-paper/90 mt-1.5">Buyers vote, not meetings.</p>
-        </div>
-        <div class="bg-pitch text-paper border-2 border-pitch rounded-2xl p-6 hard-shadow-red hard-shadow-hover">
-          <p class="font-mono text-[11px] font-bold uppercase text-crimson mb-2">03</p>
-          <h3 class="font-display text-2xl uppercase text-paper">Own Results</h3>
-          <p class="text-sm text-paper/80 mt-1.5">Revenue over vanity likes.</p>
-        </div>
-      </div>
 
-      <!-- Video 3 (3.mp4): Break The Noise -->
-      <div class="mt-10 relative bg-pitch rounded-2xl border-2 border-pitch hard-shadow-red overflow-hidden" data-video-card>
-        <video
-          id="kraxed-video-3"
-          class="managed-video w-full aspect-video object-cover block"
-          loop
-          playsinline
-          preload="metadata"
-        >
-          <source src="3.mp4" type="video/mp4" />
-        </video>
-        <div class="absolute bottom-3 right-3 flex items-center gap-2 z-10">
-          <button
-            type="button"
-            class="video-play-btn inline-flex items-center gap-1.5 bg-pitch/90 hover:bg-crimson text-paper font-mono text-[11px] font-bold uppercase px-3 py-2 rounded-lg border-2 border-paper/80 backdrop-blur transition-colors"
-            aria-label="Pause or play video"
+        <!-- Right: Video 3 (3.mp4): Break The Noise -->
+        <div class="lg:col-span-6 relative bg-pitch rounded-2xl border-2 border-pitch hard-shadow-red overflow-hidden" data-video-card>
+          <video
+            id="kraxed-video-3"
+            class="managed-video w-full aspect-video object-cover block"
+            loop
+            playsinline
+            preload="metadata"
           >
-            <span class="video-play-label">Play</span>
-          </button>
-          <button
-            type="button"
-            class="video-sound-btn inline-flex items-center gap-2 bg-pitch/90 hover:bg-crimson text-paper font-mono text-[11px] font-bold uppercase px-3 py-2 rounded-lg border-2 border-paper/80 backdrop-blur transition-colors"
-            aria-label="Toggle video sound"
-          >
-            <span class="video-sound-dot w-2 h-2 rounded-full bg-crimson"></span>
-            <span class="video-sound-label">Unmute</span>
-          </button>
+            <source src="3.mp4" type="video/mp4" />
+          </video>
+          <div class="absolute bottom-3 right-3 flex items-center gap-2 z-10">
+            <button
+              type="button"
+              class="video-play-btn inline-flex items-center gap-1.5 bg-pitch/90 hover:bg-crimson text-paper font-mono text-[11px] font-bold uppercase px-3 py-2 rounded-lg border-2 border-paper/80 backdrop-blur transition-colors"
+              aria-label="Pause or play video"
+            >
+              <span class="video-play-label">Play</span>
+            </button>
+            <button
+              type="button"
+              class="video-sound-btn inline-flex items-center gap-2 bg-pitch/90 hover:bg-crimson text-paper font-mono text-[11px] font-bold uppercase px-3 py-2 rounded-lg border-2 border-paper/80 backdrop-blur transition-colors"
+              aria-label="Toggle video sound"
+            >
+              <span class="video-sound-dot w-2 h-2 rounded-full bg-crimson"></span>
+              <span class="video-sound-label">Unmute</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -576,73 +577,75 @@
     <!-- ==================== 02 / SERVICES ==================== -->
     <section id="services" class="bg-pitch text-paper border-y-2 border-pitch scroll-mt-20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-        <div class="mb-8">
-          <p class="font-mono text-xs font-bold uppercase tracking-widest text-crimson mb-2">02 / What We Do</p>
-          <h2 class="font-display text-4xl sm:text-6xl uppercase leading-[0.95] text-paper">
-            Four Things.<br />Done Properly.
-          </h2>
-        </div>
-
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          <!-- Left: Services Accordion -->
-          <div class="lg:col-span-6 divide-y divide-paper/20 border-y border-paper/20">
-            <div class="accordion-item open">
-              <button type="button" class="accordion-trigger w-full py-5 flex items-center justify-between gap-4 text-left focus:outline-none">
-                <div class="flex items-baseline gap-4">
-                  <span class="font-mono text-xs font-bold text-crimson">01</span>
-                  <span class="font-display text-2xl sm:text-3xl uppercase">Launch Strategy</span>
-                </div>
-                <span class="accordion-icon font-mono text-2xl font-bold text-crimson transition-transform duration-200">+</span>
-              </button>
-              <div class="accordion-content">
-                <p class="pb-5 pl-8 sm:pl-10 text-sm text-paper/75 max-w-xl">
-                  Clear positioning and sharp rollout plans. No 90-slide decks.
-                </p>
-              </div>
+          <!-- Left: Heading + Services Accordion -->
+          <div class="lg:col-span-6">
+            <div class="mb-8">
+              <p class="font-mono text-xs font-bold uppercase tracking-widest text-crimson mb-2">02 / What We Do</p>
+              <h2 class="font-display text-4xl sm:text-6xl uppercase leading-[0.95] text-paper">
+                Four Things.<br />Done Properly.
+              </h2>
             </div>
 
-            <div class="accordion-item">
-              <button type="button" class="accordion-trigger w-full py-5 flex items-center justify-between gap-4 text-left focus:outline-none">
-                <div class="flex items-baseline gap-4">
-                  <span class="font-mono text-xs font-bold text-crimson">02</span>
-                  <span class="font-display text-2xl sm:text-3xl uppercase">Paid Social &amp; Ads</span>
+            <div class="divide-y divide-paper/20 border-y border-paper/20">
+              <div class="accordion-item open">
+                <button type="button" class="accordion-trigger w-full py-5 flex items-center justify-between gap-4 text-left focus:outline-none">
+                  <div class="flex items-baseline gap-4">
+                    <span class="font-mono text-xs font-bold text-crimson">01</span>
+                    <span class="font-display text-2xl sm:text-3xl uppercase">Launch Strategy</span>
+                  </div>
+                  <span class="accordion-icon font-mono text-2xl font-bold text-crimson transition-transform duration-200">+</span>
+                </button>
+                <div class="accordion-content">
+                  <p class="pb-5 pl-8 sm:pl-10 text-sm text-paper/75 max-w-xl">
+                    Clear positioning and sharp rollout plans. No 90-slide decks.
+                  </p>
                 </div>
-                <span class="accordion-icon font-mono text-2xl font-bold text-crimson transition-transform duration-200">+</span>
-              </button>
-              <div class="accordion-content">
-                <p class="pb-5 pl-8 sm:pl-10 text-sm text-paper/75 max-w-xl">
-                  Weekly Meta, TikTok &amp; YouTube tests. Scale winners, kill losers.
-                </p>
               </div>
-            </div>
 
-            <div class="accordion-item">
-              <button type="button" class="accordion-trigger w-full py-5 flex items-center justify-between gap-4 text-left focus:outline-none">
-                <div class="flex items-baseline gap-4">
-                  <span class="font-mono text-xs font-bold text-crimson">03</span>
-                  <span class="font-display text-2xl sm:text-3xl uppercase">Brand &amp; Voice</span>
+              <div class="accordion-item">
+                <button type="button" class="accordion-trigger w-full py-5 flex items-center justify-between gap-4 text-left focus:outline-none">
+                  <div class="flex items-baseline gap-4">
+                    <span class="font-mono text-xs font-bold text-crimson">02</span>
+                    <span class="font-display text-2xl sm:text-3xl uppercase">Paid Social &amp; Ads</span>
+                  </div>
+                  <span class="accordion-icon font-mono text-2xl font-bold text-crimson transition-transform duration-200">+</span>
+                </button>
+                <div class="accordion-content">
+                  <p class="pb-5 pl-8 sm:pl-10 text-sm text-paper/75 max-w-xl">
+                    Weekly Meta, TikTok &amp; YouTube tests. Scale winners, kill losers.
+                  </p>
                 </div>
-                <span class="accordion-icon font-mono text-2xl font-bold text-crimson transition-transform duration-200">+</span>
-              </button>
-              <div class="accordion-content">
-                <p class="pb-5 pl-8 sm:pl-10 text-sm text-paper/75 max-w-xl">
-                  Identities and copy that sound human and stick in memory.
-                </p>
               </div>
-            </div>
 
-            <div class="accordion-item">
-              <button type="button" class="accordion-trigger w-full py-5 flex items-center justify-between gap-4 text-left focus:outline-none">
-                <div class="flex items-baseline gap-4">
-                  <span class="font-mono text-xs font-bold text-crimson">04</span>
-                  <span class="font-display text-2xl sm:text-3xl uppercase">Web &amp; Funnels</span>
+              <div class="accordion-item">
+                <button type="button" class="accordion-trigger w-full py-5 flex items-center justify-between gap-4 text-left focus:outline-none">
+                  <div class="flex items-baseline gap-4">
+                    <span class="font-mono text-xs font-bold text-crimson">03</span>
+                    <span class="font-display text-2xl sm:text-3xl uppercase">Brand &amp; Voice</span>
+                  </div>
+                  <span class="accordion-icon font-mono text-2xl font-bold text-crimson transition-transform duration-200">+</span>
+                </button>
+                <div class="accordion-content">
+                  <p class="pb-5 pl-8 sm:pl-10 text-sm text-paper/75 max-w-xl">
+                    Identities and copy that sound human and stick in memory.
+                  </p>
                 </div>
-                <span class="accordion-icon font-mono text-2xl font-bold text-crimson transition-transform duration-200">+</span>
-              </button>
-              <div class="accordion-content">
-                <p class="pb-5 pl-8 sm:pl-10 text-sm text-paper/75 max-w-xl">
-                  Fast, mobile-first pages built to get clicks, bookings, and sales.
-                </p>
+              </div>
+
+              <div class="accordion-item">
+                <button type="button" class="accordion-trigger w-full py-5 flex items-center justify-between gap-4 text-left focus:outline-none">
+                  <div class="flex items-baseline gap-4">
+                    <span class="font-mono text-xs font-bold text-crimson">04</span>
+                    <span class="font-display text-2xl sm:text-3xl uppercase">Web &amp; Funnels</span>
+                  </div>
+                  <span class="accordion-icon font-mono text-2xl font-bold text-crimson transition-transform duration-200">+</span>
+                </button>
+                <div class="accordion-content">
+                  <p class="pb-5 pl-8 sm:pl-10 text-sm text-paper/75 max-w-xl">
+                    Fast, mobile-first pages built to get clicks, bookings, and sales.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
