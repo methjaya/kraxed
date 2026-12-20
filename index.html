@@ -1417,6 +1417,91 @@
       document.querySelectorAll('.mobile-nav-link').forEach((link) => {
         link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
       });
+    }
+
+    // Christmas Mode Toggle + Snowfall Canvas
+    const snowCanvas = document.getElementById('snow-canvas');
+    const snowCtx = snowCanvas ? snowCanvas.getContext('2d') : null;
+    let snowFlakes = [];
+    let snowFrameId = null;
+
+    function resizeSnow() {
+      if (!snowCanvas) return;
+      snowCanvas.width = window.innerWidth;
+      snowCanvas.height = window.innerHeight;
+    }
+
+    function initSnowFlakes() {
+      if (!snowCanvas) return;
+      const count = window.innerWidth < 640 ? 40 : 75;
+      snowFlakes = Array.from({ length: count }, () => ({
+        x: Math.random() * snowCanvas.width,
+        y: Math.random() * snowCanvas.height,
+        r: Math.random() * 2.8 + 1.2,
+        speed: Math.random() * 1.1 + 0.45,
+        drift: Math.random() * 0.6 - 0.3,
+        alpha: Math.random() * 0.6 + 0.35
+      }));
+    }
+
+    function drawSnow() {
+      if (!snowCtx || !snowCanvas || !document.body.classList.contains('christmas-mode')) {
+        snowFrameId = null;
+        return;
+      }
+      snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      for (const f of snowFlakes) {
+        snowCtx.beginPath();
+        snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        snowCtx.fillStyle = `rgba(251, 248, 241, ${f.alpha})`;
+        snowCtx.fill();
+
+        f.y += f.speed;
+        f.x += f.drift;
+
+        if (f.y > snowCanvas.height + 6) {
+          f.y = -6;
+          f.x = Math.random() * snowCanvas.width;
+        }
+        if (f.x > snowCanvas.width + 6) f.x = -6;
+        if (f.x < -6) f.x = snowCanvas.width + 6;
+      }
+      snowFrameId = requestAnimationFrame(drawSnow);
+    }
+
+    function updateChristmasUI(isOn) {
+      document.querySelectorAll('.xmas-toggle-btn').forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(isOn));
+        if (isOn) {
+          btn.classList.remove('bg-paper', 'text-pitch');
+          btn.classList.add('bg-crimson', 'text-paper');
+        } else {
+          btn.classList.remove('bg-crimson', 'text-paper');
+          btn.classList.add('bg-paper', 'text-pitch');
+        }
+      });
+      document.querySelectorAll('.xmas-btn-label').forEach((el) => {
+        el.textContent = isOn ? 'Christmas: On' : 'Christmas: Off';
+      });
+      document.querySelectorAll('.xmas-btn-label-short').forEach((el) => {
+        el.textContent = isOn ? 'Xmas: On' : 'Xmas: Off';
+      });
+    }
+
+    function setChristmasMode(enabled) {
+      document.body.classList.toggle('christmas-mode', enabled);
+      updateChristmasUI(enabled);
+      if (enabled) {
+        resizeSnow();
+        if (snowFlakes.length === 0) initSnowFlakes();
+        if (!snowFrameId) drawSnow();
+      } else if (snowCtx && snowCanvas) {
+        if (snowFrameId) cancelAnimationFrame(snowFrameId);
+        snowFrameId = null;
+        snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      }
+    }
+
     // Showreel mute/unmute + pause/play controls & autoplay with sound (with browser fallback)
     const reelVideo = document.getElementById('kraxed-reel');
     const reelPlayBtn = document.getElementById('reel-play-btn');
@@ -1627,64 +1712,6 @@
           verdictTitle.textContent = 'Full Riot.';
           verdictCopy.textContent = 'Loud launches your competitors will screenshot.';
         }
-      });
-    }
-
-    // Showreel mute/unmute toggle + autoplay with sound (with browser fallback)
-    const reelVideo = document.getElementById('kraxed-reel');
-    const reelSoundBtn = document.getElementById('reel-sound-btn');
-    const reelSoundLabel = document.getElementById('reel-sound-label');
-    const reelSoundDot = document.getElementById('reel-sound-dot');
-
-    function syncReelSoundUI() {
-      if (!reelVideo || !reelSoundLabel || !reelSoundDot) return;
-      if (reelVideo.muted) {
-        reelSoundLabel.textContent = 'Unmute';
-        reelSoundDot.classList.remove('bg-[#D9A441]');
-        reelSoundDot.classList.add('bg-crimson');
-      } else {
-        reelSoundLabel.textContent = 'Mute';
-        reelSoundDot.classList.remove('bg-crimson');
-        reelSoundDot.classList.add('bg-[#D9A441]');
-      }
-    }
-
-    if (reelVideo && reelSoundBtn) {
-      // Attempt unmuted autoplay first; if blocked by browser policy, fall back to muted
-      reelVideo.muted = false;
-      const playPromise = reelVideo.play();
-      if (playPromise !== undefined) {
-        playPromise
-          .then(() => {
-            syncReelSoundUI();
-          })
-          .catch(() => {
-            reelVideo.muted = true;
-            syncReelSoundUI();
-            reelVideo.play().catch(() => {});
-
-            // Automatically unmute on the visitor's first interaction anywhere on the page
-            const unlockSound = () => {
-              reelVideo.muted = false;
-              reelVideo.play().catch(() => {});
-              syncReelSoundUI();
-              window.removeEventListener('click', unlockSound);
-              window.removeEventListener('touchstart', unlockSound);
-              window.removeEventListener('keydown', unlockSound);
-            };
-            window.addEventListener('click', unlockSound, { once: true });
-            window.addEventListener('touchstart', unlockSound, { once: true });
-            window.addEventListener('keydown', unlockSound, { once: true });
-          });
-      }
-
-      reelSoundBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        reelVideo.muted = !reelVideo.muted;
-        if (!reelVideo.muted) {
-          reelVideo.play().catch(() => {});
-        }
-        syncReelSoundUI();
       });
     }
 
