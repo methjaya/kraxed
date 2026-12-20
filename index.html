@@ -265,7 +265,7 @@
       transition: width 0.08s linear;
     }
 
-    /* Cleanly removes light off-white box behind logo.png */
+    /* Cleanly removes light off-white box behind logo.jpeg */
     .logo-no-bg {
       mix-blend-mode: multiply;
       filter: brightness(1.06) contrast(1.12);
@@ -355,39 +355,12 @@
 
   <main class="flex-1">
 
-    <!-- ==================== AUTOPLAY SHOWREEL (FIRST THING CLIENTS SEE) ==================== -->
-    <section id="reel" class="w-full bg-pitch border-b-2 border-pitch">
-      <div class="relative w-full max-w-7xl mx-auto">
-        <video
-          id="kraxed-reel"
-          class="w-full max-h-[82vh] aspect-video object-cover block"
-          autoplay
-          loop
-          playsinline
-          preload="auto"
-        >
-          <source src="video.mp4" type="video/mp4" />
-        </video>
-
-        <!-- Sound Toggle Overlay -->
-        <button
-          id="reel-sound-btn"
-          type="button"
-          class="absolute bottom-3 right-3 sm:bottom-5 sm:right-5 inline-flex items-center gap-2 bg-pitch/90 hover:bg-crimson text-paper font-mono text-[11px] font-bold uppercase px-3.5 py-2 rounded-lg border-2 border-paper/80 backdrop-blur transition-colors"
-          aria-label="Toggle reel sound"
-        >
-          <span id="reel-sound-dot" class="w-2 h-2 rounded-full bg-[#D9A441]"></span>
-          <span id="reel-sound-label">Mute</span>
-        </button>
-      </div>
-    </section>
-
     <!-- ==================== HERO ==================== -->
     <section id="home" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-16 sm:pb-20">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
 
         <!-- Hero Headline -->
-        <div class="lg:col-span-7">
+        <div class="lg:col-span-6">
           <p class="font-mono text-xs font-bold uppercase tracking-widest text-crimson mb-3">
             Sharp Marketing Agency
           </p>
@@ -415,49 +388,55 @@
           </div>
         </div>
 
-        <!-- Hero Right Column: Large Logo (no BG) + Proof Card -->
-        <div class="lg:col-span-5 flex flex-col justify-between gap-10">
-          <!-- Big Logo Placement (background removed via .logo-no-bg) -->
-          <div class="flex items-center justify-center lg:justify-end w-full">
-            <img
-              src="logo.png"
-              alt="KRAXED"
-              class="w-full max-w-[320px] sm:max-w-[400px] lg:max-w-[460px] h-auto object-contain logo-no-bg select-none"
-              onerror="this.onerror=null;this.src='https://placehold.co/420x130/0E0E11/F7F6F2?text=KRAXED';"
-            />
+        <!-- Hero Right Column: Autoplay Showreel Video -->
+        <div class="lg:col-span-6 relative pt-6 lg:pt-0">
+          <!-- Character 1: Peeking Santa Spark Mascot (Christmas Mode only) -->
+          <div class="xmas-character anim-float absolute -top-12 right-5 z-10 w-24 h-24" aria-hidden="true">
+            <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M28 54 C30 22, 62 12, 92 26 C84 36, 78 44, 78 54 Z" fill="#D11F2D" stroke="#0F2D1E" stroke-width="4" stroke-linejoin="round" />
+              <circle cx="95" cy="28" r="9" fill="#FBF8F1" stroke="#0F2D1E" stroke-width="4" />
+              <rect x="22" y="48" width="60" height="14" rx="7" fill="#FBF8F1" stroke="#0F2D1E" stroke-width="4" />
+              <path d="M28 62 H76 V96 H28 Z" fill="#FBF8F1" stroke="#0F2D1E" stroke-width="4" stroke-linejoin="round" />
+              <circle cx="43" cy="74" r="4" fill="#0F2D1E" />
+              <circle cx="61" cy="74" r="4" fill="#0F2D1E" />
+              <circle cx="52" cy="82" r="4.5" fill="#D11F2D" stroke="#0F2D1E" stroke-width="2.5" />
+              <path d="M26 88 Q38 102 52 94 Q66 102 78 88 L78 104 Q52 114 26 104 Z" fill="#FBF8F1" stroke="#0F2D1E" stroke-width="4" stroke-linejoin="round" />
+              <circle cx="32" cy="108" r="8" fill="#D11F2D" stroke="#0F2D1E" stroke-width="3.5" />
+              <circle cx="72" cy="108" r="8" fill="#D11F2D" stroke="#0F2D1E" stroke-width="3.5" />
+            </svg>
           </div>
 
-          <!-- Proof Card + Christmas Peeking Santa Mascot -->
-          <div class="relative pt-6">
-            <!-- Character 1: Peeking Santa Spark Mascot (Christmas Mode only) -->
-            <div class="xmas-character anim-float absolute -top-12 right-5 z-10 w-24 h-24" aria-hidden="true">
-              <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M28 54 C30 22, 62 12, 92 26 C84 36, 78 44, 78 54 Z" fill="#D11F2D" stroke="#0F2D1E" stroke-width="4" stroke-linejoin="round" />
-                <circle cx="95" cy="28" r="9" fill="#FBF8F1" stroke="#0F2D1E" stroke-width="4" />
-                <rect x="22" y="48" width="60" height="14" rx="7" fill="#FBF8F1" stroke="#0F2D1E" stroke-width="4" />
-                <path d="M28 62 H76 V96 H28 Z" fill="#FBF8F1" stroke="#0F2D1E" stroke-width="4" stroke-linejoin="round" />
-                <circle cx="43" cy="74" r="4" fill="#0F2D1E" />
-                <circle cx="61" cy="74" r="4" fill="#0F2D1E" />
-                <circle cx="52" cy="82" r="4.5" fill="#D11F2D" stroke="#0F2D1E" stroke-width="2.5" />
-                <path d="M26 88 Q38 102 52 94 Q66 102 78 88 L78 104 Q52 114 26 104 Z" fill="#FBF8F1" stroke="#0F2D1E" stroke-width="4" stroke-linejoin="round" />
-                <circle cx="32" cy="108" r="8" fill="#D11F2D" stroke="#0F2D1E" stroke-width="3.5" />
-                <circle cx="72" cy="108" r="8" fill="#D11F2D" stroke="#0F2D1E" stroke-width="3.5" />
-              </svg>
-            </div>
+          <div class="relative bg-pitch rounded-2xl border-2 border-pitch hard-shadow-red overflow-hidden">
+            <video
+              id="kraxed-reel"
+              class="w-full aspect-video object-cover block"
+              autoplay
+              loop
+              playsinline
+              preload="auto"
+            >
+              <source src="video.mp4" type="video/mp4" />
+            </video>
 
-            <div class="bg-pitch text-paper p-6 rounded-2xl border-2 border-pitch hard-shadow-red relative z-0 grid grid-cols-3 gap-3 text-center">
-              <div class="border-r border-paper/15 pr-2">
-                <div class="font-display text-3xl sm:text-4xl text-paper">4.8x</div>
-                <div class="font-mono text-[10px] uppercase text-paper/70 mt-1">Avg ROAS</div>
-              </div>
-              <div class="border-r border-paper/15 pr-2">
-                <div class="font-display text-3xl sm:text-4xl text-paper">38+</div>
-                <div class="font-mono text-[10px] uppercase text-paper/70 mt-1">Launches</div>
-              </div>
-              <div>
-                <div class="font-display text-3xl sm:text-4xl text-crimson">15m</div>
-                <div class="font-mono text-[10px] uppercase text-paper/70 mt-1">Intro Call</div>
-              </div>
+            <!-- Video Controls: Pause/Play + Mute/Unmute -->
+            <div class="absolute bottom-3 right-3 flex items-center gap-2">
+              <button
+                id="reel-play-btn"
+                type="button"
+                class="inline-flex items-center gap-1.5 bg-pitch/90 hover:bg-crimson text-paper font-mono text-[11px] font-bold uppercase px-3 py-2 rounded-lg border-2 border-paper/80 backdrop-blur transition-colors"
+                aria-label="Pause or play reel"
+              >
+                <span id="reel-play-label">Pause</span>
+              </button>
+              <button
+                id="reel-sound-btn"
+                type="button"
+                class="inline-flex items-center gap-2 bg-pitch/90 hover:bg-crimson text-paper font-mono text-[11px] font-bold uppercase px-3 py-2 rounded-lg border-2 border-paper/80 backdrop-blur transition-colors"
+                aria-label="Toggle reel sound"
+              >
+                <span id="reel-sound-dot" class="w-2 h-2 rounded-full bg-[#D9A441]"></span>
+                <span id="reel-sound-label">Mute</span>
+              </button>
             </div>
           </div>
         </div>
@@ -1438,88 +1417,88 @@
       document.querySelectorAll('.mobile-nav-link').forEach((link) => {
         link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
       });
+    // Showreel mute/unmute + pause/play controls & autoplay with sound (with browser fallback)
+    const reelVideo = document.getElementById('kraxed-reel');
+    const reelPlayBtn = document.getElementById('reel-play-btn');
+    const reelPlayLabel = document.getElementById('reel-play-label');
+    const reelSoundBtn = document.getElementById('reel-sound-btn');
+    const reelSoundLabel = document.getElementById('reel-sound-label');
+    const reelSoundDot = document.getElementById('reel-sound-dot');
+
+    function syncReelPlayUI() {
+      if (!reelVideo || !reelPlayLabel) return;
+      reelPlayLabel.textContent = reelVideo.paused ? 'Play' : 'Pause';
     }
 
-    // Christmas Mode Toggle + Snowfall Canvas
-    const snowCanvas = document.getElementById('snow-canvas');
-    const snowCtx = snowCanvas ? snowCanvas.getContext('2d') : null;
-    let snowFlakes = [];
-    let snowFrameId = null;
-
-    function resizeSnow() {
-      if (!snowCanvas) return;
-      snowCanvas.width = window.innerWidth;
-      snowCanvas.height = window.innerHeight;
-    }
-
-    function initSnowFlakes() {
-      if (!snowCanvas) return;
-      const count = window.innerWidth < 640 ? 40 : 75;
-      snowFlakes = Array.from({ length: count }, () => ({
-        x: Math.random() * snowCanvas.width,
-        y: Math.random() * snowCanvas.height,
-        r: Math.random() * 2.8 + 1.2,
-        speed: Math.random() * 1.1 + 0.45,
-        drift: Math.random() * 0.6 - 0.3,
-        alpha: Math.random() * 0.6 + 0.35
-      }));
-    }
-
-    function drawSnow() {
-      if (!snowCtx || !snowCanvas || !document.body.classList.contains('christmas-mode')) {
-        snowFrameId = null;
-        return;
+    function syncReelSoundUI() {
+      if (!reelVideo || !reelSoundLabel || !reelSoundDot) return;
+      if (reelVideo.muted) {
+        reelSoundLabel.textContent = 'Unmute';
+        reelSoundDot.classList.remove('bg-[#D9A441]');
+        reelSoundDot.classList.add('bg-crimson');
+      } else {
+        reelSoundLabel.textContent = 'Mute';
+        reelSoundDot.classList.remove('bg-crimson');
+        reelSoundDot.classList.add('bg-[#D9A441]');
       }
-      snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
-      for (const f of snowFlakes) {
-        snowCtx.beginPath();
-        snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        snowCtx.fillStyle = `rgba(251, 248, 241, ${f.alpha})`;
-        snowCtx.fill();
+    }
 
-        f.y += f.speed;
-        f.x += f.drift;
+    if (reelVideo) {
+      reelVideo.addEventListener('play', syncReelPlayUI);
+      reelVideo.addEventListener('pause', syncReelPlayUI);
 
-        if (f.y > snowCanvas.height + 6) {
-          f.y = -6;
-          f.x = Math.random() * snowCanvas.width;
-        }
-        if (f.x > snowCanvas.width + 6) f.x = -6;
-        if (f.x < -6) f.x = snowCanvas.width + 6;
+      // Attempt unmuted autoplay first; if blocked by browser policy, fall back to muted
+      reelVideo.muted = false;
+      const playPromise = reelVideo.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => {
+            syncReelPlayUI();
+            syncReelSoundUI();
+          })
+          .catch(() => {
+            reelVideo.muted = true;
+            syncReelSoundUI();
+            reelVideo.play().then(syncReelPlayUI).catch(syncReelPlayUI);
+
+            // Automatically unmute on the visitor's first interaction anywhere on the page
+            const unlockSound = () => {
+              if (!reelVideo.paused) {
+                reelVideo.muted = false;
+                syncReelSoundUI();
+              }
+              window.removeEventListener('click', unlockSound);
+              window.removeEventListener('touchstart', unlockSound);
+              window.removeEventListener('keydown', unlockSound);
+            };
+            window.addEventListener('click', unlockSound, { once: true });
+            window.addEventListener('touchstart', unlockSound, { once: true });
+            window.addEventListener('keydown', unlockSound, { once: true });
+          });
       }
-      snowFrameId = requestAnimationFrame(drawSnow);
-    }
 
-    function updateChristmasUI(isOn) {
-      document.querySelectorAll('.xmas-toggle-btn').forEach((btn) => {
-        btn.setAttribute('aria-pressed', String(isOn));
-        if (isOn) {
-          btn.classList.remove('bg-paper', 'text-pitch');
-          btn.classList.add('bg-crimson', 'text-paper');
-        } else {
-          btn.classList.remove('bg-crimson', 'text-paper');
-          btn.classList.add('bg-paper', 'text-pitch');
-        }
-      });
-      document.querySelectorAll('.xmas-btn-label').forEach((el) => {
-        el.textContent = isOn ? 'Christmas: On' : 'Christmas: Off';
-      });
-      document.querySelectorAll('.xmas-btn-label-short').forEach((el) => {
-        el.textContent = isOn ? 'Xmas: On' : 'Xmas: Off';
-      });
-    }
+      if (reelPlayBtn) {
+        reelPlayBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (reelVideo.paused) {
+            reelVideo.play().catch(() => {});
+          } else {
+            reelVideo.pause();
+          }
+          syncReelPlayUI();
+        });
+      }
 
-    function setChristmasMode(enabled) {
-      document.body.classList.toggle('christmas-mode', enabled);
-      updateChristmasUI(enabled);
-      if (enabled) {
-        resizeSnow();
-        if (snowFlakes.length === 0) initSnowFlakes();
-        if (!snowFrameId) drawSnow();
-      } else if (snowCtx && snowCanvas) {
-        if (snowFrameId) cancelAnimationFrame(snowFrameId);
-        snowFrameId = null;
-        snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      if (reelSoundBtn) {
+        reelSoundBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          reelVideo.muted = !reelVideo.muted;
+          if (!reelVideo.muted && reelVideo.paused) {
+            reelVideo.play().catch(() => {});
+          }
+          syncReelSoundUI();
+          syncReelPlayUI();
+        });
       }
     }
 
