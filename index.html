@@ -20,10 +20,10 @@
       theme: {
         extend: {
           colors: {
-            pitch: '#0E0E11',
-            crimson: '#FF2A3C',
-            paper: '#F7F6F2',
-            slateink: '#2B2B31'
+            pitch: 'var(--pitch)',
+            crimson: 'var(--crimson)',
+            paper: 'var(--paper)',
+            slateink: 'var(--slateink)'
           },
           fontFamily: {
             display: ['Anton', 'sans-serif'],
@@ -36,11 +36,93 @@
   </script>
 
   <style>
+    /* Default KRAXED Brand Palette */
+    :root {
+      --pitch: #0E0E11;
+      --crimson: #FF2A3C;
+      --paper: #F7F6F2;
+      --slateink: #2B2B31;
+      --xmas-gold: #D9A441;
+    }
+
+    /* Christmas Mode Palette */
+    body.christmas-mode {
+      --pitch: #0F2D1E;
+      --crimson: #D11F2D;
+      --paper: #FBF8F1;
+      --slateink: #233B2E;
+    }
+
     /* Base editorial styling */
     body {
-      background-color: #F7F6F2;
-      color: #0E0E11;
+      background-color: var(--paper);
+      color: var(--pitch);
       overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Subtle festive top strip shown only in Christmas Mode */
+    .xmas-banner {
+      display: none;
+      background: repeating-linear-gradient(
+        -45deg,
+        #0F2D1E,
+        #0F2D1E 18px,
+        #163F2A 18px,
+        #163F2A 36px
+      );
+      border-bottom: 2px solid #D9A441;
+    }
+
+    body.christmas-mode .xmas-banner {
+      display: block;
+    }
+
+    /* Christmas-only SVG characters visibility */
+    .xmas-character {
+      display: none;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    body.christmas-mode .xmas-character {
+      display: block;
+    }
+
+    /* Gentle float animation for Christmas characters */
+    @keyframes xmasFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
+    }
+
+    @keyframes xmasWiggle {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(4deg); }
+    }
+
+    .anim-float {
+      animation: xmasFloat 3.4s ease-in-out infinite;
+    }
+
+    .anim-wiggle {
+      animation: xmasWiggle 2.8s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+
+    /* Full-screen snowfall canvas (non-blocking) */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    body.christmas-mode #snow-canvas {
+      opacity: 1;
     }
 
     /* Stacking context for hero red slash underline */
@@ -57,18 +139,22 @@
       right: -4px;
       bottom: 6px;
       height: 14px;
-      background-color: #FF2A3C;
+      background-color: var(--crimson);
       z-index: -1;
       transform: skewX(-12deg) rotate(-1deg);
     }
 
     /* Brutalist hard offset shadows */
     .hard-shadow {
-      box-shadow: 6px 6px 0px #0E0E11;
+      box-shadow: 6px 6px 0px var(--pitch);
     }
 
     .hard-shadow-red {
-      box-shadow: 6px 6px 0px #FF2A3C;
+      box-shadow: 6px 6px 0px var(--crimson);
+    }
+
+    body.christmas-mode .hard-shadow-red {
+      box-shadow: 6px 6px 0px #D9A441;
     }
 
     .hard-shadow-hover {
@@ -77,7 +163,7 @@
 
     .hard-shadow-hover:hover {
       transform: translate(-3px, -3px);
-      box-shadow: 9px 9px 0px #0E0E11;
+      box-shadow: 9px 9px 0px var(--pitch);
     }
 
     /* Infinite marquee track */
@@ -102,7 +188,7 @@
       appearance: none;
       width: 100%;
       height: 12px;
-      background: #0E0E11;
+      background: var(--pitch);
       border-radius: 9999px;
       outline: none;
     }
@@ -113,9 +199,9 @@
       width: 28px;
       height: 28px;
       border-radius: 9999px;
-      background: #FF2A3C;
-      border: 3px solid #F7F6F2;
-      box-shadow: 0 0 0 2px #0E0E11;
+      background: var(--crimson);
+      border: 3px solid var(--paper);
+      box-shadow: 0 0 0 2px var(--pitch);
       cursor: pointer;
     }
 
@@ -123,9 +209,9 @@
       width: 28px;
       height: 28px;
       border-radius: 9999px;
-      background: #FF2A3C;
-      border: 3px solid #F7F6F2;
-      box-shadow: 0 0 0 2px #0E0E11;
+      background: var(--crimson);
+      border: 3px solid var(--paper);
+      box-shadow: 0 0 0 2px var(--pitch);
       cursor: pointer;
     }
 
@@ -152,7 +238,15 @@
     }
   </style>
 </head>
-<body class="font-sans antialiased selection:bg-crimson selection:text-paper min-h-screen flex flex-col">
+<body class="christmas-mode font-sans antialiased selection:bg-crimson selection:text-paper min-h-screen flex flex-col">
+
+  <!-- Falling Snow Overlay (Active when Christmas Mode is ON) -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Holiday Banner (Visible when Christmas Mode is ON) -->
+  <div class="xmas-banner text-paper py-2 px-4 text-center font-mono text-[11px] sm:text-xs font-bold uppercase tracking-widest">
+    Season Mode Active: Holiday Launch Slots Are Open &nbsp;*&nbsp; Book Your 15 Min Intro Call Before The New Year
+  </div>
 
   <!-- TOP NAVIGATION BAR -->
   <header class="sticky top-0 z-40 w-full bg-paper/95 backdrop-blur border-b-2 border-pitch">
@@ -169,29 +263,51 @@
       </a>
 
       <!-- Desktop Anchor Navigation -->
-      <nav class="hidden sm:flex items-center gap-6 lg:gap-8 font-mono text-xs font-bold uppercase tracking-wide" aria-label="Primary">
+      <nav class="hidden md:flex items-center gap-5 lg:gap-7 font-mono text-xs font-bold uppercase tracking-wide" aria-label="Primary">
         <a href="#work" class="hover:text-crimson transition-colors">Work</a>
         <a href="#services" class="hover:text-crimson transition-colors">Services</a>
         <a href="#packages" class="hover:text-crimson transition-colors">Packages</a>
         <a href="#about" class="hover:text-crimson transition-colors">About</a>
+
+        <!-- Christmas Theme Toggle Button -->
+        <button
+          id="xmas-toggle-desktop"
+          type="button"
+          class="xmas-toggle-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border-2 border-pitch bg-crimson text-paper hover:opacity-90 transition-all"
+          aria-pressed="true"
+        >
+          <span class="w-2 h-2 rounded-full bg-[#D9A441]"></span>
+          <span class="xmas-btn-label">Christmas: On</span>
+        </button>
+
         <a href="#book" class="bg-pitch text-paper hover:bg-crimson transition-colors px-4 py-2.5 rounded-lg border-2 border-pitch">
           Book 15 Min
         </a>
       </nav>
 
-      <!-- Mobile Menu Button -->
-      <button
-        id="mobile-menu-btn"
-        type="button"
-        class="sm:hidden p-2.5 rounded-lg border-2 border-pitch bg-paper text-pitch font-mono text-xs font-bold uppercase"
-        aria-label="Toggle Menu"
-      >
-        Menu
-      </button>
+      <!-- Mobile Controls -->
+      <div class="flex items-center gap-2 md:hidden">
+        <button
+          id="xmas-toggle-mobile"
+          type="button"
+          class="xmas-toggle-btn p-2.5 rounded-lg border-2 border-pitch bg-crimson text-paper font-mono text-[11px] font-bold uppercase"
+          aria-pressed="true"
+        >
+          <span class="xmas-btn-label-short">Xmas: On</span>
+        </button>
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="p-2.5 rounded-lg border-2 border-pitch bg-paper text-pitch font-mono text-xs font-bold uppercase"
+          aria-label="Toggle Menu"
+        >
+          Menu
+        </button>
+      </div>
     </div>
 
     <!-- Mobile Dropdown -->
-    <div id="mobile-menu" class="hidden sm:hidden border-t-2 border-pitch bg-paper px-4 py-4 space-y-3 font-mono text-xs font-bold uppercase">
+    <div id="mobile-menu" class="hidden md:hidden border-t-2 border-pitch bg-paper px-4 py-4 space-y-3 font-mono text-xs font-bold uppercase">
       <a href="#work" class="mobile-nav-link block py-2 border-b border-pitch/15">Work</a>
       <a href="#services" class="mobile-nav-link block py-2 border-b border-pitch/15">Services</a>
       <a href="#packages" class="mobile-nav-link block py-2 border-b border-pitch/15">Packages</a>
@@ -235,9 +351,31 @@
           </div>
         </div>
 
-        <!-- Hero Proof Card -->
-        <div class="lg:col-span-4">
-          <div class="bg-pitch text-paper p-6 sm:p-8 rounded-2xl border-2 border-pitch hard-shadow-red">
+        <!-- Hero Proof Card + Christmas Peeking Santa Mascot -->
+        <div class="lg:col-span-4 relative pt-10 lg:pt-0">
+          <!-- Character 1: Peeking Santa Spark Mascot (Christmas Mode only) -->
+          <div class="xmas-character anim-float absolute -top-12 right-5 z-10 w-24 h-24" aria-hidden="true">
+            <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Santa Hat -->
+              <path d="M28 54 C30 22, 62 12, 92 26 C84 36, 78 44, 78 54 Z" fill="#D11F2D" stroke="#0F2D1E" stroke-width="4" stroke-linejoin="round" />
+              <circle cx="95" cy="28" r="9" fill="#FBF8F1" stroke="#0F2D1E" stroke-width="4" />
+              <rect x="22" y="48" width="60" height="14" rx="7" fill="#FBF8F1" stroke="#0F2D1E" stroke-width="4" />
+              <!-- Face -->
+              <path d="M28 62 H76 V96 H28 Z" fill="#FBF8F1" stroke="#0F2D1E" stroke-width="4" stroke-linejoin="round" />
+              <!-- Cheeky Eyes -->
+              <circle cx="43" cy="74" r="4" fill="#0F2D1E" />
+              <circle cx="61" cy="74" r="4" fill="#0F2D1E" />
+              <!-- Cute Red Nose -->
+              <circle cx="52" cy="82" r="4.5" fill="#D11F2D" stroke="#0F2D1E" stroke-width="2.5" />
+              <!-- Beard Trim -->
+              <path d="M26 88 Q38 102 52 94 Q66 102 78 88 L78 104 Q52 114 26 104 Z" fill="#FBF8F1" stroke="#0F2D1E" stroke-width="4" stroke-linejoin="round" />
+              <!-- Paws gripping card edge -->
+              <circle cx="32" cy="108" r="8" fill="#D11F2D" stroke="#0F2D1E" stroke-width="3.5" />
+              <circle cx="72" cy="108" r="8" fill="#D11F2D" stroke="#0F2D1E" stroke-width="3.5" />
+            </svg>
+          </div>
+
+          <div class="bg-pitch text-paper p-6 sm:p-8 rounded-2xl border-2 border-pitch hard-shadow-red relative z-0">
             <div class="font-mono text-xs uppercase tracking-widest text-crimson font-bold mb-5">
               Quick Numbers
             </div>
@@ -294,11 +432,37 @@
     <!-- ==================== 01 / CLIENT WORK ==================== -->
     <section id="work" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 scroll-mt-20">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-        <div>
+        <div class="relative inline-block">
           <p class="font-mono text-xs font-bold uppercase tracking-widest text-crimson mb-2">01 / Client Work</p>
-          <h2 class="font-display text-4xl sm:text-6xl uppercase leading-[0.95] text-pitch">
-            Work That Paid<br />For Itself.
-          </h2>
+          <div class="flex items-end gap-4">
+            <h2 class="font-display text-4xl sm:text-6xl uppercase leading-[0.95] text-pitch">
+              Work That Paid<br />For Itself.
+            </h2>
+
+            <!-- Character 2: Reindeer Side-Eye Sticker (Christmas Mode only) -->
+            <div class="xmas-character anim-wiggle hidden sm:block w-16 h-16 -mb-1 shrink-0" aria-hidden="true">
+              <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Antlers -->
+                <path d="M30 34 L20 12 M24 22 L12 20 M24 22 L32 14" stroke="#0F2D1E" stroke-width="5" stroke-linecap="round" />
+                <path d="M70 34 L80 12 M76 22 L88 20 M76 22 L68 14" stroke="#0F2D1E" stroke-width="5" stroke-linecap="round" />
+                <!-- Ears -->
+                <ellipse cx="22" cy="44" rx="10" ry="6" transform="rotate(-25 22 44)" fill="#8E5B3A" stroke="#0F2D1E" stroke-width="3.5" />
+                <ellipse cx="78" cy="44" rx="10" ry="6" transform="rotate(25 78 44)" fill="#8E5B3A" stroke="#0F2D1E" stroke-width="3.5" />
+                <!-- Head -->
+                <circle cx="50" cy="58" r="28" fill="#A66D46" stroke="#0F2D1E" stroke-width="4" />
+                <!-- Wide Side-Eye -->
+                <circle cx="39" cy="52" r="7" fill="#FBF8F1" stroke="#0F2D1E" stroke-width="3" />
+                <circle cx="61" cy="52" r="7" fill="#FBF8F1" stroke="#0F2D1E" stroke-width="3" />
+                <circle cx="42" cy="52" r="3" fill="#0F2D1E" />
+                <circle cx="64" cy="52" r="3" fill="#0F2D1E" />
+                <!-- Glowing Red Rudolph Nose -->
+                <circle cx="50" cy="67" r="8" fill="#D11F2D" stroke="#0F2D1E" stroke-width="3.5" />
+                <circle cx="47.5" cy="64.5" r="2" fill="#FBF8F1" />
+                <!-- Smirk -->
+                <path d="M40 78 Q50 83 60 76" stroke="#0F2D1E" stroke-width="3" stroke-linecap="round" />
+              </svg>
+            </div>
+          </div>
         </div>
 
         <!-- Category Filters -->
@@ -617,6 +781,28 @@
 
         <!-- Package 2: Full Voltage (Most Popular) -->
         <article class="bg-pitch text-paper border-2 border-pitch rounded-2xl p-6 sm:p-8 flex flex-col justify-between hard-shadow-red relative lg:-translate-y-2">
+          <!-- Character 3: Gift-Box Spark Buddy perched on top corner (Christmas Mode only) -->
+          <div class="xmas-character anim-float absolute -top-9 -right-3 w-16 h-16 z-10" aria-hidden="true">
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Bow -->
+              <path d="M50 30 C34 10, 18 22, 34 32 Z" fill="#D9A441" stroke="#0F2D1E" stroke-width="3.5" stroke-linejoin="round" />
+              <path d="M50 30 C66 10, 82 22, 66 32 Z" fill="#D9A441" stroke="#0F2D1E" stroke-width="3.5" stroke-linejoin="round" />
+              <!-- Gift Body -->
+              <rect x="20" y="34" width="60" height="52" rx="10" fill="#D11F2D" stroke="#0F2D1E" stroke-width="4" />
+              <!-- Gold Ribbon -->
+              <rect x="44" y="34" width="12" height="52" fill="#D9A441" stroke="#0F2D1E" stroke-width="3" />
+              <!-- Lid -->
+              <rect x="14" y="28" width="72" height="14" rx="5" fill="#D11F2D" stroke="#0F2D1E" stroke-width="4" />
+              <!-- Happy Eyes -->
+              <circle cx="33" cy="60" r="4" fill="#FBF8F1" />
+              <circle cx="67" cy="60" r="4" fill="#FBF8F1" />
+              <circle cx="34" cy="60" r="2" fill="#0F2D1E" />
+              <circle cx="68" cy="60" r="2" fill="#0F2D1E" />
+              <!-- Smile -->
+              <path d="M40 72 Q50 80 60 72" stroke="#FBF8F1" stroke-width="3.5" stroke-linecap="round" />
+            </svg>
+          </div>
+
           <div>
             <div class="flex items-center justify-between gap-2 mb-5">
               <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded bg-crimson text-paper">Most Picked</span>
@@ -756,7 +942,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
         <!-- Left Copy -->
-        <div class="lg:col-span-4">
+        <div class="lg:col-span-4 relative">
           <p class="font-mono text-xs font-bold uppercase tracking-widest text-crimson mb-2">05 / Book A Call</p>
           <h2 class="font-display text-4xl sm:text-6xl uppercase leading-[0.95] text-pitch">
             Got A Brand<br />Worth Breaking?
@@ -784,6 +970,29 @@
           >
             Open Direct Booking Link -&gt;
           </a>
+
+          <!-- Character 4: Frosty Snowman Buddy pointing to Cal.com (Christmas Mode only) -->
+          <div class="xmas-character anim-float hidden lg:block mt-8 w-28 h-28" aria-hidden="true">
+            <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Body -->
+              <circle cx="52" cy="86" r="24" fill="#FBF8F1" stroke="#0F2D1E" stroke-width="4" />
+              <!-- Head -->
+              <circle cx="52" cy="48" r="18" fill="#FBF8F1" stroke="#0F2D1E" stroke-width="4" />
+              <!-- Scarf -->
+              <path d="M35 62 H69 V71 H35 Z" fill="#D11F2D" stroke="#0F2D1E" stroke-width="3.5" stroke-linejoin="round" />
+              <path d="M58 68 L66 86 L55 86 L50 68 Z" fill="#D11F2D" stroke="#0F2D1E" stroke-width="3" stroke-linejoin="round" />
+              <!-- Top Hat -->
+              <rect x="34" y="26" width="36" height="6" rx="3" fill="#0F2D1E" />
+              <rect x="40" y="10" width="24" height="18" rx="3" fill="#0F2D1E" />
+              <rect x="40" y="21" width="24" height="5" fill="#D9A441" />
+              <!-- Eyes & Carrot Nose -->
+              <circle cx="46" cy="44" r="3" fill="#0F2D1E" />
+              <circle cx="58" cy="44" r="3" fill="#0F2D1E" />
+              <polygon points="52,48 70,51 52,54" fill="#E8722C" stroke="#0F2D1E" stroke-width="2" stroke-linejoin="round" />
+              <!-- Stick Arm pointing right toward calendar -->
+              <path d="M74 78 L108 66 M98 69 L104 59 M98 69 L108 75" stroke="#0F2D1E" stroke-width="4" stroke-linecap="round" />
+            </svg>
+          </div>
         </div>
 
         <!-- Right Cal.com Official Inline Embed -->
@@ -886,6 +1095,103 @@
         link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
       });
     }
+
+    // Christmas Mode Toggle + Snowfall Canvas
+    const snowCanvas = document.getElementById('snow-canvas');
+    const snowCtx = snowCanvas ? snowCanvas.getContext('2d') : null;
+    let snowFlakes = [];
+    let snowFrameId = null;
+
+    function resizeSnow() {
+      if (!snowCanvas) return;
+      snowCanvas.width = window.innerWidth;
+      snowCanvas.height = window.innerHeight;
+    }
+
+    function initSnowFlakes() {
+      if (!snowCanvas) return;
+      const count = window.innerWidth < 640 ? 40 : 75;
+      snowFlakes = Array.from({ length: count }, () => ({
+        x: Math.random() * snowCanvas.width,
+        y: Math.random() * snowCanvas.height,
+        r: Math.random() * 2.8 + 1.2,
+        speed: Math.random() * 1.1 + 0.45,
+        drift: Math.random() * 0.6 - 0.3,
+        alpha: Math.random() * 0.6 + 0.35
+      }));
+    }
+
+    function drawSnow() {
+      if (!snowCtx || !snowCanvas || !document.body.classList.contains('christmas-mode')) {
+        snowFrameId = null;
+        return;
+      }
+      snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      for (const f of snowFlakes) {
+        snowCtx.beginPath();
+        snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        snowCtx.fillStyle = `rgba(251, 248, 241, ${f.alpha})`;
+        snowCtx.fill();
+
+        f.y += f.speed;
+        f.x += f.drift;
+
+        if (f.y > snowCanvas.height + 6) {
+          f.y = -6;
+          f.x = Math.random() * snowCanvas.width;
+        }
+        if (f.x > snowCanvas.width + 6) f.x = -6;
+        if (f.x < -6) f.x = snowCanvas.width + 6;
+      }
+      snowFrameId = requestAnimationFrame(drawSnow);
+    }
+
+    function updateChristmasUI(isOn) {
+      document.querySelectorAll('.xmas-toggle-btn').forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(isOn));
+        if (isOn) {
+          btn.classList.remove('bg-paper', 'text-pitch');
+          btn.classList.add('bg-crimson', 'text-paper');
+        } else {
+          btn.classList.remove('bg-crimson', 'text-paper');
+          btn.classList.add('bg-paper', 'text-pitch');
+        }
+      });
+      document.querySelectorAll('.xmas-btn-label').forEach((el) => {
+        el.textContent = isOn ? 'Christmas: On' : 'Christmas: Off';
+      });
+      document.querySelectorAll('.xmas-btn-label-short').forEach((el) => {
+        el.textContent = isOn ? 'Xmas: On' : 'Xmas: Off';
+      });
+    }
+
+    function setChristmasMode(enabled) {
+      document.body.classList.toggle('christmas-mode', enabled);
+      updateChristmasUI(enabled);
+      if (enabled) {
+        resizeSnow();
+        if (snowFlakes.length === 0) initSnowFlakes();
+        if (!snowFrameId) drawSnow();
+      } else if (snowCtx && snowCanvas) {
+        if (snowFrameId) cancelAnimationFrame(snowFrameId);
+        snowFrameId = null;
+        snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      }
+    }
+
+    document.querySelectorAll('.xmas-toggle-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextState = !document.body.classList.contains('christmas-mode');
+        setChristmasMode(nextState);
+      });
+    });
+
+    window.addEventListener('resize', () => {
+      resizeSnow();
+      if (document.body.classList.contains('christmas-mode')) {
+        initSnowFlakes();
+      }
+    });
 
     // Work category filter
     const filterButtons = document.querySelectorAll('.filter-btn');
@@ -1001,10 +1307,13 @@
       });
     }
 
-    // Boot footer year and Cal.com inline embed on load
+    // Boot footer year, default Christmas Mode, and Cal.com inline embed on load
     window.addEventListener('load', () => {
       const yearEl = document.getElementById('year');
       if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      // Start with Christmas Mode ON by default
+      setChristmasMode(true);
 
       try {
         (function (C, A, L) {
