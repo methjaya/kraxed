@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KRAXED | Marketing That Hits</title>
+
+  <!-- Google Fonts: Anton, Plus Jakarta Sans, Space Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pitch: '#0E0E11',
+            crimson: '#FF2A3C',
+            paper: '#F7F6F2',
+            slateink: '#2B2B31'
+          },
+          fontFamily: {
+            display: ['Anton', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"Space Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base editorial styling */
+    body {
+      background-color: #F7F6F2;
+      color: #0E0E11;
+      overflow-x: hidden;
+    }
+
+    /* Fixed stacking context for hero red slash underline */
+    .red-slash {
+      position: relative;
+      display: inline-block;
+      z-index: 0;
+    }
+
+    .red-slash::after {
+      content: '';
+      position: absolute;
+      left: -4px;
+      right: -4px;
+      bottom: 6px;
+      height: 14px;
+      background-color: #FF2A3C;
+      z-index: -1;
+      transform: skewX(-12deg) rotate(-1deg);
+    }
+
+    /* Brutalist hard offset shadows */
+    .hard-shadow {
+      box-shadow: 6px 6px 0px #0E0E11;
+    }
+
+    .hard-shadow-red {
+      box-shadow: 6px 6px 0px #FF2A3C;
+    }
+
+    .hard-shadow-hover {
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .hard-shadow-hover:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 9px 9px 0px #0E0E11;
+    }
+
+    /* Infinite marquee track */
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 24s linear infinite;
+    }
+
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* Custom range slider */
+    input[type="range"]#boldness-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 12px;
+      background: #0E0E11;
+      border-radius: 9999px;
+      outline: none;
+    }
+
+    input[type="range"]#boldness-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      background: #FF2A3C;
+      border: 3px solid #F7F6F2;
+      box-shadow: 0 0 0 2px #0E0E11;
+      cursor: pointer;
+    }
+
+    input[type="range"]#boldness-slider::-moz-range-thumb {
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      background: #FF2A3C;
+      border: 3px solid #F7F6F2;
+      box-shadow: 0 0 0 2px #0E0E11;
+      cursor: pointer;
+    }
+
+    /* Accordion smooth reveal */
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.25s ease;
+    }
+
+    .accordion-item.open .accordion-content {
+      max-height: 320px;
+    }
+
+    .accordion-item.open .accordion-icon {
+      transform: rotate(45deg);
+    }
+  </style>
+</head>
+<body id="top" class="font-sans antialiased selection:bg-crimson selection:text-paper">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 w-full bg-paper/95 backdrop-blur border-b-2 border-pitch">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+
+      <!-- Real Logo Image (save your logo file as logo.jpeg beside index.html) -->
+      <a href="#top" class="flex items-center shrink-0 focus:outline-none" aria-label="KRAXED Home">
+        <img
+          src="logo.jpeg"
+          alt="KRAXED"
+          class="h-10 sm:h-12 w-auto object-contain mix-blend-multiply"
+          onerror="this.onerror=null;this.src='https://placehold.co/180x54/0E0E11/F7F6F2?text=KRAXED';"
+        />
+      </a>
+
+      <!-- Desktop Links & CTA -->
+      <nav class="hidden sm:flex items-center gap-6 lg:gap-8 font-mono text-xs font-bold uppercase tracking-wide">
+        <a href="#work" class="hover:text-crimson transition-colors">Work</a>
+        <a href="#services" class="hover:text-crimson transition-colors">Services</a>
+        <a href="#gut-check" class="hover:text-crimson transition-colors">Fit Check</a>
+        <a href="#brief" class="bg-pitch text-paper hover:bg-crimson transition-colors px-4 py-2.5 rounded-lg border-2 border-pitch">
+          Book 15 Min
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        class="sm:hidden p-2.5 rounded-lg border-2 border-pitch bg-paper text-pitch font-mono text-xs font-bold uppercase"
+        aria-label="Toggle Menu"
+      >
+        Menu
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden sm:hidden border-t-2 border-pitch bg-paper px-4 py-4 space-y-3 font-mono text-xs font-bold uppercase">
+      <a href="#work" class="mobile-nav-link block py-2 border-b border-pitch/15">Work</a>
+      <a href="#services" class="mobile-nav-link block py-2 border-b border-pitch/15">Services</a>
+      <a href="#gut-check" class="mobile-nav-link block py-2 border-b border-pitch/15">Fit Check</a>
+      <a href="#brief" class="mobile-nav-link block text-center bg-crimson text-paper py-3 rounded-lg border-2 border-pitch">Book 15 Min</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 sm:pt-20 sm:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-end">
+
+        <!-- Hero Headline -->
+        <div class="lg:col-span-8">
+          <p class="font-mono text-xs sm:text-sm font-bold uppercase tracking-widest text-crimson mb-4">
+            Creative &amp; Performance Marketing
+          </p>
+          <h1 class="font-display text-5xl sm:text-7xl lg:text-8xl leading-[0.94] uppercase tracking-tight text-pitch">
+            Stop The <span class="red-slash">Scroll.</span><br />
+            Win The Room.
+          </h1>
+          <p class="mt-6 text-lg sm:text-xl text-slateink max-w-2xl leading-relaxed font-medium">
+            Most agency work looks polite, sounds safe, and disappears in two seconds. We build sharp campaigns, blunt brand positioning, and ads people actually talk about.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a
+              href="#brief"
+              class="inline-flex items-center justify-center bg-crimson text-paper font-mono text-sm font-bold uppercase px-7 py-4 rounded-xl border-2 border-pitch hard-shadow hard-shadow-hover"
+            >
+              Book 15 Min Call
+            </a>
+            <a
+              href="#work"
+              class="inline-flex items-center justify-center bg-paper text-pitch font-mono text-sm font-bold uppercase px-7 py-4 rounded-xl border-2 border-pitch hard-shadow hard-shadow-hover"
+            >
+              See Client Work
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Proof Card -->
+        <div class="lg:col-span-4">
+          <div class="bg-pitch text-paper p-6 sm:p-8 rounded-2xl border-2 border-pitch hard-shadow-red">
+            <div class="font-mono text-xs uppercase tracking-widest text-crimson font-bold mb-5">
+              Quick Numbers
+            </div>
+            <div class="space-y-5">
+              <div class="flex items-baseline justify-between border-b border-paper/15 pb-3">
+                <span class="font-display text-4xl sm:text-5xl text-paper">4.8x</span>
+                <span class="font-mono text-xs uppercase text-paper/75 text-right">Avg Paid ROAS</span>
+              </div>
+              <div class="flex items-baseline justify-between border-b border-paper/15 pb-3">
+                <span class="font-display text-4xl sm:text-5xl text-paper">38+</span>
+                <span class="font-mono text-xs uppercase text-paper/75 text-right">Brands Launched</span>
+              </div>
+              <div class="flex items-baseline justify-between">
+                <span class="font-display text-4xl sm:text-5xl text-crimson">15m</span>
+                <span class="font-mono text-xs uppercase text-paper/75 text-right">Straight-Talk Intro</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- MARQUEE STRIP -->
+    <div class="w-full bg-pitch text-paper border-y-2 border-pitch py-4 overflow-hidden select-none">
+      <div class="marquee-track font-display text-2xl sm:text-3xl uppercase tracking-wide">
+        <span class="mx-6">Paid Social</span>
+        <span class="text-crimson mx-2">/</span>
+        <span class="mx-6">Brand Launches</span>
+        <span class="text-crimson mx-2">/</span>
+        <span class="mx-6">Short-Form Video</span>
+        <span class="text-crimson mx-2">/</span>
+        <span class="mx-6">Conversion Pages</span>
+        <span class="text-crimson mx-2">/</span>
+        <span class="mx-6">Out-Of-Home Stunts</span>
+        <span class="text-crimson mx-2">/</span>
+        <span class="mx-6">No Filler Slides</span>
+        <span class="text-crimson mx-2">/</span>
+        <!-- Duplicate for seamless loop -->
+        <span class="mx-6">Paid Social</span>
+        <span class="text-crimson mx-2">/</span>
+        <span class="mx-6">Brand Launches</span>
+        <span class="text-crimson mx-2">/</span>
+        <span class="mx-6">Short-Form Video</span>
+        <span class="text-crimson mx-2">/</span>
+        <span class="mx-6">Conversion Pages</span>
+        <span class="text-crimson mx-2">/</span>
+        <span class="mx-6">Out-Of-Home Stunts</span>
+        <span class="text-crimson mx-2">/</span>
+        <span class="mx-6">No Filler Slides</span>
+        <span class="text-crimson mx-2">/</span>
+      </div>
+    </div>
+
+    <!-- CLIENT WORK SECTION -->
+    <section id="work" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <p class="font-mono text-xs font-bold uppercase tracking-widest text-crimson mb-2">01 / Client Work</p>
+          <h2 class="font-display text-4xl sm:text-6xl uppercase leading-[0.95] text-pitch">
+            Work That Paid<br />For Itself.
+          </h2>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter case studies">
+          <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-lg border-2 border-pitch font-mono text-xs font-bold uppercase bg-pitch text-paper transition-colors">
+            All
+          </button>
+          <button type="button" data-filter="launch" class="filter-btn px-4 py-2 rounded-lg border-2 border-pitch font-mono text-xs font-bold uppercase bg-paper text-pitch hover:bg-crimson hover:text-paper transition-colors">
+            Launches
+          </button>
+          <button type="button" data-filter="brand" class="filter-btn px-4 py-2 rounded-lg border-2 border-pitch font-mono text-xs font-bold uppercase bg-paper text-pitch hover:bg-crimson hover:text-paper transition-colors">
+            Brand
+          </button>
+          <button type="button" data-filter="social" class="filter-btn px-4 py-2 rounded-lg border-2 border-pitch font-mono text-xs font-bold uppercase bg-paper text-pitch hover:bg-crimson hover:text-paper transition-colors">
+            Social &amp; Ads
+          </button>
+        </div>
+      </div>
+
+      <!-- Case Study Grid (6 Works) -->
+      <div id="work-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Card 1 -->
+        <article
+          class="case-card bg-paper border-2 border-pitch rounded-2xl p-6 flex flex-col justify-between hard-shadow hard-shadow-hover cursor-pointer"
+          data-category="launch"
+          data-client="Kilo Coffee Roasters"
+          data-tag="Launch Campaign"
+          data-stat="+312% First-Month Orders"
+          data-summary="Kilo wanted to enter a crowded cold-brew market without boring lifestyle shots. We stripped out the latte art, ran blunt taste-test reels on the street, and sold out the initial batch in eleven days."
+          data-deliverables="Launch Strategy, 18 Short-Form Ads, Packaging Copy, Checkout Page"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded bg-crimson text-paper">Launch</span>
+              <span class="font-mono text-xs font-bold text-slateink">+312% Orders</span>
+            </div>
+            <h3 class="font-display text-3xl uppercase leading-tight text-pitch mb-3">
+              Kilo Coffee: Bitter Truths
+            </h3>
+            <p class="text-sm text-slateink leading-relaxed">
+              Ditched slow-motion coffee pours for raw street taste-tests and sold out the first roast run in 11 days.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-pitch/15 flex items-center justify-between font-mono text-xs font-bold uppercase">
+            <span>Read Breakdown</span>
+            <span class="text-crimson">-&gt;</span>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article
+          class="case-card bg-pitch text-paper border-2 border-pitch rounded-2xl p-6 flex flex-col justify-between hard-shadow hard-shadow-hover cursor-pointer"
+          data-category="brand"
+          data-client="BoltGrid EV"
+          data-tag="Brand Repositioning"
+          data-stat="2.4x Qualified Demos"
+          data-summary="BoltGrid sounded like every other software company selling charging infrastructure. We rewrote their site copy in plain English, tightened the visual system, and put one clear number above the fold."
+          data-deliverables="Messaging Playbook, Web Copy, Deck Rewrite, Visual Direction"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded bg-paper text-pitch">Brand</span>
+              <span class="font-mono text-xs font-bold text-crimson">2.4x Demos</span>
+            </div>
+            <h3 class="font-display text-3xl uppercase leading-tight text-paper mb-3">
+              BoltGrid: Cut The Jargon
+            </h3>
+            <p class="text-sm text-paper/80 leading-relaxed">
+              Replaced vague tech buzzwords with hard uptime math and turned a quiet sales pipeline into booked fleet calls.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-paper/20 flex items-center justify-between font-mono text-xs font-bold uppercase">
+            <span>Read Breakdown</span>
+            <span class="text-crimson">-&gt;</span>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article
+          class="case-card bg-paper border-2 border-pitch rounded-2xl p-6 flex flex-col justify-between hard-shadow hard-shadow-hover cursor-pointer"
+          data-category="social"
+          data-client="Rova Activewear"
+          data-tag="Paid Social Engine"
+          data-stat="5.1x Meta ROAS"
+          data-summary="Rova had great fabric and tired ads. We built a weekly creative testing loop around real gym annoyances, swapped polished studio spots for creator hooks, and scaled spend without tanking margin."
+          data-deliverables="Creative Testing Matrix, 30+ Video Hooks, Landing Page Split Tests"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded bg-pitch text-paper">Social &amp; Ads</span>
+              <span class="font-mono text-xs font-bold text-crimson">5.1x ROAS</span>
+            </div>
+            <h3 class="font-display text-3xl uppercase leading-tight text-pitch mb-3">
+              Rova: Fix Your Squats
+            </h3>
+            <p class="text-sm text-slateink leading-relaxed">
+              Built a fast creative loop around honest product wear-tests that cut cost per purchase by 38%.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-pitch/15 flex items-center justify-between font-mono text-xs font-bold uppercase">
+            <span>Read Breakdown</span>
+            <span class="text-crimson">-&gt;</span>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article
+          class="case-card bg-paper border-2 border-pitch rounded-2xl p-6 flex flex-col justify-between hard-shadow hard-shadow-hover cursor-pointer"
+          data-category="launch"
+          data-client="Noor Skincare"
+          data-tag="Retail Drop"
+          data-stat="1,840 Waitlist Signups"
+          data-summary="Instead of a glossy teaser countdown, we mailed unbranded sample kits to 40 brutally honest reviewers and ran their unscripted reactions as launch week ads."
+          data-deliverables="Seeding Campaign, Waitlist Funnel, Paid Launch Creative, Email Sequence"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded bg-crimson text-paper">Launch</span>
+              <span class="font-mono text-xs font-bold text-slateink">1,840 Waitlist</span>
+            </div>
+            <h3 class="font-display text-3xl uppercase leading-tight text-pitch mb-3">
+              Noor: Blind Sample Drop
+            </h3>
+            <p class="text-sm text-slateink leading-relaxed">
+              Sent 40 unbranded kits to blunt reviewers and turned their real reactions into a packed launch waitlist.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-pitch/15 flex items-center justify-between font-mono text-xs font-bold uppercase">
+            <span>Read Breakdown</span>
+            <span class="text-crimson">-&gt;</span>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article
+          class="case-card bg-paper border-2 border-pitch rounded-2xl p-6 flex flex-col justify-between hard-shadow hard-shadow-hover cursor-pointer"
+          data-category="brand"
+          data-client="Trench Studio"
+          data-tag="Identity Overhaul"
+          data-stat="+64% Inbound Retainers"
+          data-summary="A sharp architecture practice trapped in a quiet, forgettable website. We stripped away filler paragraphs, gave their work full-bleed space, and rebuilt their pitch deck to justify higher fees."
+          data-deliverables="Brand Identity, Portfolio Structure, Pitch Deck, Copywriting"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded bg-pitch text-paper">Brand</span>
+              <span class="font-mono text-xs font-bold text-crimson">+64% Inbound</span>
+            </div>
+            <h3 class="font-display text-3xl uppercase leading-tight text-pitch mb-3">
+              Trench: Show The Concrete
+            </h3>
+            <p class="text-sm text-slateink leading-relaxed">
+              Cut 70% of the word count on their site, sharpened the positioning, and raised average project size.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-pitch/15 flex items-center justify-between font-mono text-xs font-bold uppercase">
+            <span>Read Breakdown</span>
+            <span class="text-crimson">-&gt;</span>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article
+          class="case-card bg-pitch text-paper border-2 border-pitch rounded-2xl p-6 flex flex-col justify-between hard-shadow hard-shadow-hover cursor-pointer"
+          data-category="social"
+          data-client="Marrow Hot Sauce"
+          data-tag="Always-On Social"
+          data-stat="4.2M Organic Views"
+          data-summary="Marrow wanted repeat grocery sales without begging for engagement. We turned their founder into a deadpan taste-critic rating bland foods, driving steady retail sell-through every week."
+          data-deliverables="Content Series, Editing System, Retail Promo Ads, Creator Briefs"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded bg-crimson text-paper">Social &amp; Ads</span>
+              <span class="font-mono text-xs font-bold text-paper">4.2M Views</span>
+            </div>
+            <h3 class="font-display text-3xl uppercase leading-tight text-paper mb-3">
+              Marrow: Save The Bland
+            </h3>
+            <p class="text-sm text-paper/80 leading-relaxed">
+              Built a weekly deadpan video format that pulled 4.2M organic views and kept shelves clearing out.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-paper/20 flex items-center justify-between font-mono text-xs font-bold uppercase">
+            <span>Read Breakdown</span>
+            <span class="text-crimson">-&gt;</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SERVICES LEDGER -->
+    <section id="services" class="bg-pitch text-paper border-y-2 border-pitch">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div class="mb-10">
+          <p class="font-mono text-xs font-bold uppercase tracking-widest text-crimson mb-2">02 / What We Do</p>
+          <h2 class="font-display text-4xl sm:text-6xl uppercase leading-[0.95] text-paper">
+            Four Things.<br />Done Properly.
+          </h2>
+        </div>
+
+        <div class="divide-y divide-paper/20 border-y border-paper/20">
+
+          <!-- Accordion Item 1 -->
+          <div class="accordion-item open">
+            <button type="button" class="accordion-trigger w-full py-6 flex items-center justify-between gap-4 text-left focus:outline-none">
+              <div class="flex items-baseline gap-4">
+                <span class="font-mono text-xs font-bold text-crimson">01</span>
+                <span class="font-display text-2xl sm:text-4xl uppercase">Launch &amp; Campaign Strategy</span>
+              </div>
+              <span class="accordion-icon font-mono text-2xl font-bold text-crimson transition-transform duration-200">+</span>
+            </button>
+            <div class="accordion-content">
+              <p class="pb-6 pl-8 sm:pl-10 text-sm sm:text-base text-paper/80 max-w-2xl leading-relaxed">
+                Clear positioning, sharp offer framing, and a rollout plan built to move buyers fast instead of sitting inside a 90-slide presentation.
+              </p>
+            </div>
+          </div>
+
+          <!-- Accordion Item 2 -->
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger w-full py-6 flex items-center justify-between gap-4 text-left focus:outline-none">
+              <div class="flex items-baseline gap-4">
+                <span class="font-mono text-xs font-bold text-crimson">02</span>
+                <span class="font-display text-2xl sm:text-4xl uppercase">Paid Social &amp; Creative Testing</span>
+              </div>
+              <span class="accordion-icon font-mono text-2xl font-bold text-crimson transition-transform duration-200">+</span>
+            </button>
+            <div class="accordion-content">
+              <p class="pb-6 pl-8 sm:pl-10 text-sm sm:text-base text-paper/80 max-w-2xl leading-relaxed">
+                Weekly ad concepts, short-form scripts, static hooks, and landing page tests across Meta, TikTok, and YouTube. We kill weak ads early and scale what converts.
+              </p>
+            </div>
+          </div>
+
+          <!-- Accordion Item 3 -->
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger w-full py-6 flex items-center justify-between gap-4 text-left focus:outline-none">
+              <div class="flex items-baseline gap-4">
+                <span class="font-mono text-xs font-bold text-crimson">03</span>
+                <span class="font-display text-2xl sm:text-4xl uppercase">Brand Identity &amp; Voice</span>
+              </div>
+              <span class="accordion-icon font-mono text-2xl font-bold text-crimson transition-transform duration-200">+</span>
+            </button>
+            <div class="accordion-content">
+              <p class="pb-6 pl-8 sm:pl-10 text-sm sm:text-base text-paper/80 max-w-2xl leading-relaxed">
+                Logos, color systems, typography, and copy guidelines that sound like a real team talking to real buyers. No stiff corporate fluff.
+              </p>
+            </div>
+          </div>
+
+          <!-- Accordion Item 4 -->
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger w-full py-6 flex items-center justify-between gap-4 text-left focus:outline-none">
+              <div class="flex items-baseline gap-4">
+                <span class="font-mono text-xs font-bold text-crimson">04</span>
+                <span class="font-display text-2xl sm:text-4xl uppercase">Web &amp; Conversion Pages</span>
+              </div>
+              <span class="accordion-icon font-mono text-2xl font-bold text-crimson transition-transform duration-200">+</span>
+            </button>
+            <div class="accordion-content">
+              <p class="pb-6 pl-8 sm:pl-10 text-sm sm:text-base text-paper/80 max-w-2xl leading-relaxed">
+                Fast, mobile-first campaign pages and agency sites built with one job: get the right prospect to click, book, or buy.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE FIT CHECK SLIDER -->
+    <section id="gut-check" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <div class="bg-paper border-2 border-pitch rounded-2xl p-6 sm:p-10 lg:p-12 hard-shadow">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+          <div class="lg:col-span-6">
+            <p class="font-mono text-xs font-bold uppercase tracking-widest text-crimson mb-2">03 / Fit Check</p>
+            <h2 class="font-display text-4xl sm:text-5xl uppercase leading-[0.95] text-pitch">
+              How Loud Can<br />We Go?
+            </h2>
+            <p class="mt-4 text-sm sm:text-base text-slateink leading-relaxed">
+              Slide to where your brand wants to sit. We will tell you straight whether we are the right crew for the job.
+            </p>
+
+            <div class="mt-8">
+              <div class="flex items-center justify-between font-mono text-xs font-bold uppercase mb-3">
+                <span>Safe</span>
+                <span id="boldness-label" class="text-crimson">Level 7 / Sharp</span>
+                <span>Chaos</span>
+              </div>
+              <input id="boldness-slider" type="range" min="1" max="10" value="7" aria-label="Brand boldness level" />
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="bg-pitch text-paper rounded-xl p-6 sm:p-8 border-2 border-pitch">
+              <div class="font-mono text-xs uppercase tracking-widest text-crimson font-bold mb-2">
+                Our Take
+              </div>
+              <h3 id="verdict-title" class="font-display text-3xl sm:text-4xl uppercase text-paper mb-3">
+                Now We Are Talking.
+              </h3>
+              <p id="verdict-copy" class="text-sm sm:text-base text-paper/80 leading-relaxed">
+                This is our sweet spot. Confident claims, fast creative hooks, and zero awkward filler. You will stand out cleanly in a feed full of lookalikes.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CAL.COM BOOKING SECTION -->
+    <section id="brief" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Left Copy -->
+        <div class="lg:col-span-4">
+          <p class="font-mono text-xs font-bold uppercase tracking-widest text-crimson mb-2">04 / Book A Call</p>
+          <h2 class="font-display text-4xl sm:text-6xl uppercase leading-[0.95] text-pitch">
+            Got A Brand<br />Worth Breaking?
+          </h2>
+          <p class="mt-5 text-base text-slateink leading-relaxed">
+            Grab 15 minutes right here. Bring your site, ads, or launch plan and we will tell you straight what we would cut and what we would push.
+          </p>
+
+          <div class="mt-8 space-y-3 font-mono text-xs sm:text-sm font-bold">
+            <div class="flex items-center gap-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-crimson"></span>
+              <span>hello@kraxed.com</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-pitch"></span>
+              <span>15 min intro call</span>
+            </div>
+          </div>
+
+          <a
+            href="https://cal.com/kraxed/15min"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-6 inline-flex items-center gap-2 font-mono text-xs font-bold uppercase underline decoration-crimson decoration-2 underline-offset-4 hover:text-crimson transition-colors"
+          >
+            Open calendar in new tab -&gt;
+          </a>
+        </div>
+
+        <!-- Right Cal.com Inline Dark Embed -->
+        <div class="lg:col-span-8">
+          <div class="bg-pitch border-2 border-pitch rounded-2xl overflow-hidden hard-shadow-red">
+            <iframe
+              src="https://app.cal.com/kraxed/15min/embed?layout=month_view&theme=dark&embedType=inline&ui.color-scheme=dark&embed=15min"
+              title="Book a 15 minute call with KRAXED"
+              class="w-full h-[640px] sm:h-[680px] border-0 bg-pitch"
+              loading="lazy"
+              allow="camera; microphone; fullscreen"
+            ></iframe>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-pitch text-paper border-t-2 border-pitch">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div class="flex items-center gap-4">
+        <img
+          src="logo.jpeg"
+          alt="KRAXED"
+          class="h-9 w-auto object-contain bg-paper rounded px-2 py-1"
+          onerror="this.onerror=null;this.src='https://placehold.co/150x42/F7F6F2/0E0E11?text=KRAXED';"
+        />
+        <span class="font-mono text-xs uppercase text-paper/65">
+          &copy; <span id="year">2026</span> KRAXED. All rights reserved.
+        </span>
+      </div>
+
+      <div class="flex items-center gap-6 font-mono text-xs font-bold uppercase">
+        <a href="#work" class="hover:text-crimson transition-colors">Work</a>
+        <a href="#services" class="hover:text-crimson transition-colors">Services</a>
+        <a href="https://cal.com/kraxed/15min" target="_blank" rel="noopener noreferrer" class="text-crimson hover:underline">Book 15 Min</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CASE STUDY MODAL -->
+  <div id="case-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-pitch/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="relative w-full max-w-xl bg-paper text-pitch border-2 border-pitch rounded-2xl p-6 sm:p-8 hard-shadow-red">
+      <button
+        id="modal-close"
+        type="button"
+        class="absolute top-4 right-4 w-10 h-10 rounded-lg border-2 border-pitch bg-paper hover:bg-crimson hover:text-paper font-mono text-sm font-bold transition-colors"
+        aria-label="Close case study details"
+      >
+        X
+      </button>
+
+      <p id="modal-tag" class="font-mono text-xs font-bold uppercase tracking-widest text-crimson mb-2">Launch Campaign</p>
+      <h3 id="modal-title" class="font-display text-3xl sm:text-4xl uppercase leading-tight pr-10">Client Title</h3>
+      <div id="modal-stat" class="mt-3 inline-block bg-pitch text-paper font-mono text-xs font-bold uppercase px-3 py-1.5 rounded">
+        Result Metric
+      </div>
+
+      <p id="modal-summary" class="mt-5 text-sm sm:text-base text-slateink leading-relaxed"></p>
+
+      <div class="mt-6 pt-5 border-t-2 border-pitch/15">
+        <p class="font-mono text-[11px] font-bold uppercase text-pitch/65 mb-2">Deliverables</p>
+        <p id="modal-deliverables" class="font-mono text-xs sm:text-sm font-bold text-pitch"></p>
+      </div>
+
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a
+          href="#brief"
+          id="modal-book-link"
+          class="bg-crimson text-paper font-mono text-xs font-bold uppercase px-5 py-3 rounded-lg border-2 border-pitch hover:bg-pitch transition-colors"
+        >
+          Book Similar Work
+        </a>
+        <button
+          id="modal-dismiss"
+          type="button"
+          class="bg-paper text-pitch font-mono text-xs font-bold uppercase px-5 py-3 rounded-lg border-2 border-pitch hover:bg-pitch hover:text-paper transition-colors"
+        >
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE SCRIPT -->
+  <script>
+    // Mobile menu toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+    if (mobileBtn && mobileMenu) {
+      mobileBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      mobileLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+        });
+      });
+    }
+
+    // Work category filter
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const caseCards = document.querySelectorAll('.case-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+
+        filterButtons.forEach((b) => {
+          b.classList.remove('bg-pitch', 'text-paper');
+          b.classList.add('bg-paper', 'text-pitch');
+        });
+        btn.classList.remove('bg-paper', 'text-pitch');
+        btn.classList.add('bg-pitch', 'text-paper');
+
+        caseCards.forEach((card) => {
+          const category = card.getAttribute('data-category');
+          if (filter === 'all' || category === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Case study modal logic
+    const modal = document.getElementById('case-modal');
+    const modalTag = document.getElementById('modal-tag');
+    const modalTitle = document.getElementById('modal-title');
+    const modalStat = document.getElementById('modal-stat');
+    const modalSummary = document.getElementById('modal-summary');
+    const modalDeliverables = document.getElementById('modal-deliverables');
+    const modalClose = document.getElementById('modal-close');
+    const modalDismiss = document.getElementById('modal-dismiss');
+    const modalBookLink = document.getElementById('modal-book-link');
+
+    function openModal(card) {
+      if (!modal) return;
+      modalTag.textContent = card.getAttribute('data-tag') || '';
+      modalTitle.textContent = card.getAttribute('data-client') || '';
+      modalStat.textContent = card.getAttribute('data-stat') || '';
+      modalSummary.textContent = card.getAttribute('data-summary') || '';
+      modalDeliverables.textContent = card.getAttribute('data-deliverables') || '';
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function hideModal() {
+      if (!modal) return;
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    caseCards.forEach((card) => {
+      card.addEventListener('click', () => openModal(card));
+    });
+
+    if (modalClose) modalClose.addEventListener('click', hideModal);
+    if (modalDismiss) modalDismiss.addEventListener('click', hideModal);
+    if (modalBookLink) modalBookLink.addEventListener('click', hideModal);
+
+    if (modal) {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) hideModal();
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+        hideModal();
+      }
+    });
+
+    // Services accordion
+    const accordionTriggers = document.querySelectorAll('.accordion-trigger');
+    accordionTriggers.forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.accordion-item');
+        if (!item) return;
+        const wasOpen = item.classList.contains('open');
+        document.querySelectorAll('.accordion-item').forEach((el) => el.classList.remove('open'));
+        if (!wasOpen) item.classList.add('open');
+      });
+    });
+
+    // Interactive boldness slider verdict
+    const slider = document.getElementById('boldness-slider');
+    const label = document.getElementById('boldness-label');
+    const verdictTitle = document.getElementById('verdict-title');
+    const verdictCopy = document.getElementById('verdict-copy');
+
+    if (slider && label && verdictTitle && verdictCopy) {
+      slider.addEventListener('input', () => {
+        const val = Number(slider.value);
+        if (val <= 3) {
+          label.textContent = `Level ${val} / Safe`;
+          verdictTitle.textContent = 'Probably Too Polite.';
+          verdictCopy.textContent = 'If you need bland corporate brochures that nobody disagrees with, we will both be bored. Push it a notch higher and we can talk.';
+        } else if (val <= 6) {
+          label.textContent = `Level ${val} / Measured`;
+          verdictTitle.textContent = 'Clean With A Bite.';
+          verdictCopy.textContent = 'Good fit for sharp B2B teams and founder-led brands that want clear positioning, crisp copy, and zero cheesy stunts.';
+        } else if (val <= 8) {
+          label.textContent = `Level ${val} / Sharp`;
+          verdictTitle.textContent = 'Now We Are Talking.';
+          verdictCopy.textContent = 'This is our sweet spot. Confident claims, fast creative hooks, and zero awkward filler. You will stand out cleanly in a feed full of lookalikes.';
+        } else {
+          label.textContent = `Level ${val} / Chaos`;
+          verdictTitle.textContent = 'Cancel The Safe Meeting.';
+          verdictCopy.textContent = 'Full launch energy. Street stunts, loud hooks, and ads your competitors will screenshot and complain about internally.';
+        }
+      });
+    }
+
+    // Set current year on load
+    window.addEventListener('load', () => {
+      const yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+    });
+  </script>
+</body>
+</html>
