@@ -265,7 +265,7 @@
       transition: width 0.08s linear;
     }
 
-    /* Cleanly removes light off-white box behind logo.jpeg */
+    /* Cleanly removes light off-white box behind logo.png */
     .logo-no-bg {
       mix-blend-mode: multiply;
       filter: brightness(1.06) contrast(1.12);
@@ -289,10 +289,10 @@
   <header class="sticky top-0 z-40 w-full bg-paper/95 backdrop-blur border-b-2 border-pitch">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-4">
 
-      <!-- Real Logo Image (place your file as logo.jpeg beside index.html) -->
+      <!-- Real Logo Image (place your file as logo.png beside index.html) -->
       <a href="#home" class="flex items-center shrink-0 focus:outline-none" aria-label="KRAXED Home">
         <img
-          src="logo.jpeg"
+          src="logo.png"
           alt="KRAXED"
           class="h-9 sm:h-11 w-auto object-contain logo-no-bg"
           onerror="this.onerror=null;this.src='https://placehold.co/180x54/0E0E11/F7F6F2?text=KRAXED';"
@@ -355,6 +355,33 @@
 
   <main class="flex-1">
 
+    <!-- ==================== AUTOPLAY SHOWREEL (FIRST THING CLIENTS SEE) ==================== -->
+    <section id="reel" class="w-full bg-pitch border-b-2 border-pitch">
+      <div class="relative w-full max-w-7xl mx-auto">
+        <video
+          id="kraxed-reel"
+          class="w-full max-h-[82vh] aspect-video object-cover block"
+          autoplay
+          loop
+          playsinline
+          preload="auto"
+        >
+          <source src="video.mp4" type="video/mp4" />
+        </video>
+
+        <!-- Sound Toggle Overlay -->
+        <button
+          id="reel-sound-btn"
+          type="button"
+          class="absolute bottom-3 right-3 sm:bottom-5 sm:right-5 inline-flex items-center gap-2 bg-pitch/90 hover:bg-crimson text-paper font-mono text-[11px] font-bold uppercase px-3.5 py-2 rounded-lg border-2 border-paper/80 backdrop-blur transition-colors"
+          aria-label="Toggle reel sound"
+        >
+          <span id="reel-sound-dot" class="w-2 h-2 rounded-full bg-[#D9A441]"></span>
+          <span id="reel-sound-label">Mute</span>
+        </button>
+      </div>
+    </section>
+
     <!-- ==================== HERO ==================== -->
     <section id="home" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-16 sm:pb-20">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
@@ -393,7 +420,7 @@
           <!-- Big Logo Placement (background removed via .logo-no-bg) -->
           <div class="flex items-center justify-center lg:justify-end w-full">
             <img
-              src="logo.jpeg"
+              src="logo.png"
               alt="KRAXED"
               class="w-full max-w-[320px] sm:max-w-[400px] lg:max-w-[460px] h-auto object-contain logo-no-bg select-none"
               onerror="this.onerror=null;this.src='https://placehold.co/420x130/0E0E11/F7F6F2?text=KRAXED';"
@@ -467,34 +494,6 @@
         <span class="text-crimson mx-2">/</span>
       </div>
     </div>
-
-    <!-- ==================== AUTOPLAY SHOWREEL ==================== -->
-    <section id="reel" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-2">
-      <div class="relative rounded-2xl border-2 border-pitch overflow-hidden bg-pitch hard-shadow-red">
-        <video
-          id="kraxed-reel"
-          class="w-full aspect-video object-cover block"
-          autoplay
-          muted
-          loop
-          playsinline
-          preload="auto"
-        >
-          <source src="video.mp4" type="video/mp4" />
-        </video>
-
-        <!-- Sound Toggle Overlay -->
-        <button
-          id="reel-sound-btn"
-          type="button"
-          class="absolute bottom-3 right-3 sm:bottom-5 sm:right-5 inline-flex items-center gap-2 bg-pitch/90 hover:bg-crimson text-paper font-mono text-[11px] font-bold uppercase px-3.5 py-2 rounded-lg border-2 border-paper/80 backdrop-blur transition-colors"
-          aria-label="Toggle reel sound"
-        >
-          <span id="reel-sound-dot" class="w-2 h-2 rounded-full bg-crimson"></span>
-          <span id="reel-sound-label">Unmute</span>
-        </button>
-      </div>
-    </section>
 
     <!-- ==================== 01 / ABOUT ==================== -->
     <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 scroll-mt-20">
@@ -1363,7 +1362,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
       <div class="flex items-center gap-4">
         <img
-          src="logo.jpeg"
+          src="logo.png"
           alt="KRAXED"
           class="h-9 w-auto object-contain bg-paper rounded px-2 py-1"
           onerror="this.onerror=null;this.src='https://placehold.co/150x42/F7F6F2/0E0E11?text=KRAXED';"
@@ -1652,31 +1651,68 @@
       });
     }
 
-    // Scroll progress bar & active nav scroll-spy
-    const progressBar = document.getElementById('scroll-progress');
-    const navLinks = document.querySelectorAll('.nav-link');
-    const trackedSections = ['about', 'services', 'packages', 'work', 'book'];
-
-    // Showreel mute/unmute toggle
+    // Showreel mute/unmute toggle + autoplay with sound (with browser fallback)
     const reelVideo = document.getElementById('kraxed-reel');
     const reelSoundBtn = document.getElementById('reel-sound-btn');
     const reelSoundLabel = document.getElementById('reel-sound-label');
     const reelSoundDot = document.getElementById('reel-sound-dot');
 
-    if (reelVideo && reelSoundBtn && reelSoundLabel && reelSoundDot) {
-      reelSoundBtn.addEventListener('click', () => {
+    function syncReelSoundUI() {
+      if (!reelVideo || !reelSoundLabel || !reelSoundDot) return;
+      if (reelVideo.muted) {
+        reelSoundLabel.textContent = 'Unmute';
+        reelSoundDot.classList.remove('bg-[#D9A441]');
+        reelSoundDot.classList.add('bg-crimson');
+      } else {
+        reelSoundLabel.textContent = 'Mute';
+        reelSoundDot.classList.remove('bg-crimson');
+        reelSoundDot.classList.add('bg-[#D9A441]');
+      }
+    }
+
+    if (reelVideo && reelSoundBtn) {
+      // Attempt unmuted autoplay first; if blocked by browser policy, fall back to muted
+      reelVideo.muted = false;
+      const playPromise = reelVideo.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => {
+            syncReelSoundUI();
+          })
+          .catch(() => {
+            reelVideo.muted = true;
+            syncReelSoundUI();
+            reelVideo.play().catch(() => {});
+
+            // Automatically unmute on the visitor's first interaction anywhere on the page
+            const unlockSound = () => {
+              reelVideo.muted = false;
+              reelVideo.play().catch(() => {});
+              syncReelSoundUI();
+              window.removeEventListener('click', unlockSound);
+              window.removeEventListener('touchstart', unlockSound);
+              window.removeEventListener('keydown', unlockSound);
+            };
+            window.addEventListener('click', unlockSound, { once: true });
+            window.addEventListener('touchstart', unlockSound, { once: true });
+            window.addEventListener('keydown', unlockSound, { once: true });
+          });
+      }
+
+      reelSoundBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
         reelVideo.muted = !reelVideo.muted;
-        if (reelVideo.muted) {
-          reelSoundLabel.textContent = 'Unmute';
-          reelSoundDot.classList.remove('bg-[#D9A441]');
-          reelSoundDot.classList.add('bg-crimson');
-        } else {
-          reelSoundLabel.textContent = 'Mute';
-          reelSoundDot.classList.remove('bg-crimson');
-          reelSoundDot.classList.add('bg-[#D9A441]');
+        if (!reelVideo.muted) {
+          reelVideo.play().catch(() => {});
         }
+        syncReelSoundUI();
       });
     }
+
+    // Scroll progress bar & active nav scroll-spy
+    const progressBar = document.getElementById('scroll-progress');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const trackedSections = ['about', 'services', 'packages', 'work', 'book'];
 
     window.addEventListener('scroll', () => {
       const scrollTop = window.scrollY;
