@@ -264,6 +264,12 @@
       z-index: 70;
       transition: width 0.08s linear;
     }
+
+    /* Cleanly removes light off-white box behind logo.jpeg */
+    .logo-no-bg {
+      mix-blend-mode: multiply;
+      filter: brightness(1.06) contrast(1.12);
+    }
   </style>
 </head>
 <body class="christmas-mode font-sans antialiased selection:bg-crimson selection:text-paper min-h-screen flex flex-col">
@@ -288,7 +294,7 @@
         <img
           src="logo.jpeg"
           alt="KRAXED"
-          class="h-9 sm:h-11 w-auto object-contain mix-blend-multiply"
+          class="h-9 sm:h-11 w-auto object-contain logo-no-bg"
           onerror="this.onerror=null;this.src='https://placehold.co/180x54/0E0E11/F7F6F2?text=KRAXED';"
         />
       </a>
@@ -354,15 +360,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
 
         <!-- Hero Headline -->
-        <div class="lg:col-span-8">
-          <div class="mb-5">
-            <img
-              src="logo.jpeg"
-              alt="KRAXED"
-              class="h-14 sm:h-20 w-auto object-contain mix-blend-multiply"
-              onerror="this.onerror=null;this.src='https://placehold.co/260x78/0E0E11/F7F6F2?text=KRAXED';"
-            />
-          </div>
+        <div class="lg:col-span-7">
           <p class="font-mono text-xs font-bold uppercase tracking-widest text-crimson mb-3">
             Sharp Marketing Agency
           </p>
@@ -390,36 +388,49 @@
           </div>
         </div>
 
-        <!-- Hero Proof Card + Christmas Peeking Santa Mascot -->
-        <div class="lg:col-span-4 relative pt-10 lg:pt-0">
-          <!-- Character 1: Peeking Santa Spark Mascot (Christmas Mode only) -->
-          <div class="xmas-character anim-float absolute -top-12 right-5 z-10 w-24 h-24" aria-hidden="true">
-            <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M28 54 C30 22, 62 12, 92 26 C84 36, 78 44, 78 54 Z" fill="#D11F2D" stroke="#0F2D1E" stroke-width="4" stroke-linejoin="round" />
-              <circle cx="95" cy="28" r="9" fill="#FBF8F1" stroke="#0F2D1E" stroke-width="4" />
-              <rect x="22" y="48" width="60" height="14" rx="7" fill="#FBF8F1" stroke="#0F2D1E" stroke-width="4" />
-              <path d="M28 62 H76 V96 H28 Z" fill="#FBF8F1" stroke="#0F2D1E" stroke-width="4" stroke-linejoin="round" />
-              <circle cx="43" cy="74" r="4" fill="#0F2D1E" />
-              <circle cx="61" cy="74" r="4" fill="#0F2D1E" />
-              <circle cx="52" cy="82" r="4.5" fill="#D11F2D" stroke="#0F2D1E" stroke-width="2.5" />
-              <path d="M26 88 Q38 102 52 94 Q66 102 78 88 L78 104 Q52 114 26 104 Z" fill="#FBF8F1" stroke="#0F2D1E" stroke-width="4" stroke-linejoin="round" />
-              <circle cx="32" cy="108" r="8" fill="#D11F2D" stroke="#0F2D1E" stroke-width="3.5" />
-              <circle cx="72" cy="108" r="8" fill="#D11F2D" stroke="#0F2D1E" stroke-width="3.5" />
-            </svg>
+        <!-- Hero Right Column: Large Logo (no BG) + Proof Card -->
+        <div class="lg:col-span-5 flex flex-col justify-between gap-10">
+          <!-- Big Logo Placement (background removed via .logo-no-bg) -->
+          <div class="flex items-center justify-center lg:justify-end w-full">
+            <img
+              src="logo.jpeg"
+              alt="KRAXED"
+              class="w-full max-w-[320px] sm:max-w-[400px] lg:max-w-[460px] h-auto object-contain logo-no-bg select-none"
+              onerror="this.onerror=null;this.src='https://placehold.co/420x130/0E0E11/F7F6F2?text=KRAXED';"
+            />
           </div>
 
-          <div class="bg-pitch text-paper p-6 rounded-2xl border-2 border-pitch hard-shadow-red relative z-0 grid grid-cols-3 gap-3 text-center">
-            <div class="border-r border-paper/15 pr-2">
-              <div class="font-display text-3xl sm:text-4xl text-paper">4.8x</div>
-              <div class="font-mono text-[10px] uppercase text-paper/70 mt-1">Avg ROAS</div>
+          <!-- Proof Card + Christmas Peeking Santa Mascot -->
+          <div class="relative pt-6">
+            <!-- Character 1: Peeking Santa Spark Mascot (Christmas Mode only) -->
+            <div class="xmas-character anim-float absolute -top-12 right-5 z-10 w-24 h-24" aria-hidden="true">
+              <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M28 54 C30 22, 62 12, 92 26 C84 36, 78 44, 78 54 Z" fill="#D11F2D" stroke="#0F2D1E" stroke-width="4" stroke-linejoin="round" />
+                <circle cx="95" cy="28" r="9" fill="#FBF8F1" stroke="#0F2D1E" stroke-width="4" />
+                <rect x="22" y="48" width="60" height="14" rx="7" fill="#FBF8F1" stroke="#0F2D1E" stroke-width="4" />
+                <path d="M28 62 H76 V96 H28 Z" fill="#FBF8F1" stroke="#0F2D1E" stroke-width="4" stroke-linejoin="round" />
+                <circle cx="43" cy="74" r="4" fill="#0F2D1E" />
+                <circle cx="61" cy="74" r="4" fill="#0F2D1E" />
+                <circle cx="52" cy="82" r="4.5" fill="#D11F2D" stroke="#0F2D1E" stroke-width="2.5" />
+                <path d="M26 88 Q38 102 52 94 Q66 102 78 88 L78 104 Q52 114 26 104 Z" fill="#FBF8F1" stroke="#0F2D1E" stroke-width="4" stroke-linejoin="round" />
+                <circle cx="32" cy="108" r="8" fill="#D11F2D" stroke="#0F2D1E" stroke-width="3.5" />
+                <circle cx="72" cy="108" r="8" fill="#D11F2D" stroke="#0F2D1E" stroke-width="3.5" />
+              </svg>
             </div>
-            <div class="border-r border-paper/15 pr-2">
-              <div class="font-display text-3xl sm:text-4xl text-paper">38+</div>
-              <div class="font-mono text-[10px] uppercase text-paper/70 mt-1">Launches</div>
-            </div>
-            <div>
-              <div class="font-display text-3xl sm:text-4xl text-crimson">15m</div>
-              <div class="font-mono text-[10px] uppercase text-paper/70 mt-1">Intro Call</div>
+
+            <div class="bg-pitch text-paper p-6 rounded-2xl border-2 border-pitch hard-shadow-red relative z-0 grid grid-cols-3 gap-3 text-center">
+              <div class="border-r border-paper/15 pr-2">
+                <div class="font-display text-3xl sm:text-4xl text-paper">4.8x</div>
+                <div class="font-mono text-[10px] uppercase text-paper/70 mt-1">Avg ROAS</div>
+              </div>
+              <div class="border-r border-paper/15 pr-2">
+                <div class="font-display text-3xl sm:text-4xl text-paper">38+</div>
+                <div class="font-mono text-[10px] uppercase text-paper/70 mt-1">Launches</div>
+              </div>
+              <div>
+                <div class="font-display text-3xl sm:text-4xl text-crimson">15m</div>
+                <div class="font-mono text-[10px] uppercase text-paper/70 mt-1">Intro Call</div>
+              </div>
             </div>
           </div>
         </div>
