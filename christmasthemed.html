@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KRAXED | Marketing That Hits</title>
+
+  <!-- Inline SVG Favicon: White K with centered crimson star-tick fracture -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230E0E11'/%3E%3Cpath d='M16 12h11v17l15-17h13L38 31l17 21H42L27 34v18H16V12z' fill='%23F7F6F2'/%3E%3Cpath d='M33 21l2.8 9.2L45 33l-9.2 2.8L33 45l-2.8-9.2L21 33l9.2-2.8L33 21z' fill='%23FF2A3C' stroke='%230E0E11' stroke-width='2.2'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Anton, Plus Jakarta Sans, Space Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pitch: 'var(--pitch)',
+            crimson: 'var(--crimson)',
+            paper: 'var(--paper)',
+            slateink: 'var(--slateink)'
+          },
+          fontFamily: {
+            display: ['Anton', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"Space Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Default KRAXED Brand Palette */
+    :root {
+      --pitch: #0E0E11;
+      --crimson: #FF2A3C;
+      --paper: #F7F6F2;
+      --slateink: #2B2B31;
+      --xmas-gold: #D9A441;
+    }
+
+    /* Christmas Mode Palette */
+    body.christmas-mode {
+      --pitch: #0F2D1E;
+      --crimson: #D11F2D;
+      --paper: #FBF8F1;
+      --slateink: #233B2E;
+    }
+
+    /* Base editorial styling */
+    body {
+      background-color: var(--paper);
+      color: var(--pitch);
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Subtle festive top strip shown only in Christmas Mode */
+    .xmas-banner {
+      display: none;
+      background: repeating-linear-gradient(
+        -45deg,
+        #0F2D1E,
+        #0F2D1E 18px,
+        #163F2A 18px,
+        #163F2A 36px
+      );
+      border-bottom: 2px solid #D9A441;
+    }
+
+    body.christmas-mode .xmas-banner {
+      display: block;
+    }
+
+    /* Christmas-only SVG characters visibility */
+    .xmas-character {
+      display: none;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    body.christmas-mode .xmas-character {
+      display: block;
+    }
+
+    /* Gentle float animation for Christmas characters */
+    @keyframes xmasFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
+    }
+
+    @keyframes xmasWiggle {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(4deg); }
+    }
+
+    .anim-float {
+      animation: xmasFloat 3.4s ease-in-out infinite;
+    }
+
+    .anim-wiggle {
+      animation: xmasWiggle 2.8s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+
+    /* Full-screen snowfall canvas (non-blocking) */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    body.christmas-mode #snow-canvas {
+      opacity: 1;
+    }
+
+    /* Stacking context for hero red slash underline */
+    .red-slash {
+      position: relative;
+      display: inline-block;
+      z-index: 0;
+    }
+
+    .red-slash::after {
+      content: '';
+      position: absolute;
+      left: -4px;
+      right: -4px;
+      bottom: 6px;
+      height: 14px;
+      background-color: var(--crimson);
+      z-index: -1;
+      transform: skewX(-12deg) rotate(-1deg);
+    }
+
+    /* Brutalist hard offset shadows */
+    .hard-shadow {
+      box-shadow: 6px 6px 0px var(--pitch);
+    }
+
+    .hard-shadow-red {
+      box-shadow: 6px 6px 0px var(--crimson);
+    }
+
+    body.christmas-mode .hard-shadow-red {
+      box-shadow: 6px 6px 0px #D9A441;
+    }
+
+    .hard-shadow-hover {
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .hard-shadow-hover:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 9px 9px 0px var(--pitch);
+    }
+
+    /* Infinite marquee track */
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 24s linear infinite;
+    }
+
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* Custom range slider */
+    input[type="range"]#boldness-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 12px;
+      background: var(--pitch);
+      border-radius: 9999px;
+      outline: none;
+    }
+
+    input[type="range"]#boldness-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      background: var(--crimson);
+      border: 3px solid var(--paper);
+      box-shadow: 0 0 0 2px var(--pitch);
+      cursor: pointer;
+    }
+
+    input[type="range"]#boldness-slider::-moz-range-thumb {
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      background: var(--crimson);
+      border: 3px solid var(--paper);
+      box-shadow: 0 0 0 2px var(--pitch);
+      cursor: pointer;
+    }
+
+    /* Accordion smooth reveal */
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.25s ease;
+    }
+
+    .accordion-item.open .accordion-content {
+      max-height: 320px;
+    }
+
+    .accordion-item.open .accordion-icon {
+      transform: rotate(45deg);
+    }
+
+    /* Cal.com container sizing */
+    #my-cal-inline {
+      width: 100%;
+      min-height: 600px;
+      overflow: auto;
+    }
+
+    /* Active nav scroll-spy highlight */
+    .nav-link.active {
+      color: var(--crimson);
+      position: relative;
+    }
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -6px;
+      height: 2px;
+      background-color: var(--crimson);
+      border-radius: 9999px;
+    }
+
+    /* Top scroll progress bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background-color: var(--crimson);
+      z-index: 70;
+      transition: width 0.08s linear;
+    }
+
+    /* Cleanly removes light off-white box behind logo.jpg */
+    .logo-no-bg {
+      mix-blend-mode: multiply;
+      filter: brightness(1.06) contrast(1.12);
+    }
+  </style>
+</head>
+<body class="christmas-mode font-sans antialiased selection:bg-crimson selection:text-paper min-h-screen flex flex-col">
+
+  <!-- Top Scroll Progress Bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Falling Snow Overlay (Active when Christmas Mode is ON) -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Holiday Banner (Visible when Christmas Mode is ON) -->
+  <div class="xmas-banner text-paper py-1.5 px-4 text-center font-mono text-[11px] font-bold uppercase tracking-widest">
+    Holiday Slots Open &nbsp;*&nbsp; Book Before New Year
+  </div>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 w-full bg-paper/95 backdrop-blur border-b-2 border-pitch">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-4">
+
+      <!-- Real Logo Image (place your file as logo.jpg beside index.html) -->
+      <a href="#home" class="flex items-center shrink-0 focus:outline-none" aria-label="KRAXED Home">
+        <img
+          src="logo.jpg"
+          alt="KRAXED"
+          class="h-9 sm:h-11 w-auto object-contain logo-no-bg"
+          onerror="this.onerror=null;this.src='https://placehold.co/180x54/0E0E11/F7F6F2?text=KRAXED';"
+        />
+      </a>
+
+      <!-- Desktop Anchor Navigation -->
+      <nav class="hidden md:flex items-center gap-6 lg:gap-8 font-mono text-xs font-bold uppercase tracking-wide" aria-label="Primary">
+        <a href="#about" class="nav-link hover:text-crimson transition-colors">About</a>
+        <a href="#services" class="nav-link hover:text-crimson transition-colors">Services</a>
+        <a href="#packages" class="nav-link hover:text-crimson transition-colors">Pricing</a>
+        <a href="#work" class="nav-link hover:text-crimson transition-colors">Work</a>
+
+        <!-- Christmas Theme Toggle Button -->
+        <button
+          id="xmas-toggle-desktop"
+          type="button"
+          class="xmas-toggle-btn inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border-2 border-pitch bg-crimson text-paper hover:opacity-90 transition-all"
+          aria-pressed="true"
+        >
+          <span class="w-2 h-2 rounded-full bg-[#D9A441]"></span>
+          <span class="xmas-btn-label">Christmas: On</span>
+        </button>
+
+        <a href="#book" class="bg-pitch text-paper hover:bg-crimson transition-colors px-4 py-2 rounded-lg border-2 border-pitch">
+          Book Call
+        </a>
+      </nav>
+
+      <!-- Mobile Controls -->
+      <div class="flex items-center gap-2 md:hidden">
+        <button
+          id="xmas-toggle-mobile"
+          type="button"
+          class="xmas-toggle-btn p-2.5 rounded-lg border-2 border-pitch bg-crimson text-paper font-mono text-[11px] font-bold uppercase"
+          aria-pressed="true"
+        >
+          <span class="xmas-btn-label-short">Xmas: On</span>
+        </button>
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="p-2.5 rounded-lg border-2 border-pitch bg-paper text-pitch font-mono text-xs font-bold uppercase"
+          aria-label="Toggle Menu"
+        >
+          Menu
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden border-t-2 border-pitch bg-paper px-4 py-4 space-y-3 font-mono text-xs font-bold uppercase">
+      <a href="#about" class="mobile-nav-link block py-2 border-b border-pitch/15">About</a>
+      <a href="#services" class="mobile-nav-link block py-2 border-b border-pitch/15">Services</a>
+      <a href="#packages" class="mobile-nav-link block py-2 border-b border-pitch/15">Packages</a>
+      <a href="#work" class="mobile-nav-link block py-2 border-b border-pitch/15">Work</a>
+      <a href="#book" class="mobile-nav-link block text-center bg-crimson text-paper py-3 rounded-lg border-2 border-pitch">Book 15 Min</a>
+    </div>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- ==================== HERO ==================== -->
+    <section id="home" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-16 sm:pb-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+
+        <!-- Hero Headline -->
+        <div class="lg:col-span-7">
+          <p class="font-mono text-xs font-bold uppercase tracking-widest text-crimson mb-3">
+            Sharp Marketing Agency
+          </p>
+          <h1 class="font-display text-5xl sm:text-7xl lg:text-[5.75rem] leading-[0.93] uppercase tracking-tight text-pitch">
+            Stop The <span class="red-slash">Scroll.</span><br />
+            Win The Room.
+          </h1>
+          <p class="mt-5 text-base sm:text-lg text-slateink max-w-lg leading-relaxed font-medium">
+            Loud ideas. Clean execution. Ads built to sell, not just look pretty.
+          </p>
+
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <a
+              href="#book"
+              class="inline-flex items-center justify-center bg-crimson text-paper font-mono text-xs sm:text-sm font-bold uppercase px-6 py-3.5 rounded-xl border-2 border-pitch hard-shadow hard-shadow-hover"
+            >
+              Book 15 Min
+            </a>
+            <a
+              href="#packages"
+              class="inline-flex items-center justify-center bg-paper text-pitch font-mono text-xs sm:text-sm font-bold uppercase px-6 py-3.5 rounded-xl border-2 border-pitch hard-shadow hard-shadow-hover"
+            >
+              View Pricing
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Right Column: Large Logo (no BG) + Proof Card -->
+        <div class="lg:col-span-5 flex flex-col justify-between gap-10">
+          <!-- Big Logo Placement (background removed via .logo-no-bg) -->
+          <div class="flex items-center justify-center lg:justify-end w-full">
+            <img
+              src="logo.jpg"
+              alt="KRAXED"
+              class="w-full max-w-[320px] sm:max-w-[400px] lg:max-w-[460px] h-auto object-contain logo-no-bg select-none"
+              onerror="this.onerror=null;this.src='https://placehold.co/420x130/0E0E11/F7F6F2?text=KRAXED';"
+            />
+          </div>
+
+          <!-- Proof Card + Christmas Peeking Santa Mascot -->
+          <div class="relative pt-6">
+            <!-- Character 1: Peeking Santa Spark Mascot (Christmas Mode only) -->
+            <div class="xmas-character anim-float absolute -top-12 right-5 z-10 w-24 h-24" aria-hidden="true">
+              <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M28 54 C30 22, 62 12, 92 26 C84 36, 78 44, 78 54 Z" fill="#D11F2D" stroke="#0F2D1E" stroke-width="4" stroke-linejoin="round" />
+                <circle cx="95" cy="28" r="9" fill="#FBF8F1" stroke="#0F2D1E" stroke-width="4" />
+                <rect x="22" y="48" width="60" height="14" rx="7" fill="#FBF8F1" stroke="#0F2D1E" stroke-width="4" />
+                <path d="M28 62 H76 V96 H28 Z" fill="#FBF8F1" stroke="#0F2D1E" stroke-width="4" stroke-linejoin="round" />
+                <circle cx="43" cy="74" r="4" fill="#0F2D1E" />
+                <circle cx="61" cy="74" r="4" fill="#0F2D1E" />
+                <circle cx="52" cy="82" r="4.5" fill="#D11F2D" stroke="#0F2D1E" stroke-width="2.5" />
+                <path d="M26 88 Q38 102 52 94 Q66 102 78 88 L78 104 Q52 114 26 104 Z" fill="#FBF8F1" stroke="#0F2D1E" stroke-width="4" stroke-linejoin="round" />
+                <circle cx="32" cy="108" r="8" fill="#D11F2D" stroke="#0F2D1E" stroke-width="3.5" />
+                <circle cx="72" cy="108" r="8" fill="#D11F2D" stroke="#0F2D1E" stroke-width="3.5" />
+              </svg>
+            </div>
+
+            <div class="bg-pitch text-paper p-6 rounded-2xl border-2 border-pitch hard-shadow-red relative z-0 grid grid-cols-3 gap-3 text-center">
+              <div class="border-r border-paper/15 pr-2">
+                <div class="font-display text-3xl sm:text-4xl text-paper">4.8x</div>
+                <div class="font-mono text-[10px] uppercase text-paper/70 mt-1">Avg ROAS</div>
+              </div>
+              <div class="border-r border-paper/15 pr-2">
+                <div class="font-display text-3xl sm:text-4xl text-paper">38+</div>
+                <div class="font-mono text-[10px] uppercase text-paper/70 mt-1">Launches</div>
+              </div>
+              <div>
+                <div class="font-display text-3xl sm:text-4xl text-crimson">15m</div>
+                <div class="font-mono text-[10px] uppercase text-paper/70 mt-1">Intro Call</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- MARQUEE STRIP -->
+    <div class="w-full bg-pitch text-paper border-y-2 border-pitch py-4 overflow-hidden select-none">
+      <div class="marquee-track font-display text-2xl sm:text-3xl uppercase tracking-wide">
+        <span class="mx-6">Paid Social</span>
+        <span class="text-crimson mx-2">/</span>
+        <span class="mx-6">Brand Launches</span>
+        <span class="text-crimson mx-2">/</span>
+        <span class="mx-6">Short-Form Video</span>
+        <span class="text-crimson mx-2">/</span>
+        <span class="mx-6">Conversion Pages</span>
+        <span class="text-crimson mx-2">/</span>
+        <span class="mx-6">Out-Of-Home Stunts</span>
+        <span class="text-crimson mx-2">/</span>
+        <span class="mx-6">No Filler Slides</span>
+        <span class="text-crimson mx-2">/</span>
+        <span class="mx-6">Paid Social</span>
+        <span class="text-crimson mx-2">/</span>
+        <span class="mx-6">Brand Launches</span>
+        <span class="text-crimson mx-2">/</span>
+        <span class="mx-6">Short-Form Video</span>
+        <span class="text-crimson mx-2">/</span>
+        <span class="mx-6">Conversion Pages</span>
+        <span class="text-crimson mx-2">/</span>
+        <span class="mx-6">Out-Of-Home Stunts</span>
+        <span class="text-crimson mx-2">/</span>
+        <span class="mx-6">No Filler Slides</span>
+        <span class="text-crimson mx-2">/</span>
+      </div>
+    </div>
+
+    <!-- ==================== 01 / ABOUT ==================== -->
+    <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 scroll-mt-20">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <p class="font-mono text-xs font-bold uppercase tracking-widest text-crimson mb-2">01 / About KRAXED</p>
+          <h2 class="font-display text-4xl sm:text-6xl uppercase leading-[0.95] text-pitch">
+            Built To Break<br />Boring Habits.
+          </h2>
+        </div>
+        <p class="text-base sm:text-lg text-slateink max-w-md leading-relaxed font-medium">
+          No bloat. No safe filler. Direct creative that actually sells.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+        <div class="bg-paper text-pitch border-2 border-pitch rounded-2xl p-6 hard-shadow hard-shadow-hover">
+          <p class="font-mono text-[11px] font-bold uppercase text-crimson mb-2">01</p>
+          <h3 class="font-display text-2xl uppercase text-pitch">Cut Fluff</h3>
+          <p class="text-sm text-slateink mt-1.5">Short words. Strong hooks.</p>
+        </div>
+        <div class="bg-crimson text-paper border-2 border-pitch rounded-2xl p-6 hard-shadow hard-shadow-hover">
+          <p class="font-mono text-[11px] font-bold uppercase text-pitch mb-2">02</p>
+          <h3 class="font-display text-2xl uppercase text-paper">Test Fast</h3>
+          <p class="text-sm text-paper/90 mt-1.5">Buyers vote, not meetings.</p>
+        </div>
+        <div class="bg-pitch text-paper border-2 border-pitch rounded-2xl p-6 hard-shadow-red hard-shadow-hover">
+          <p class="font-mono text-[11px] font-bold uppercase text-crimson mb-2">03</p>
+          <h3 class="font-display text-2xl uppercase text-paper">Own Results</h3>
+          <p class="text-sm text-paper/80 mt-1.5">Revenue over vanity likes.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FIT CHECK SLIDER ==================== -->
+    <section id="fit-check" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14 sm:pb-20 scroll-mt-20">
+      <div class="bg-paper border-2 border-pitch rounded-2xl p-6 sm:p-8 lg:p-10 hard-shadow">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-6">
+            <p class="font-mono text-xs font-bold uppercase tracking-widest text-crimson mb-1.5">Fit Check</p>
+            <h2 class="font-display text-3xl sm:text-5xl uppercase leading-[0.95] text-pitch">
+              How Loud Can We Go?
+            </h2>
+
+            <div class="mt-6">
+              <div class="flex items-center justify-between font-mono text-xs font-bold uppercase mb-2.5">
+                <span>Safe</span>
+                <span id="boldness-label" class="text-crimson">Level 7 / Sharp</span>
+                <span>Chaos</span>
+              </div>
+              <input id="boldness-slider" type="range" min="1" max="10" value="7" aria-label="Brand boldness level" />
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="bg-pitch text-paper rounded-xl p-6 border-2 border-pitch">
+              <div class="font-mono text-[10px] uppercase tracking-widest text-crimson font-bold mb-1.5">
+                Our Take
+              </div>
+              <h3 id="verdict-title" class="font-display text-3xl uppercase text-paper mb-1.5">
+                Now We Are Talking.
+              </h3>
+              <p id="verdict-copy" class="text-sm text-paper/80">
+                Sweet spot. Sharp hooks, bold claims, zero fluff.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 02 / SERVICES ==================== -->
+    <section id="services" class="bg-pitch text-paper border-y-2 border-pitch scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <div class="mb-8">
+          <p class="font-mono text-xs font-bold uppercase tracking-widest text-crimson mb-2">02 / What We Do</p>
+          <h2 class="font-display text-4xl sm:text-6xl uppercase leading-[0.95] text-paper">
+            Four Things.<br />Done Properly.
+          </h2>
+        </div>
+
+        <div class="divide-y divide-paper/20 border-y border-paper/20">
+          <div class="accordion-item open">
+            <button type="button" class="accordion-trigger w-full py-5 flex items-center justify-between gap-4 text-left focus:outline-none">
+              <div class="flex items-baseline gap-4">
+                <span class="font-mono text-xs font-bold text-crimson">01</span>
+                <span class="font-display text-2xl sm:text-3xl uppercase">Launch Strategy</span>
+              </div>
+              <span class="accordion-icon font-mono text-2xl font-bold text-crimson transition-transform duration-200">+</span>
+            </button>
+            <div class="accordion-content">
+              <p class="pb-5 pl-8 sm:pl-10 text-sm text-paper/75 max-w-xl">
+                Clear positioning and sharp rollout plans. No 90-slide decks.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger w-full py-5 flex items-center justify-between gap-4 text-left focus:outline-none">
+              <div class="flex items-baseline gap-4">
+                <span class="font-mono text-xs font-bold text-crimson">02</span>
+                <span class="font-display text-2xl sm:text-3xl uppercase">Paid Social &amp; Ads</span>
+              </div>
+              <span class="accordion-icon font-mono text-2xl font-bold text-crimson transition-transform duration-200">+</span>
+            </button>
+            <div class="accordion-content">
+              <p class="pb-5 pl-8 sm:pl-10 text-sm text-paper/75 max-w-xl">
+                Weekly Meta, TikTok &amp; YouTube tests. Scale winners, kill losers.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger w-full py-5 flex items-center justify-between gap-4 text-left focus:outline-none">
+              <div class="flex items-baseline gap-4">
+                <span class="font-mono text-xs font-bold text-crimson">03</span>
+                <span class="font-display text-2xl sm:text-3xl uppercase">Brand &amp; Voice</span>
+              </div>
+              <span class="accordion-icon font-mono text-2xl font-bold text-crimson transition-transform duration-200">+</span>
+            </button>
+            <div class="accordion-content">
+              <p class="pb-5 pl-8 sm:pl-10 text-sm text-paper/75 max-w-xl">
+                Identities and copy that sound human and stick in memory.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger w-full py-5 flex items-center justify-between gap-4 text-left focus:outline-none">
+              <div class="flex items-baseline gap-4">
+                <span class="font-mono text-xs font-bold text-crimson">04</span>
+                <span class="font-display text-2xl sm:text-3xl uppercase">Web &amp; Funnels</span>
+              </div>
+              <span class="accordion-icon font-mono text-2xl font-bold text-crimson transition-transform duration-200">+</span>
+            </button>
+            <div class="accordion-content">
+              <p class="pb-5 pl-8 sm:pl-10 text-sm text-paper/75 max-w-xl">
+                Fast, mobile-first pages built to get clicks, bookings, and sales.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 03 / PACKAGES & PRICING ==================== -->
+    <section id="packages" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 scroll-mt-20 border-b-2 border-pitch/15">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="font-mono text-xs font-bold uppercase tracking-widest text-crimson mb-2">03 / Pricing Packages</p>
+          <h2 class="font-display text-4xl sm:text-6xl uppercase leading-[0.95] text-pitch">
+            Pick Your<br />Noise Level.
+          </h2>
+        </div>
+        <p class="font-mono text-xs uppercase font-bold text-slateink">
+          Flat rates. Zero hidden fees.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+
+        <!-- Package 1: The Spark -->
+        <article class="bg-paper border-2 border-pitch rounded-2xl p-6 sm:p-7 flex flex-col justify-between hard-shadow hard-shadow-hover">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="font-mono text-[10px] font-bold uppercase px-2.5 py-1 rounded bg-pitch text-paper">2-Week Sprint</span>
+            </div>
+            <h3 class="font-display text-3xl sm:text-4xl uppercase text-pitch">The Spark</h3>
+            <p class="text-xs sm:text-sm text-slateink mt-1.5">Fast audit &amp; fresh ad hooks.</p>
+            <div class="mt-5 pb-5 border-b-2 border-pitch/15 flex items-baseline gap-1.5">
+              <span class="font-display text-5xl text-pitch">$1,800</span>
+              <span class="font-mono text-[11px] uppercase text-slateink">/ once</span>
+            </div>
+            <ul class="mt-5 space-y-2.5 text-sm text-slateink font-medium">
+              <li class="flex items-center gap-2"><span class="text-crimson font-bold">+</span><span>Offer tear-down</span></li>
+              <li class="flex items-center gap-2"><span class="text-crimson font-bold">+</span><span>8 ad concepts &amp; copy</span></li>
+              <li class="flex items-center gap-2"><span class="text-crimson font-bold">+</span><span>1 landing wireframe</span></li>
+              <li class="flex items-center gap-2"><span class="text-crimson font-bold">+</span><span>30m handoff call</span></li>
+            </ul>
+          </div>
+          <a href="#book" class="mt-7 block text-center bg-paper text-pitch hover:bg-pitch hover:text-paper transition-colors font-mono text-xs font-bold uppercase py-3 rounded-xl border-2 border-pitch">
+            Grab The Spark
+          </a>
+        </article>
+
+        <!-- Package 2: Full Voltage (Most Popular) -->
+        <article class="bg-pitch text-paper border-2 border-pitch rounded-2xl p-6 sm:p-7 flex flex-col justify-between hard-shadow-red relative lg:-translate-y-2">
+          <!-- Character 3: Gift-Box Spark Buddy perched on top corner (Christmas Mode only) -->
+          <div class="xmas-character anim-float absolute -top-9 -right-3 w-16 h-16 z-10" aria-hidden="true">
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M50 30 C34 10, 18 22, 34 32 Z" fill="#D9A441" stroke="#0F2D1E" stroke-width="3.5" stroke-linejoin="round" />
+              <path d="M50 30 C66 10, 82 22, 66 32 Z" fill="#D9A441" stroke="#0F2D1E" stroke-width="3.5" stroke-linejoin="round" />
+              <rect x="20" y="34" width="60" height="52" rx="10" fill="#D11F2D" stroke="#0F2D1E" stroke-width="4" />
+              <rect x="44" y="34" width="12" height="52" fill="#D9A441" stroke="#0F2D1E" stroke-width="3" />
+              <rect x="14" y="28" width="72" height="14" rx="5" fill="#D11F2D" stroke="#0F2D1E" stroke-width="4" />
+              <circle cx="33" cy="60" r="4" fill="#FBF8F1" />
+              <circle cx="67" cy="60" r="4" fill="#FBF8F1" />
+              <circle cx="34" cy="60" r="2" fill="#0F2D1E" />
+              <circle cx="68" cy="60" r="2" fill="#0F2D1E" />
+              <path d="M40 72 Q50 80 60 72" stroke="#FBF8F1" stroke-width="3.5" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="font-mono text-[10px] font-bold uppercase px-2.5 py-1 rounded bg-crimson text-paper">Most Picked</span>
+            </div>
+            <h3 class="font-display text-3xl sm:text-4xl uppercase text-paper">Full Voltage</h3>
+            <p class="text-xs sm:text-sm text-paper/75 mt-1.5">Weekly creative &amp; paid growth.</p>
+            <div class="mt-5 pb-5 border-b border-paper/20 flex items-baseline gap-1.5">
+              <span class="font-display text-5xl text-paper">$3,900</span>
+              <span class="font-mono text-[11px] uppercase text-paper/70">/ mo</span>
+            </div>
+            <ul class="mt-5 space-y-2.5 text-sm text-paper/90 font-medium">
+              <li class="flex items-center gap-2"><span class="text-crimson font-bold">+</span><span>Weekly ad &amp; script drops</span></li>
+              <li class="flex items-center gap-2"><span class="text-crimson font-bold">+</span><span>Meta, TikTok &amp; YT ads</span></li>
+              <li class="flex items-center gap-2"><span class="text-crimson font-bold">+</span><span>Monthly split tests</span></li>
+              <li class="flex items-center gap-2"><span class="text-crimson font-bold">+</span><span>Direct Slack access</span></li>
+            </ul>
+          </div>
+          <a href="#book" class="mt-7 block text-center bg-crimson text-paper hover:bg-paper hover:text-pitch transition-colors font-mono text-xs font-bold uppercase py-3 rounded-xl border-2 border-paper">
+            Book Full Voltage
+          </a>
+        </article>
+
+        <!-- Package 3: Market Riot -->
+        <article class="bg-paper border-2 border-pitch rounded-2xl p-6 sm:p-7 flex flex-col justify-between hard-shadow hard-shadow-hover">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="font-mono text-[10px] font-bold uppercase px-2.5 py-1 rounded bg-pitch text-paper">All-In Partner</span>
+            </div>
+            <h3 class="font-display text-3xl sm:text-4xl uppercase text-pitch">Market Riot</h3>
+            <p class="text-xs sm:text-sm text-slateink mt-1.5">Full takeover &amp; launch engine.</p>
+            <div class="mt-5 pb-5 border-b-2 border-pitch/15 flex items-baseline gap-1.5">
+              <span class="font-display text-5xl text-pitch">$7,500</span>
+              <span class="font-mono text-[11px] uppercase text-slateink">/ mo</span>
+            </div>
+            <ul class="mt-5 space-y-2.5 text-sm text-slateink font-medium">
+              <li class="flex items-center gap-2"><span class="text-crimson font-bold">+</span><span>All of Full Voltage</span></li>
+              <li class="flex items-center gap-2"><span class="text-crimson font-bold">+</span><span>Full brand identity</span></li>
+              <li class="flex items-center gap-2"><span class="text-crimson font-bold">+</span><span>Creators &amp; stunts</span></li>
+              <li class="flex items-center gap-2"><span class="text-crimson font-bold">+</span><span>Custom funnel builds</span></li>
+            </ul>
+          </div>
+          <a href="#book" class="mt-7 block text-center bg-paper text-pitch hover:bg-pitch hover:text-paper transition-colors font-mono text-xs font-bold uppercase py-3 rounded-xl border-2 border-pitch">
+            Start A Riot
+          </a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ==================== 04 / CLIENT WORK ==================== -->
+    <section id="work" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 scroll-mt-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div class="relative inline-block">
+          <p class="font-mono text-xs font-bold uppercase tracking-widest text-crimson mb-2">04 / Client Work</p>
+          <div class="flex items-end gap-4">
+            <h2 class="font-display text-4xl sm:text-6xl uppercase leading-[0.95] text-pitch">
+              Work That Paid<br />For Itself.
+            </h2>
+
+            <!-- Character 2: Reindeer Side-Eye Sticker (Christmas Mode only) -->
+            <div class="xmas-character anim-wiggle hidden sm:block w-16 h-16 -mb-1 shrink-0" aria-hidden="true">
+              <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Antlers -->
+                <path d="M30 34 L20 12 M24 22 L12 20 M24 22 L32 14" stroke="#0F2D1E" stroke-width="5" stroke-linecap="round" />
+                <path d="M70 34 L80 12 M76 22 L88 20 M76 22 L68 14" stroke="#0F2D1E" stroke-width="5" stroke-linecap="round" />
+                <!-- Ears -->
+                <ellipse cx="22" cy="44" rx="10" ry="6" transform="rotate(-25 22 44)" fill="#8E5B3A" stroke="#0F2D1E" stroke-width="3.5" />
+                <ellipse cx="78" cy="44" rx="10" ry="6" transform="rotate(25 78 44)" fill="#8E5B3A" stroke="#0F2D1E" stroke-width="3.5" />
+                <!-- Head -->
+                <circle cx="50" cy="58" r="28" fill="#A66D46" stroke="#0F2D1E" stroke-width="4" />
+                <!-- Wide Side-Eye -->
+                <circle cx="39" cy="52" r="7" fill="#FBF8F1" stroke="#0F2D1E" stroke-width="3" />
+                <circle cx="61" cy="52" r="7" fill="#FBF8F1" stroke="#0F2D1E" stroke-width="3" />
+                <circle cx="42" cy="52" r="3" fill="#0F2D1E" />
+                <circle cx="64" cy="52" r="3" fill="#0F2D1E" />
+                <!-- Glowing Red Rudolph Nose -->
+                <circle cx="50" cy="67" r="8" fill="#D11F2D" stroke="#0F2D1E" stroke-width="3.5" />
+                <circle cx="47.5" cy="64.5" r="2" fill="#FBF8F1" />
+                <!-- Smirk -->
+                <path d="M40 78 Q50 83 60 76" stroke="#0F2D1E" stroke-width="3" stroke-linecap="round" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter case studies">
+          <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-lg border-2 border-pitch font-mono text-xs font-bold uppercase bg-pitch text-paper transition-colors">
+            All
+          </button>
+          <button type="button" data-filter="launch" class="filter-btn px-4 py-2 rounded-lg border-2 border-pitch font-mono text-xs font-bold uppercase bg-paper text-pitch hover:bg-crimson hover:text-paper transition-colors">
+            Launches
+          </button>
+          <button type="button" data-filter="brand" class="filter-btn px-4 py-2 rounded-lg border-2 border-pitch font-mono text-xs font-bold uppercase bg-paper text-pitch hover:bg-crimson hover:text-paper transition-colors">
+            Brand
+          </button>
+          <button type="button" data-filter="social" class="filter-btn px-4 py-2 rounded-lg border-2 border-pitch font-mono text-xs font-bold uppercase bg-paper text-pitch hover:bg-crimson hover:text-paper transition-colors">
+            Social &amp; Ads
+          </button>
+        </div>
+      </div>
+
+      <!-- 6 Case Study Cards -->
+      <div id="work-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Card 1 -->
+        <article
+          class="case-card bg-paper border-2 border-pitch rounded-2xl p-6 flex flex-col justify-between hard-shadow hard-shadow-hover cursor-pointer"
+          data-category="launch"
+          data-client="Oops, Sold Out (Kilo Coffee)"
+          data-tag="Launch Campaign"
+          data-stat="+312% First-Month Orders"
+          data-summary="Kilo wanted to enter a crowded cold-brew market without boring lifestyle shots. We stripped out the latte art, ran blunt taste-test reels on the street, and sold out the initial batch in eleven days."
+          data-deliverables="Launch Strategy, 18 Short-Form Ads, Packaging Copy, Checkout Page"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded bg-crimson text-paper">Launch</span>
+              <span class="font-mono text-xs font-bold text-slateink">+312% Orders</span>
+            </div>
+            <h3 class="font-display text-3xl uppercase leading-tight text-pitch mb-2">
+              Oops, Sold Out
+            </h3>
+            <p class="font-mono text-[11px] uppercase font-bold text-crimson mb-3">Kilo Coffee Roasters</p>
+            <p class="text-sm text-slateink leading-relaxed">
+              Ditched slow-motion pours for raw street taste-tests and sold out the first roast run in 11 days.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-pitch/15 flex items-center justify-between font-mono text-xs font-bold uppercase">
+            <span>Read Breakdown</span>
+            <span class="text-crimson">-&gt;</span>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article
+          class="case-card bg-pitch text-paper border-2 border-pitch rounded-2xl p-6 flex flex-col justify-between hard-shadow hard-shadow-hover cursor-pointer"
+          data-category="brand"
+          data-client="Main Character Mode (BoltGrid EV)"
+          data-tag="Brand Repositioning"
+          data-stat="2.4x Qualified Demos"
+          data-summary="BoltGrid sounded like every other software company selling charging infrastructure. We rewrote their site copy in plain English, tightened the visual system, and put one clear number above the fold."
+          data-deliverables="Messaging Playbook, Web Copy, Deck Rewrite, Visual Direction"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded bg-paper text-pitch">Brand</span>
+              <span class="font-mono text-xs font-bold text-crimson">2.4x Demos</span>
+            </div>
+            <h3 class="font-display text-3xl uppercase leading-tight text-paper mb-2">
+              Main Character Mode
+            </h3>
+            <p class="font-mono text-[11px] uppercase font-bold text-crimson mb-3">BoltGrid EV</p>
+            <p class="text-sm text-paper/80 leading-relaxed">
+              Replaced vague tech buzzwords with hard uptime math and turned a quiet pipeline into booked fleet calls.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-paper/20 flex items-center justify-between font-mono text-xs font-bold uppercase">
+            <span>Read Breakdown</span>
+            <span class="text-crimson">-&gt;</span>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article
+          class="case-card bg-paper border-2 border-pitch rounded-2xl p-6 flex flex-col justify-between hard-shadow hard-shadow-hover cursor-pointer"
+          data-category="social"
+          data-client="Rent Free Feed (Rova Activewear)"
+          data-tag="Paid Social Engine"
+          data-stat="5.1x Meta ROAS"
+          data-summary="Rova had great fabric and tired ads. We built a weekly creative testing loop around real gym annoyances, swapped polished studio spots for creator hooks, and scaled spend without tanking margin."
+          data-deliverables="Creative Testing Matrix, 30+ Video Hooks, Landing Page Split Tests"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded bg-pitch text-paper">Social &amp; Ads</span>
+              <span class="font-mono text-xs font-bold text-crimson">5.1x ROAS</span>
+            </div>
+            <h3 class="font-display text-3xl uppercase leading-tight text-pitch mb-2">
+              Rent Free Feed
+            </h3>
+            <p class="font-mono text-[11px] uppercase font-bold text-crimson mb-3">Rova Activewear</p>
+            <p class="text-sm text-slateink leading-relaxed">
+              Built a fast creative loop around honest product wear-tests that cut cost per purchase by 38%.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-pitch/15 flex items-center justify-between font-mono text-xs font-bold uppercase">
+            <span>Read Breakdown</span>
+            <span class="text-crimson">-&gt;</span>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article
+          class="case-card bg-paper border-2 border-pitch rounded-2xl p-6 flex flex-col justify-between hard-shadow hard-shadow-hover cursor-pointer"
+          data-category="launch"
+          data-client="Sugar Punch Drop (Noor Skincare)"
+          data-tag="Retail Drop"
+          data-stat="1,840 Waitlist Signups"
+          data-summary="Instead of a glossy teaser countdown, we mailed unbranded sample kits to 40 brutally honest reviewers and ran their unscripted reactions as launch week ads."
+          data-deliverables="Seeding Campaign, Waitlist Funnel, Paid Launch Creative, Email Sequence"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded bg-crimson text-paper">Launch</span>
+              <span class="font-mono text-xs font-bold text-slateink">1,840 Waitlist</span>
+            </div>
+            <h3 class="font-display text-3xl uppercase leading-tight text-pitch mb-2">
+              Sugar Punch Drop
+            </h3>
+            <p class="font-mono text-[11px] uppercase font-bold text-crimson mb-3">Noor Skincare</p>
+            <p class="text-sm text-slateink leading-relaxed">
+              Sent 40 unbranded kits to blunt reviewers and turned their real reactions into a packed waitlist.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-pitch/15 flex items-center justify-between font-mono text-xs font-bold uppercase">
+            <span>Read Breakdown</span>
+            <span class="text-crimson">-&gt;</span>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article
+          class="case-card bg-paper border-2 border-pitch rounded-2xl p-6 flex flex-col justify-between hard-shadow hard-shadow-hover cursor-pointer"
+          data-category="brand"
+          data-client="Zero Whisper (Trench Studio)"
+          data-tag="Identity Overhaul"
+          data-stat="+64% Inbound Retainers"
+          data-summary="A sharp architecture practice trapped in a quiet, forgettable website. We stripped away filler paragraphs, gave their work full-bleed space, and rebuilt their pitch deck to justify higher fees."
+          data-deliverables="Brand Identity, Portfolio Structure, Pitch Deck, Copywriting"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded bg-pitch text-paper">Brand</span>
+              <span class="font-mono text-xs font-bold text-crimson">+64% Inbound</span>
+            </div>
+            <h3 class="font-display text-3xl uppercase leading-tight text-pitch mb-2">
+              Zero Whisper
+            </h3>
+            <p class="font-mono text-[11px] uppercase font-bold text-crimson mb-3">Trench Studio</p>
+            <p class="text-sm text-slateink leading-relaxed">
+              Cut 70% of the word count on their site, sharpened the positioning, and raised average project size.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-pitch/15 flex items-center justify-between font-mono text-xs font-bold uppercase">
+            <span>Read Breakdown</span>
+            <span class="text-crimson">-&gt;</span>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article
+          class="case-card bg-pitch text-paper border-2 border-pitch rounded-2xl p-6 flex flex-col justify-between hard-shadow hard-shadow-hover cursor-pointer"
+          data-category="social"
+          data-client="Plot Twist Series (Marrow Hot Sauce)"
+          data-tag="Always-On Social"
+          data-stat="4.2M Organic Views"
+          data-summary="Marrow wanted repeat grocery sales without begging for engagement. We turned their founder into a deadpan taste-critic rating bland foods, driving steady retail sell-through every week."
+          data-deliverables="Content Series, Editing System, Retail Promo Ads, Creator Briefs"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded bg-crimson text-paper">Social &amp; Ads</span>
+              <span class="font-mono text-xs font-bold text-paper">4.2M Views</span>
+            </div>
+            <h3 class="font-display text-3xl uppercase leading-tight text-paper mb-2">
+              Plot Twist Series
+            </h3>
+            <p class="font-mono text-[11px] uppercase font-bold text-crimson mb-3">Marrow Hot Sauce</p>
+            <p class="text-sm text-paper/80 leading-relaxed">
+              Built a weekly deadpan video format that pulled 4.2M organic views and kept shelves clearing out.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-paper/20 flex items-center justify-between font-mono text-xs font-bold uppercase">
+            <span>Read Breakdown</span>
+            <span class="text-crimson">-&gt;</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ==================== 05 / BOOK (CAL.COM) ==================== -->
+    <section id="book" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 scroll-mt-20 border-t-2 border-pitch/15">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Left Copy -->
+        <div class="lg:col-span-4 relative">
+          <p class="font-mono text-xs font-bold uppercase tracking-widest text-crimson mb-2">05 / Book A Call</p>
+          <h2 class="font-display text-4xl sm:text-6xl uppercase leading-[0.95] text-pitch">
+            Got A Brand<br />Worth Breaking?
+          </h2>
+          <p class="mt-5 text-base text-slateink leading-relaxed">
+            Grab 15 minutes right here. Bring your site, ads, or launch plan and we will tell you straight what we would cut and what we would push.
+          </p>
+
+          <div class="mt-8 space-y-3 font-mono text-xs sm:text-sm font-bold">
+            <div class="flex items-center gap-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-crimson"></span>
+              <span>hello@kraxed.com</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-pitch"></span>
+              <span>15 min intro call</span>
+            </div>
+          </div>
+
+          <a
+            href="https://cal.com/kraxed/15min"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-7 inline-flex items-center justify-center bg-crimson text-paper font-mono text-xs font-bold uppercase px-5 py-3.5 rounded-xl border-2 border-pitch hard-shadow hard-shadow-hover"
+          >
+            Open Direct Booking Link -&gt;
+          </a>
+
+          <!-- Character 4: Frosty Snowman Buddy pointing to Cal.com (Christmas Mode only) -->
+          <div class="xmas-character anim-float hidden lg:block mt-8 w-28 h-28" aria-hidden="true">
+            <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Body -->
+              <circle cx="52" cy="86" r="24" fill="#FBF8F1" stroke="#0F2D1E" stroke-width="4" />
+              <!-- Head -->
+              <circle cx="52" cy="48" r="18" fill="#FBF8F1" stroke="#0F2D1E" stroke-width="4" />
+              <!-- Scarf -->
+              <path d="M35 62 H69 V71 H35 Z" fill="#D11F2D" stroke="#0F2D1E" stroke-width="3.5" stroke-linejoin="round" />
+              <path d="M58 68 L66 86 L55 86 L50 68 Z" fill="#D11F2D" stroke="#0F2D1E" stroke-width="3" stroke-linejoin="round" />
+              <!-- Top Hat -->
+              <rect x="34" y="26" width="36" height="6" rx="3" fill="#0F2D1E" />
+              <rect x="40" y="10" width="24" height="18" rx="3" fill="#0F2D1E" />
+              <rect x="40" y="21" width="24" height="5" fill="#D9A441" />
+              <!-- Eyes & Carrot Nose -->
+              <circle cx="46" cy="44" r="3" fill="#0F2D1E" />
+              <circle cx="58" cy="44" r="3" fill="#0F2D1E" />
+              <polygon points="52,48 70,51 52,54" fill="#E8722C" stroke="#0F2D1E" stroke-width="2" stroke-linejoin="round" />
+              <!-- Stick Arm pointing right toward calendar -->
+              <path d="M74 78 L108 66 M98 69 L104 59 M98 69 L108 75" stroke="#0F2D1E" stroke-width="4" stroke-linecap="round" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Right Cal.com Official Inline Embed -->
+        <div class="lg:col-span-8">
+          <div class="bg-pitch text-paper border-2 border-pitch rounded-2xl overflow-hidden hard-shadow-red p-2 sm:p-4">
+            <div id="my-cal-inline"></div>
+            <p class="px-3 pb-2 pt-3 font-mono text-[11px] uppercase text-paper/65 text-center">
+              If the embedded calendar is blocked by your browser or preview pane,
+              <a href="https://cal.com/kraxed/15min" target="_blank" rel="noopener noreferrer" class="text-crimson underline hover:text-paper">
+                book directly on cal.com/kraxed/15min
+              </a>.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-pitch text-paper border-t-2 border-pitch">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div class="flex items-center gap-4">
+        <img
+          src="logo.jpg"
+          alt="KRAXED"
+          class="h-9 w-auto object-contain bg-paper rounded px-2 py-1"
+          onerror="this.onerror=null;this.src='https://placehold.co/150x42/F7F6F2/0E0E11?text=KRAXED';"
+        />
+        <span class="font-mono text-xs uppercase text-paper/65">
+          &copy; <span id="year">2026</span> KRAXED. All rights reserved.
+        </span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-6 font-mono text-xs font-bold uppercase">
+        <a href="#about" class="hover:text-crimson transition-colors">About</a>
+        <a href="#services" class="hover:text-crimson transition-colors">Services</a>
+        <a href="#packages" class="hover:text-crimson transition-colors">Packages</a>
+        <a href="#work" class="hover:text-crimson transition-colors">Work</a>
+        <a href="#book" class="text-crimson hover:underline">Book 15 Min</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CASE STUDY MODAL -->
+  <div id="case-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-pitch/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="relative w-full max-w-xl bg-paper text-pitch border-2 border-pitch rounded-2xl p-6 sm:p-8 hard-shadow-red">
+      <button
+        id="modal-close"
+        type="button"
+        class="absolute top-4 right-4 w-10 h-10 rounded-lg border-2 border-pitch bg-paper hover:bg-crimson hover:text-paper font-mono text-sm font-bold transition-colors"
+        aria-label="Close case study details"
+      >
+        X
+      </button>
+
+      <p id="modal-tag" class="font-mono text-xs font-bold uppercase tracking-widest text-crimson mb-2">Launch Campaign</p>
+      <h3 id="modal-title" class="font-display text-3xl sm:text-4xl uppercase leading-tight pr-10">Client Title</h3>
+      <div id="modal-stat" class="mt-3 inline-block bg-pitch text-paper font-mono text-xs font-bold uppercase px-3 py-1.5 rounded">
+        Result Metric
+      </div>
+
+      <p id="modal-summary" class="mt-5 text-sm sm:text-base text-slateink leading-relaxed"></p>
+
+      <div class="mt-6 pt-5 border-t-2 border-pitch/15">
+        <p class="font-mono text-[11px] font-bold uppercase text-pitch/65 mb-2">Deliverables</p>
+        <p id="modal-deliverables" class="font-mono text-xs sm:text-sm font-bold text-pitch"></p>
+      </div>
+
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a
+          href="#book"
+          id="modal-book-link"
+          class="bg-crimson text-paper font-mono text-xs font-bold uppercase px-5 py-3 rounded-lg border-2 border-pitch hover:bg-pitch transition-colors"
+        >
+          Book Similar Work
+        </a>
+        <button
+          id="modal-dismiss"
+          type="button"
+          class="bg-paper text-pitch font-mono text-xs font-bold uppercase px-5 py-3 rounded-lg border-2 border-pitch hover:bg-pitch hover:text-paper transition-colors"
+        >
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE SCRIPT -->
+  <script>
+    // Mobile menu toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileBtn && mobileMenu) {
+      mobileBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+    }
+
+    // Christmas Mode Toggle + Snowfall Canvas
+    const snowCanvas = document.getElementById('snow-canvas');
+    const snowCtx = snowCanvas ? snowCanvas.getContext('2d') : null;
+    let snowFlakes = [];
+    let snowFrameId = null;
+
+    function resizeSnow() {
+      if (!snowCanvas) return;
+      snowCanvas.width = window.innerWidth;
+      snowCanvas.height = window.innerHeight;
+    }
+
+    function initSnowFlakes() {
+      if (!snowCanvas) return;
+      const count = window.innerWidth < 640 ? 40 : 75;
+      snowFlakes = Array.from({ length: count }, () => ({
+        x: Math.random() * snowCanvas.width,
+        y: Math.random() * snowCanvas.height,
+        r: Math.random() * 2.8 + 1.2,
+        speed: Math.random() * 1.1 + 0.45,
+        drift: Math.random() * 0.6 - 0.3,
+        alpha: Math.random() * 0.6 + 0.35
+      }));
+    }
+
+    function drawSnow() {
+      if (!snowCtx || !snowCanvas || !document.body.classList.contains('christmas-mode')) {
+        snowFrameId = null;
+        return;
+      }
+      snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      for (const f of snowFlakes) {
+        snowCtx.beginPath();
+        snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        snowCtx.fillStyle = `rgba(251, 248, 241, ${f.alpha})`;
+        snowCtx.fill();
+
+        f.y += f.speed;
+        f.x += f.drift;
+
+        if (f.y > snowCanvas.height + 6) {
+          f.y = -6;
+          f.x = Math.random() * snowCanvas.width;
+        }
+        if (f.x > snowCanvas.width + 6) f.x = -6;
+        if (f.x < -6) f.x = snowCanvas.width + 6;
+      }
+      snowFrameId = requestAnimationFrame(drawSnow);
+    }
+
+    function updateChristmasUI(isOn) {
+      document.querySelectorAll('.xmas-toggle-btn').forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(isOn));
+        if (isOn) {
+          btn.classList.remove('bg-paper', 'text-pitch');
+          btn.classList.add('bg-crimson', 'text-paper');
+        } else {
+          btn.classList.remove('bg-crimson', 'text-paper');
+          btn.classList.add('bg-paper', 'text-pitch');
+        }
+      });
+      document.querySelectorAll('.xmas-btn-label').forEach((el) => {
+        el.textContent = isOn ? 'Christmas: On' : 'Christmas: Off';
+      });
+      document.querySelectorAll('.xmas-btn-label-short').forEach((el) => {
+        el.textContent = isOn ? 'Xmas: On' : 'Xmas: Off';
+      });
+    }
+
+    function setChristmasMode(enabled) {
+      document.body.classList.toggle('christmas-mode', enabled);
+      updateChristmasUI(enabled);
+      if (enabled) {
+        resizeSnow();
+        if (snowFlakes.length === 0) initSnowFlakes();
+        if (!snowFrameId) drawSnow();
+      } else if (snowCtx && snowCanvas) {
+        if (snowFrameId) cancelAnimationFrame(snowFrameId);
+        snowFrameId = null;
+        snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      }
+    }
+
+    document.querySelectorAll('.xmas-toggle-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextState = !document.body.classList.contains('christmas-mode');
+        setChristmasMode(nextState);
+      });
+    });
+
+    window.addEventListener('resize', () => {
+      resizeSnow();
+      if (document.body.classList.contains('christmas-mode')) {
+        initSnowFlakes();
+      }
+    });
+
+    // Work category filter
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const caseCards = document.querySelectorAll('.case-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+
+        filterButtons.forEach((b) => {
+          b.classList.remove('bg-pitch', 'text-paper');
+          b.classList.add('bg-paper', 'text-pitch');
+        });
+        btn.classList.remove('bg-paper', 'text-pitch');
+        btn.classList.add('bg-pitch', 'text-paper');
+
+        caseCards.forEach((card) => {
+          const category = card.getAttribute('data-category');
+          if (filter === 'all' || category === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Case study modal logic
+    const modal = document.getElementById('case-modal');
+    const modalTag = document.getElementById('modal-tag');
+    const modalTitle = document.getElementById('modal-title');
+    const modalStat = document.getElementById('modal-stat');
+    const modalSummary = document.getElementById('modal-summary');
+    const modalDeliverables = document.getElementById('modal-deliverables');
+    const modalClose = document.getElementById('modal-close');
+    const modalDismiss = document.getElementById('modal-dismiss');
+    const modalBookLink = document.getElementById('modal-book-link');
+
+    function openModal(card) {
+      if (!modal) return;
+      modalTag.textContent = card.getAttribute('data-tag') || '';
+      modalTitle.textContent = card.getAttribute('data-client') || '';
+      modalStat.textContent = card.getAttribute('data-stat') || '';
+      modalSummary.textContent = card.getAttribute('data-summary') || '';
+      modalDeliverables.textContent = card.getAttribute('data-deliverables') || '';
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function hideModal() {
+      if (!modal) return;
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    caseCards.forEach((card) => {
+      card.addEventListener('click', () => openModal(card));
+    });
+
+    if (modalClose) modalClose.addEventListener('click', hideModal);
+    if (modalDismiss) modalDismiss.addEventListener('click', hideModal);
+    if (modalBookLink) modalBookLink.addEventListener('click', hideModal);
+
+    if (modal) {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) hideModal();
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+        hideModal();
+      }
+    });
+
+    // Services accordion
+    document.querySelectorAll('.accordion-trigger').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.accordion-item');
+        if (!item) return;
+        const wasOpen = item.classList.contains('open');
+        document.querySelectorAll('.accordion-item').forEach((el) => el.classList.remove('open'));
+        if (!wasOpen) item.classList.add('open');
+      });
+    });
+
+    // Interactive boldness slider verdict
+    const slider = document.getElementById('boldness-slider');
+    const label = document.getElementById('boldness-label');
+    const verdictTitle = document.getElementById('verdict-title');
+    const verdictCopy = document.getElementById('verdict-copy');
+
+    if (slider && label && verdictTitle && verdictCopy) {
+      slider.addEventListener('input', () => {
+        const val = Number(slider.value);
+        if (val <= 3) {
+          label.textContent = `Level ${val} / Safe`;
+          verdictTitle.textContent = 'Too Polite.';
+          verdictCopy.textContent = 'Too safe for us. Push it up a notch.';
+        } else if (val <= 6) {
+          label.textContent = `Level ${val} / Measured`;
+          verdictTitle.textContent = 'Clean With Bite.';
+          verdictCopy.textContent = 'Sharp positioning, zero cheesy stunts.';
+        } else if (val <= 8) {
+          label.textContent = `Level ${val} / Sharp`;
+          verdictTitle.textContent = 'Now We Are Talking.';
+          verdictCopy.textContent = 'Sweet spot. Sharp hooks, bold claims, zero fluff.';
+        } else {
+          label.textContent = `Level ${val} / Chaos`;
+          verdictTitle.textContent = 'Full Riot.';
+          verdictCopy.textContent = 'Loud launches your competitors will screenshot.';
+        }
+      });
+    }
+
+    // Scroll progress bar & active nav scroll-spy
+    const progressBar = document.getElementById('scroll-progress');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const trackedSections = ['about', 'services', 'packages', 'work', 'book'];
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (progressBar && docHeight > 0) {
+        progressBar.style.width = `${Math.min(100, (scrollTop / docHeight) * 100)}%`;
+      }
+
+      let currentId = '';
+      trackedSections.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && scrollTop >= el.offsetTop - 160) {
+          currentId = id;
+        }
+      });
+      navLinks.forEach((link) => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+      });
+    });
+
+    // Boot footer year, default Christmas Mode, and Cal.com inline embed on load
+    window.addEventListener('load', () => {
+      const yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      // Start with Christmas Mode ON by default
+      setChristmasMode(true);
+
+      try {
+        (function (C, A, L) {
+          let p = function (a, ar) { a.q.push(ar); };
+          let d = C.document;
+          C.Cal = C.Cal || function () {
+            let cal = C.Cal;
+            let ar = arguments;
+            if (!cal.loaded) {
+              cal.ns = {};
+              cal.q = cal.q || [];
+              d.head.appendChild(d.createElement("script")).src = A;
+              cal.loaded = true;
+            }
+            if (ar[0] === L) {
+              const api = function () { p(api, arguments); };
+              const namespace = ar[1];
+              api.q = api.q || [];
+              if (typeof namespace === "string") {
+                cal.ns[namespace] = cal.ns[namespace] || api;
+                p(cal.ns[namespace], ar);
+                p(cal, ["initNamespace", namespace]);
+              } else {
+                p(cal, ar);
+              }
+              return;
+            }
+            p(cal, ar);
+          };
+        })(window, "https://app.cal.com/embed/embed.js", "init");
+
+        Cal("init", "15min", { origin: "https://app.cal.com" });
+        Cal.ns["15min"]("inline", {
+          elementOrSelector: "#my-cal-inline",
+          config: { layout: "month_view", theme: "dark" },
+          calLink: "kraxed/15min"
+        });
+        Cal.ns["15min"]("ui", {
+          theme: "dark",
+          styles: { branding: { brandColor: "#FF2A3C" } },
+          hideEventTypeDetails: false,
+          layout: "month_view"
+        });
+      } catch (err) {
+        // Fallback link remains visible underneath the embed container
+      }
+    });
+  </script>
+</body>
+</html>
