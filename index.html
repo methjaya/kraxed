@@ -475,63 +475,30 @@
 
     <!-- ==================== 01 / ABOUT ==================== -->
     <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 scroll-mt-20">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-        <!-- Left: Video 3 (3.mp4): Break The Noise -->
-        <div class="lg:col-span-6 relative bg-pitch rounded-2xl border-2 border-pitch hard-shadow-red overflow-hidden" data-video-card>
-          <video
-            id="kraxed-video-3"
-            class="managed-video w-full aspect-video object-cover block"
-            loop
-            playsinline
-            preload="metadata"
-          >
-            <source src="3.mp4" type="video/mp4" />
-          </video>
-          <div class="absolute bottom-3 right-3 flex items-center gap-2 z-10">
-            <button
-              type="button"
-              class="video-play-btn inline-flex items-center gap-1.5 bg-pitch/90 hover:bg-crimson text-paper font-mono text-[11px] font-bold uppercase px-3 py-2 rounded-lg border-2 border-paper/80 backdrop-blur transition-colors"
-              aria-label="Pause or play video"
-            >
-              <span class="video-play-label">Play</span>
-            </button>
-            <button
-              type="button"
-              class="video-sound-btn inline-flex items-center gap-2 bg-pitch/90 hover:bg-crimson text-paper font-mono text-[11px] font-bold uppercase px-3 py-2 rounded-lg border-2 border-paper/80 backdrop-blur transition-colors"
-              aria-label="Toggle video sound"
-            >
-              <span class="video-sound-dot w-2 h-2 rounded-full bg-crimson"></span>
-              <span class="video-sound-label">Unmute</span>
-            </button>
+      <div class="max-w-4xl">
+        <p class="font-mono text-xs font-bold uppercase tracking-widest text-crimson mb-2">01 / About KRAXED</p>
+        <h2 class="font-display text-4xl sm:text-6xl uppercase leading-[0.95] text-pitch">
+          Built To Break<br />Boring Habits.
+        </h2>
+        <p class="mt-4 text-base sm:text-lg text-slateink max-w-md leading-relaxed font-medium">
+          No bloat. No safe filler. Direct creative that actually sells.
+        </p>
+
+        <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-paper text-pitch border-2 border-pitch rounded-2xl p-5 hard-shadow hard-shadow-hover">
+            <p class="font-mono text-[11px] font-bold uppercase text-crimson mb-1.5">01</p>
+            <h3 class="font-display text-xl uppercase text-pitch">Cut Fluff</h3>
+            <p class="text-xs text-slateink mt-1">Short words. Strong hooks.</p>
           </div>
-        </div>
-
-        <!-- Right: About Heading, Copy & Rules -->
-        <div class="lg:col-span-6">
-          <p class="font-mono text-xs font-bold uppercase tracking-widest text-crimson mb-2">01 / About KRAXED</p>
-          <h2 class="font-display text-4xl sm:text-6xl uppercase leading-[0.95] text-pitch">
-            Built To Break<br />Boring Habits.
-          </h2>
-          <p class="mt-4 text-base sm:text-lg text-slateink max-w-md leading-relaxed font-medium">
-            No bloat. No safe filler. Direct creative that actually sells.
-          </p>
-
-          <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="bg-paper text-pitch border-2 border-pitch rounded-2xl p-5 hard-shadow hard-shadow-hover">
-              <p class="font-mono text-[11px] font-bold uppercase text-crimson mb-1.5">01</p>
-              <h3 class="font-display text-xl uppercase text-pitch">Cut Fluff</h3>
-              <p class="text-xs text-slateink mt-1">Short words. Strong hooks.</p>
-            </div>
-            <div class="bg-crimson text-paper border-2 border-pitch rounded-2xl p-5 hard-shadow hard-shadow-hover">
-              <p class="font-mono text-[11px] font-bold uppercase text-pitch mb-1.5">02</p>
-              <h3 class="font-display text-xl uppercase text-paper">Test Fast</h3>
-              <p class="text-xs text-paper/90 mt-1">Buyers vote, not meetings.</p>
-            </div>
-            <div class="bg-pitch text-paper border-2 border-pitch rounded-2xl p-5 hard-shadow-red hard-shadow-hover">
-              <p class="font-mono text-[11px] font-bold uppercase text-crimson mb-1.5">03</p>
-              <h3 class="font-display text-xl uppercase text-paper">Own Results</h3>
-              <p class="text-xs text-paper/80 mt-1">Revenue over vanity likes.</p>
-            </div>
+          <div class="bg-crimson text-paper border-2 border-pitch rounded-2xl p-5 hard-shadow hard-shadow-hover">
+            <p class="font-mono text-[11px] font-bold uppercase text-pitch mb-1.5">02</p>
+            <h3 class="font-display text-xl uppercase text-paper">Test Fast</h3>
+            <p class="text-xs text-paper/90 mt-1">Buyers vote, not meetings.</p>
+          </div>
+          <div class="bg-pitch text-paper border-2 border-pitch rounded-2xl p-5 hard-shadow-red hard-shadow-hover">
+            <p class="font-mono text-[11px] font-bold uppercase text-crimson mb-1.5">03</p>
+            <h3 class="font-display text-xl uppercase text-paper">Own Results</h3>
+            <p class="text-xs text-paper/80 mt-1">Revenue over vanity likes.</p>
           </div>
         </div>
       </div>
@@ -797,6 +764,36 @@
           </button>
           <button type="button" data-filter="social" class="filter-btn px-3.5 py-2 rounded-lg border-2 border-pitch font-mono text-xs font-bold uppercase bg-paper text-pitch hover:bg-crimson hover:text-paper transition-colors">
             Social
+          </button>
+        </div>
+      </div>
+
+      <!-- Featured Work Video (3.mp4): Break The Noise -->
+      <div class="mb-8 relative bg-pitch rounded-2xl border-2 border-pitch hard-shadow-red overflow-hidden" data-video-card>
+        <video
+          id="kraxed-video-3"
+          class="managed-video w-full aspect-video object-cover block"
+          loop
+          playsinline
+          preload="metadata"
+        >
+          <source src="3.mp4" type="video/mp4" />
+        </video>
+        <div class="absolute bottom-3 right-3 flex items-center gap-2 z-10">
+          <button
+            type="button"
+            class="video-play-btn inline-flex items-center gap-1.5 bg-pitch/90 hover:bg-crimson text-paper font-mono text-[11px] font-bold uppercase px-3 py-2 rounded-lg border-2 border-paper/80 backdrop-blur transition-colors"
+            aria-label="Pause or play video"
+          >
+            <span class="video-play-label">Play</span>
+          </button>
+          <button
+            type="button"
+            class="video-sound-btn inline-flex items-center gap-2 bg-pitch/90 hover:bg-crimson text-paper font-mono text-[11px] font-bold uppercase px-3 py-2 rounded-lg border-2 border-paper/80 backdrop-blur transition-colors"
+            aria-label="Toggle video sound"
+          >
+            <span class="video-sound-dot w-2 h-2 rounded-full bg-crimson"></span>
+            <span class="video-sound-label">Unmute</span>
           </button>
         </div>
       </div>
